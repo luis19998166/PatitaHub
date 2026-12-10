@@ -2,6 +2,8 @@ package com.patitahub.app.feature.admin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.patitahub.app.core.model.ReportTarget
+import com.patitahub.app.core.reports.ReportsRepository
 import com.patitahub.app.core.business.AdminBusinessRepository
 import com.patitahub.app.core.data.DataError
 import com.patitahub.app.core.data.DataResult
@@ -24,7 +26,7 @@ import kotlinx.coroutines.launch
 
 /** Resultado de una acción del admin, para el Snackbar. */
 sealed interface AdminMessage {
-    enum class Done { VERIFIED, REJECTED, PRO_SET, PRO_REMOVED }
+    enum class Done { VERIFIED, REJECTED, PRO_SET, PRO_REMOVED, SHOWN }
 
     data class Success(val what: Done) : AdminMessage
     data class Failure(val error: DataError) : AdminMessage
@@ -62,6 +64,7 @@ fun computeProUntil(clock: Clock, current: Instant?, months: Int): Instant {
 @HiltViewModel
 class AdminViewModel @Inject constructor(
     private val repository: AdminBusinessRepository,
+    private val reports: ReportsRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -107,6 +110,9 @@ class AdminViewModel @Inject constructor(
     }
 
     fun removePro(id: String) = act(AdminMessage.Done.PRO_REMOVED) { repository.setPro(id, null) }
+
+    /** Vuelve a mostrar un negocio oculto por moderación (también cierra reportes pendientes, D-029). */
+    fun show(id: String) = act(AdminMessage.Done.SHOWN) { reports.resolve(ReportTarget.BUSINESS, id, hide = false) }
 
     fun messageShown() {
         _state.update { it.copy(message = null) }

@@ -1,5 +1,7 @@
 package com.patitahub.app.feature.admin
 
+import com.patitahub.app.core.model.ReportTarget
+import com.patitahub.app.testing.FakeReportsRepository
 import com.patitahub.app.core.data.DataError
 import com.patitahub.app.core.model.AdminBusiness
 import com.patitahub.app.core.model.BusinessStatus
@@ -23,6 +25,7 @@ class AdminViewModelTest {
     private val now = Instant.parse("2026-12-10T12:00:00Z")
     private val clock = Clock.fixed(now, ZoneOffset.UTC)
     private val repo = FakeBusinessRepository()
+    private val reports = FakeReportsRepository()
 
     private fun business(id: String, status: String = "pendiente", proUntil: Instant? = null) = AdminBusiness(
         id = id, name = "Negocio $id", typeDb = "tienda", lat = -17.78, lng = -63.18, statusDb = status,
@@ -30,7 +33,7 @@ class AdminViewModelTest {
         owner = AdminBusiness.Owner("Ana", "Pérez", "+59171234567"),
     )
 
-    private fun viewModel() = AdminViewModel(repo, clock)
+    private fun viewModel() = AdminViewModel(repo, reports, clock)
 
     @Test
     fun `carga pendientes por defecto`() {
@@ -147,6 +150,16 @@ class AdminViewModelTest {
         assertFalse(vm.state.value.isActing)
         vm.messageShown()
         assertNull(vm.state.value.message)
+    }
+
+    @Test
+    fun `volver a mostrar un negocio oculto resuelve sus reportes sin ocultar`() {
+        repo.adminBusinesses += business("a", "verificado")
+        val vm = viewModel()
+        vm.selectFilter(BusinessStatus.VERIFIED)
+        vm.show("a")
+        assertEquals(Triple(ReportTarget.BUSINESS, "a", false), reports.resolved.single())
+        assertEquals(AdminMessage.Success(AdminMessage.Done.SHOWN), vm.state.value.message)
     }
 
     @Test

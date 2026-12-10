@@ -166,6 +166,8 @@ data class AdminBusiness(
     @SerialName("rejection_reason") val rejectionReason: String? = null,
     @SerialName("pro_until") val proUntilRaw: String? = null,
     @SerialName("created_at") val createdAt: String? = null,
+    /** Oculto por moderación (D-029). */
+    val hidden: Boolean = false,
     val owner: Owner? = null,
 ) {
     @Serializable

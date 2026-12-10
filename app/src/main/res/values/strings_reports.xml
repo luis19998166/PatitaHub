@@ -38,4 +38,7 @@
     <string name="admin_reports_restored">Restaurado.</string>
     <string name="admin_reports_hidden_done">Oculto.</string>
     <string name="admin_reports_cancel">Cancelar</string>
+    <string name="admin_business_hidden">Oculto por moderación: no aparece en el mapa.</string>
+    <string name="admin_business_show">Volver a mostrar</string>
+    <string name="admin_done_shown">El negocio vuelve a verse.</string>
 </resources>

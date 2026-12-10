@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 · Fase 11
+- Tests de UI (Compose) de los flujos críticos: registro (validación y datos normalizados), login (PIN
+  corto no envía), publicar perdida (foto obligatoria, cobro de 2 créditos) y sin créditos no deja
+  publicar. Fakes compartidos en `app/src/sharedTest` (D-031). Espresso 3.7.0 y androidx-test-junit 1.3.0
+  (la 3.5.1 no anda en Android 16).
+- Panel admin: los negocios ocultos por moderación muestran "Oculto" y el botón "Volver a mostrar"
+  (antes, si ya no quedaban reportes pendientes, no había forma de mostrarlos desde la app).
+- APK de prueba: `dist/PatitaHub-1.0-prueba.apk` (debug, fuera de Git). 275 tests unitarios + 4 de UI.
+
 ## 2026-12-10 · Fases 9 y 10 cerradas
 - 0005 y 0006 aplicadas en Supabase; sus tests SQL pasan también en la base remota (con
   `supabase/apply_remote.ps1 -Test`, D-030). El test de `next_due_at` ahora corre como dueño.

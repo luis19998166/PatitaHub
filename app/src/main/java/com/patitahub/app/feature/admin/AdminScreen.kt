@@ -65,6 +65,7 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
                 AdminMessage.Done.REJECTED -> R.string.admin_done_rejected
                 AdminMessage.Done.PRO_SET -> R.string.admin_done_pro_set
                 AdminMessage.Done.PRO_REMOVED -> R.string.admin_done_pro_removed
+                AdminMessage.Done.SHOWN -> R.string.admin_done_shown
             },
         )
         is AdminMessage.Failure -> message.error.message()
@@ -186,6 +187,16 @@ private fun BusinessCard(business: AdminBusiness, enabled: Boolean, viewModel: A
                 },
                 style = MaterialTheme.typography.bodySmall,
             )
+            if (business.hidden) {
+                Text(
+                    stringResource(R.string.admin_business_hidden),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                Button(onClick = { viewModel.show(business.id) }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.admin_business_show))
+                }
+            }
             if (business.status == BusinessStatus.REJECTED) {
                 business.rejectionReason?.let {
                     Text(

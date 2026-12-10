@@ -15,4 +15,4 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 8 | Mascotas perdidas + avistamientos + adopción + vencimiento a 30 días | ✅ |
 | 9 | Mis mascotas + recordatorios + notificaciones + límites gratis/ampliación | ✅ |
 | 10 | Reportes + panel admin | ✅ |
-| 11 | Pulido, pruebas de flujo completo, APK de prueba | ⬜ |
+| 11 | Pulido, pruebas de flujo completo, APK de prueba | ✅ |

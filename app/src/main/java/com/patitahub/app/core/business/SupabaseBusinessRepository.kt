@@ -200,7 +200,7 @@ class SupabaseBusinessRepository @Inject constructor(
         client.from("businesses")
             .select(
                 Columns.raw(
-                    "id,name,type,lat,lng,status,rejection_reason,pro_until,created_at," +
+                    "id,name,type,lat,lng,status,rejection_reason,pro_until,created_at,hidden," +
                         "owner:profiles!businesses_owner_id_fkey(first_name,last_name,phone)",
                 ),
             ) {

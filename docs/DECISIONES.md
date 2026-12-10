@@ -206,3 +206,13 @@ mandando el archivo entero a `POST /v1/projects/<ref>/database/query`. El token 
 publicable. Así las migraciones y sus tests se pueden correr sin abrir el panel. Diferencia a tener en
 cuenta: en Supabase, `revoke ... from public` deja sin permiso a `authenticated` si no hay un `grant`
 explícito (en el Postgres local de los tests no pasaba); las funciones internas se prueban como dueño.
+
+### D-031 · Tests de UI con fakes compartidos; APK de prueba firmado en debug — 2026-12-10 — aceptada
+Los fakes de repositorios viven en `app/src/sharedTest/java` y los usan los tests unitarios y los de UI
+(`androidTest`), sin duplicarlos. Los tests de UI (Compose) cubren los flujos críticos de la spec 7
+(registro, login y publicar) pasando a cada pantalla su ViewModel armado con fakes: no tocan Supabase.
+Se corren con `.\gradlew.bat connectedDebugAndroidTest "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true"`
+(sin esa opción Gradle desinstala la app al terminar y se pierde la sesión del emulador).
+El APK de prueba es el debug (`dist/PatitaHub-1.0-prueba.apk`, fuera de Git): se instala en cualquier
+Android sin manejar una clave de firma. Para publicar en Play Store hará falta un keystore propio (que
+va fuera de Git) y revisar las reglas de R8 del build release.
