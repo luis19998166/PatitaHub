@@ -1,0 +1,83 @@
+package com.patitahub.app.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.patitahub.app.core.model.AccountType
+import com.patitahub.app.feature.account.AccountScreen
+import com.patitahub.app.feature.business.MyBusinessScreen
+import com.patitahub.app.feature.business.StockScreen
+import com.patitahub.app.feature.lostpets.LostPetsScreen
+import com.patitahub.app.feature.map.MapScreen
+import com.patitahub.app.feature.mypets.MyPetsScreen
+
+/** Contenedor principal con barra inferior; las pestañas dependen del tipo de cuenta. */
+@Composable
+fun HomeScaffold(
+    accountType: AccountType,
+    onOpenAdmin: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    val tabsNavController = rememberNavController()
+    val destinations = TopLevelDestination.forAccount(accountType)
+    val backStackEntry by tabsNavController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                destinations.forEach { destination ->
+                    val selected = currentDestination?.hierarchy
+                        ?.any { it.hasRoute(destination.route::class) } == true
+                    NavigationBarItem(
+                        selected = selected,
+                        onClick = {
+                            tabsNavController.navigate(destination.route) {
+                                popUpTo(tabsNavController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(destination.icon, contentDescription = null) },
+                        label = { Text(stringResource(destination.labelRes)) },
+                    )
+                }
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = tabsNavController,
+            startDestination = destinations.first().route,
+            modifier = Modifier.padding(innerPadding),
+        ) {
+            composable<MapTab> { MapScreen() }
+            composable<LostPetsTab> { LostPetsScreen() }
+            composable<MyPetsTab> { MyPetsScreen() }
+            composable<MyBusinessTab> { MyBusinessScreen() }
+            composable<StockTab> { StockScreen() }
+            composable<AccountTab> {
+                AccountScreen(
+                    accountType = accountType,
+                    onOpenAdmin = onOpenAdmin,
+                    onSignOut = onSignOut,
+                )
+            }
+        }
+    }
+}

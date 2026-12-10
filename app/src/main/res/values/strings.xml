@@ -1,3 +1,48 @@
 <resources>
     <string name="app_name">PatitaHub</string>
+
+    <!-- Bienvenida -->
+    <string name="welcome_tagline">Veterinarias, tiendas y mascotas de Santa Cruz en un solo lugar.</string>
+    <string name="welcome_register_user">Soy dueño de mascota</string>
+    <string name="welcome_register_business">Tengo un negocio</string>
+    <string name="welcome_login">Ya tengo cuenta</string>
+    <string name="welcome_dev_title">Modo desarrollo</string>
+    <string name="welcome_dev_user">Usuario</string>
+    <string name="welcome_dev_business">Negocio</string>
+    <string name="welcome_dev_admin">Admin</string>
+
+    <!-- Auth -->
+    <string name="register_user_title">Crear cuenta</string>
+    <string name="register_business_title">Registrar mi negocio</string>
+    <string name="login_title">Iniciar sesión</string>
+
+    <!-- Barra inferior -->
+    <string name="tab_map">Mapa</string>
+    <string name="tab_lost_pets">Encuentra</string>
+    <string name="tab_my_pets">Mis mascotas</string>
+    <string name="tab_account">Cuenta</string>
+    <string name="tab_my_business">Mi negocio</string>
+    <string name="tab_stock">Stock</string>
+
+    <!-- Pantallas -->
+    <string name="screen_map">Mapa</string>
+    <string name="screen_lost_pets">Encuentra mi mascota</string>
+    <string name="screen_my_pets">Mis mascotas</string>
+    <string name="screen_my_business">Mi negocio</string>
+    <string name="screen_stock">Stock</string>
+    <string name="screen_account">Cuenta</string>
+    <string name="screen_admin">Panel de administración</string>
+    <string name="coming_in_phase">Próximamente · Fase %1$d</string>
+    <string name="back">Volver</string>
+
+    <!-- Cuenta -->
+    <string name="account_type_label">Tipo de cuenta: %1$s</string>
+    <string name="account_type_usuario">Usuario</string>
+    <string name="account_type_negocio">Negocio</string>
+    <string name="account_type_admin">Administrador</string>
+    <string name="account_supabase_ready">Cliente Supabase listo · %1$s</string>
+    <string name="account_supabase_missing">Faltan las claves de Supabase en local.properties</string>
+    <string name="account_supabase_error">No se pudo iniciar Supabase</string>
+    <string name="account_open_admin">Panel de administración</string>
+    <string name="account_sign_out">Cerrar sesión</string>
 </resources>

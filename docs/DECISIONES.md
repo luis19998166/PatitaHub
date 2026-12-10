@@ -54,3 +54,16 @@ límite ocurren en la BD.
 Al llegar a 3 reportes de usuarios distintos, el contenido pasa a `oculta` hasta que un admin lo revise
 (restaurar u ocultar definitivamente). Umbral configurable en `app_config`; cada usuario cuenta una sola
 vez por contenido (`UNIQUE` en BD).
+
+### D-013 · Base técnica de la app (Fase 1) — 2026-12-10 — aceptada
+- **Versiones**: Kotlin 2.4.21 (la que usa supabase-kt 3.9.0; con 2.2 no compila contra sus metadatos),
+  AGP 9.5 con Kotlin integrado (sin plugin `kotlin-android`), KSP 2.3.15, Hilt 2.61, Navigation 2.10,
+  Java 17. Todo centralizado en `gradle/libs.versions.toml`.
+- **Navegación tipada** (`@Serializable`) en vez de rutas como texto: errores en compilación, no en ejecución.
+  Un `NavHost` raíz (auth / Home / Admin) y otro anidado para las pestañas de la barra inferior.
+- **Supabase**: cliente único por Hilt (`SupabaseModule`) con Auth + Postgrest y motor Ktor OkHttp.
+  URL y clave publicable entran por `BuildConfig` desde `local.properties`.
+- **Tema**: paleta propia (naranja / verde azulado / mostaza), claro y oscuro. El color dinámico de
+  Android 12+ queda **apagado** para conservar la identidad de marca.
+- **Estructura**: módulo único por features — `core/` (config, di, model), `navigation/`, `ui/` (tema y
+  componentes) y `feature/<nombre>/`.

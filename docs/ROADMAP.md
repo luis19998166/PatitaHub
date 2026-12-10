@@ -5,7 +5,7 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Setup: proyecto Android, Git, Supabase, R2 (`01_GUIA_SETUP.md`) | ✅ |
-| 1 | Base: dependencias, tema M3 PatitaHub, navegación, Hilt, cliente Supabase, estructura de carpetas | ⬜ |
+| 1 | Base: dependencias, tema M3 PatitaHub, navegación, Hilt, cliente Supabase, estructura de carpetas | ✅ |
 | 2 | BD núcleo: `profiles`, roles, validación de celular, `app_config`, RLS + tests SQL | ⬜ |
 | 3 | Registro y login (celular + PIN), sesión persistente, selección usuario/negocio | ⬜ |
 | 4 | Worker de fotos (R2) + subida desde la app | ⬜ |
