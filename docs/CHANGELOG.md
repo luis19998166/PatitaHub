@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 · Fase 2
+- Migración `0001_nucleo.sql`: `app_config` con todos los valores configurables, `profiles` con tipo de
+  cuenta, celular normalizado y único, nombres 2–50; perfil creado por trigger al registrarse (D-014);
+  RLS y privilegios por columna; `is_admin()`; zona de servicio con haversine (D-015).
+- Tests SQL `0001_nucleo_test.sql` (ejecutables en el SQL Editor) y runner local `run_local.ps1` (D-016).
+- App: `PhoneNumber` y `PersonName` en `core/validation/`, con la misma lógica que la BD. 24 tests unitarios.
+- Documentación de la base: `03_BASE_DE_DATOS.md`.
+
 ## 2026-12-10 · Fase 1
 - Dependencias: Hilt + KSP, Navigation Compose tipada, supabase-kt (Auth, Postgrest) con Ktor OkHttp,
   kotlinx-serialization, íconos M3, MockK, Turbine y coroutines-test. Kotlin 2.4.21, Java 17 (D-013).

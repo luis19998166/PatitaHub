@@ -67,3 +67,22 @@ vez por contenido (`UNIQUE` en BD).
   Android 12+ queda **apagado** para conservar la identidad de marca.
 - **Estructura**: módulo único por features — `core/` (config, di, model), `navigation/`, `ui/` (tema y
   componentes) y `feature/<nombre>/`.
+
+### D-014 · Perfil creado por trigger y atado al celular — 2026-12-10 — aceptada
+El perfil se crea con un trigger sobre `auth.users` en el mismo INSERT del registro: si el perfil es
+inválido (celular, nombre, tipo) el registro entero falla, y nunca quedan usuarios de Auth sin perfil.
+Además el trigger exige que el email técnico corresponda al celular, así el UNIQUE de Auth y el de
+`profiles.phone` protegen lo mismo. Celular y tipo de cuenta no son editables desde la app
+(privilegios por columna); `admin` solo se asigna con SQL.
+Descartado: crear el perfil con un segundo llamado desde la app (puede fallar a medias).
+
+### D-015 · Zona de servicio con haversine en SQL, sin PostGIS por ahora — 2026-12-10 — aceptada
+Para saber si un punto está dentro de un círculo alcanza con la fórmula de haversine, que funciona en
+cualquier Postgres y se prueba en local. PostGIS se activa en la Fase 5, cuando haga falta buscar por
+radio con índices espaciales.
+
+### D-016 · Tests SQL ejecutables en Supabase y en local — 2026-12-10 — aceptada
+Los tests son SQL plano con `ASSERT` dentro de una transacción con `ROLLBACK`: se pegan en el SQL Editor
+sin instalar nada (pgTAP no hace falta). En local, `run_local.ps1` levanta un Postgres temporal con una
+imitación mínima de Supabase (roles, `auth.users`, `auth.uid()`). Descartado por ahora: Supabase CLI +
+Docker (descarga pesada; se puede sumar más adelante).
