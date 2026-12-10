@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reportar (spec 5.6) -->
+    <string name="report_action">Reportar</string>
+    <string name="report_title">Reportar</string>
+    <string name="report_intro">¿Qué pasa con esto? El equipo de PatitaHub lo va a revisar.</string>
+    <string name="report_reason_fake">Es falso o engañoso</string>
+    <string name="report_reason_inappropriate">Contenido inapropiado</string>
+    <string name="report_reason_spam">Spam o publicidad</string>
+    <string name="report_reason_resolved">Ya se resolvió (la encontraron o la adoptaron)</string>
+    <string name="report_reason_other">Otro motivo</string>
+    <string name="report_reason_missing">Elegí un motivo.</string>
+    <string name="report_detail">Contanos más (opcional)</string>
+    <string name="report_send">Enviar</string>
+    <string name="report_cancel">Cancelar</string>
+    <string name="report_close">Cerrar</string>
+    <string name="report_thanks_title">Gracias por avisar</string>
+    <string name="report_thanks_body">Lo vamos a revisar. Si varias personas lo reportan, se oculta hasta que lo revisemos.</string>
+    <string name="report_already_body">Ya lo habías reportado. Lo vamos a revisar.</string>
+
+    <!-- Panel admin: reportes (spec 5.7) -->
+    <string name="admin_section_reports">Reportes</string>
+    <string name="admin_reports_empty">No hay reportes pendientes.</string>
+    <string name="admin_reports_target_post">Publicación</string>
+    <string name="admin_reports_target_sighting">Avistamiento</string>
+    <string name="admin_reports_target_business">Negocio</string>
+    <string name="admin_reports_hidden">Oculto</string>
+    <string name="admin_reports_visible">Visible</string>
+    <plurals name="admin_reports_count">
+        <item quantity="one">%d reporte</item>
+        <item quantity="other">%d reportes</item>
+    </plurals>
+    <string name="admin_reports_owner">De %1$s · %2$s</string>
+    <string name="admin_reports_restore">Restaurar</string>
+    <string name="admin_reports_hide">Ocultar</string>
+    <string name="admin_reports_restore_confirm">¿Restaurar «%s»? Vuelve a verse y se cierran sus reportes.</string>
+    <string name="admin_reports_hide_confirm">¿Ocultar «%s»? Deja de verse y se cierran sus reportes.</string>
+    <string name="admin_reports_restored">Restaurado.</string>
+    <string name="admin_reports_hidden_done">Oculto.</string>
+    <string name="admin_reports_cancel">Cancelar</string>
+</resources>

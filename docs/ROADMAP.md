@@ -14,5 +14,5 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 7 | Créditos: historial, RPC de cobro, saldo en la app | ✅ |
 | 8 | Mascotas perdidas + avistamientos + adopción + vencimiento a 30 días | ✅ |
 | 9 | Mis mascotas + recordatorios + notificaciones + límites gratis/ampliación | 🟡 código y tests listos; falta aplicar 0005 en Supabase y probar |
-| 10 | Reportes + panel admin | ⬜ |
+| 10 | Reportes + panel admin | 🟡 código y tests listos; falta aplicar 0005 y 0006 en Supabase y probar |
 | 11 | Pulido, pruebas de flujo completo, APK de prueba | ⬜ |

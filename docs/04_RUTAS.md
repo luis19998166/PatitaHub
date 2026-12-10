@@ -12,7 +12,7 @@
 | `Register` | `accountType`: `usuario` \| `negocio` (preselección; se puede cambiar en la pantalla) | Registro: nombre, apellido, celular, PIN y confirmación | 3 | ✅ |
 | `Login` | — | Login con celular + PIN | 3 | ✅ |
 | `Home` | `accountType`: `usuario` \| `negocio` \| `admin` | Contenedor con barra inferior (ver abajo) | 1 | ✅ |
-| `Admin` | — | Panel de administración (solo rol `admin`). Pestañas: Negocios (fase 6: verificar, rechazar con motivo, activar o quitar Pro) y Créditos (fase 7: buscar cuenta por celular, sumar o quitar). Reportes en la fase 10 | 6 / 7 / 10 | 🟡 negocios y créditos ✅ |
+| `Admin` | — | Panel de administración (solo rol `admin`). Pestañas: Negocios (fase 6: verificar, rechazar con motivo, activar o quitar Pro) , Créditos (fase 7: buscar cuenta por celular, sumar o quitar) y Reportes (fase 10: contenido reportado, restaurar u ocultar) | 6 / 7 / 10 | ✅ |
 | `BusinessEdit` | — | Crear o editar los datos básicos del negocio propio: nombre, tipo y ubicación con mapa (pin fijo al centro) | 6 | ✅ |
 | `BusinessProEdit` | — | Personalización Pro: teléfono, descripción, horario, color, enlaces, logo y portada | 6 | ✅ |
 | `ProductEdit` | `productId`: id o null (nuevo) | Crear, editar o borrar un producto del stock | 6 | ✅ |
@@ -25,6 +25,7 @@
 | `PetEdit` | `petId?` (null = nueva) | Crear o editar mascota: foto, nombre, especie, raza, sexo, nacimiento aproximado, notas; borrar | 9 | ✅ |
 | `PetDetailRoute` | `petId` | Ficha de la mascota: datos, recordatorios activos (hecho, editar, agregar o ampliar) e historial | 9 | ✅ |
 | `ReminderEdit` | `petId`, `reminderId?` | Crear o editar recordatorio: tipo, título, fecha y hora, repetición, notas; borrar | 9 | ✅ |
+| — (diálogo) | contenido | "Reportar" (motivo + detalle) en la ficha de una publicación ajena vigente, en los avistamientos que ve la dueña y en la ficha de un negocio | 10 | ✅ |
 
 **La sesión manda (D-017).** `PatitaHubApp` observa `AuthRepository.authState`:
 - `Loading` → pantalla de carga (al abrir la app, mientras se lee la sesión guardada y el perfil).

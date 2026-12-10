@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 · Fase 10
+- Migración `0006_reportes.sql`: `reports` (un reporte pendiente por usuario y contenido), ocultado
+  automático con 3 reportes de usuarios distintos (D-012), bandeja del admin y resolución (restaurar u
+  ocultar, D-029). Los negocios suman `hidden` y dejan de verse en el mapa, la ficha y el stock si se
+  ocultan. Tests SQL en verde en local.
+- App: botón "Reportar" (motivo y detalle opcional) en la ficha de publicaciones ajenas vigentes, en los
+  avistamientos que ve la dueña y en la ficha de negocios; pestaña Reportes en el panel admin con
+  restaurar u ocultar (con confirmación). 273 tests unitarios.
+
 ## 2026-12-10 · Fase 9
 - Migración `0005_mascotas.sql`: `pets`, `reminders` (solo activos) y `reminder_log` (historial). Límite
   gratis de 2 mascotas y 6 recordatorios activos controlado por triggers en la BD; `buy_extension` cobra 1

@@ -1,5 +1,6 @@
 package com.patitahub.app.ui.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -13,9 +14,10 @@ import com.patitahub.app.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BackTopAppBar(title: String, onBack: () -> Unit) {
+fun BackTopAppBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
     TopAppBar(
         title = { Text(title) },
+        actions = actions,
         navigationIcon = {
             IconButton(onClick = onBack) {
                 Icon(

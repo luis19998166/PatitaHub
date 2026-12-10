@@ -24,6 +24,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ✅ aplicada (2026-12-10) |
 | 0004 | `0004_publicaciones.sql` | `posts` (perdidas y adopción), `sightings`, publicar con cobro, vencimiento, avistamientos | ✅ aplicada (2026-12-10) |
 | 0005 | `0005_mascotas.sql` | `pets`, `reminders`, `reminder_log`, límites gratis y ampliación con créditos | ⬜ pendiente |
+| 0006 | `0006_reportes.sql` | `reports`, ocultado automático con 3 reportes, bandeja y resolución del admin, `businesses.hidden` | ⬜ pendiente |
 
 ---
 
@@ -244,6 +245,25 @@ Historial de recordatorios hechos. Solo lo escribe `complete_reminder`; cada due
 Columnas: `id`, `reminder_id` (→ `reminders`, `SET NULL`), `pet_id`, `owner_id`, `kind`, `title`,
 `due_at`, `done_at`.
 
+### `reports` (0006)
+Reportes de contenido (spec 5.6). Solo se crean con `report_content`; los resuelve el admin (D-029).
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | bigint PK | |
+| `target_type` | enum `report_target` | `publicacion` \| `avistamiento` \| `negocio` |
+| `target_id` | uuid | id del contenido |
+| `reporter_id` | uuid → `profiles` | quien reporta (no puede ser el dueño del contenido) |
+| `reason` | enum `report_reason` | `falso` \| `inapropiado` \| `spam` \| `ya_resuelto` \| `otro` |
+| `detail` | text | ≤300, opcional |
+| `created_at` | timestamptz | |
+| `resolved_at`, `resolved_by`, `resolution` | | al resolver: `restaurado` \| `oculto` |
+
+Índice único parcial: un reporte **pendiente** por usuario y contenido (D-012). RLS: cada uno ve los
+suyos; el admin, todos. Con `report_hide_threshold` (3) pendientes de usuarios distintos, el contenido
+se oculta solo: publicación → `status = 'oculta'`, avistamiento → `hidden`, negocio → `businesses.hidden`
+(columna nueva; las funciones públicas de 0002 se redefinen para excluirlos).
+
 ## Registro (cómo encaja con Supabase Auth — D-004, D-014)
 La app llama a `signUp` con:
 - `email` = `591XXXXXXXX@phone.patitahub.app` (técnico, derivado del celular normalizado)
@@ -294,6 +314,10 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `complete_reminder(id)` | fila \| nada | Marca hecho: pasa al historial; si se repite avanza a la próxima fecha futura, si no deja de estar activo | dueño |
 | `next_due_at(fecha, repetición)` | timestamptz | Próximo paso de la repetición que quede en el futuro | nadie (interna) |
 | `pets_before_write()`, `reminders_before_write()` | trigger | Dueño, límites, foto propia, fechas y campos fijos | nadie (trigger) |
+| `report_content(tipo, id, motivo, detalle)` | boolean | Reporta contenido visible y ajeno; false si ya lo había reportado. Con 3 pendientes de usuarios distintos lo oculta | `authenticated` |
+| `admin_reports()` | tabla | Contenido con reportes pendientes: título, foto, dueño, oculto, cantidad, motivos y detalles | admin |
+| `admin_resolve_reports(tipo, id, ocultar)` | int | Restaura u oculta y cierra los reportes pendientes | admin |
+| `report_target_owner`, `report_target_visible`, `set_report_target_hidden` | | Auxiliares de reportes | nadie (internas) |
 
 La app replica `normalize_bo_phone` y la validación de nombres en `core/validation/` (PhoneNumber,
 PersonName) para mostrar errores antes de enviar; la BD es la que decide.
@@ -346,3 +370,12 @@ atrasado avanza al próximo paso futuro · otro usuario no ve ni toca mascotas, 
 ajenos, no cuelga recordatorios de mascotas ajenas ni completa los ajenos · no se mueve un recordatorio a
 una mascota ajena · una cuenta de negocio no crea mascotas ni amplía · borrar la mascota borra sus
 recordatorios y su historial.
+
+## Tests SQL (`0006_reportes_test.sql`)
+No se reporta lo propio ni lo inexistente; nadie inserta reportes directo; un usuario no ve la bandeja
+ni resuelve · el mismo usuario no suma dos veces (devuelve false) · con 2 reportes sigue visible, con 3
+de usuarios distintos la publicación se oculta (sale del mapa y de la ficha) y ya no se puede reportar;
+la dueña la ve `oculta` · bandeja del admin: lo oculto y más reportado primero, con título, contacto,
+motivos y detalles · restaurar vuelve a mostrar y cierra los reportes; después se puede reportar de
+nuevo · ocultar definitivo un avistamiento · negocio oculto: sale del mapa, la ficha y el stock, y el
+dueño no puede des-ocultarlo · anónimo no reporta.

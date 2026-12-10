@@ -44,6 +44,8 @@ import com.patitahub.app.R
 import com.patitahub.app.core.model.BusinessType
 import com.patitahub.app.core.model.Product
 import com.patitahub.app.core.model.PublicBusiness
+import com.patitahub.app.core.model.ReportTarget
+import com.patitahub.app.feature.reports.ReportIconButton
 import com.patitahub.app.ui.components.BackTopAppBar
 import com.patitahub.app.ui.components.message
 
@@ -56,7 +58,13 @@ fun BusinessDetailScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(businessId) { viewModel.load(businessId) }
 
-    Scaffold(topBar = { BackTopAppBar(stringResource(R.string.detail_title), onBack) }) { padding ->
+    Scaffold(
+        topBar = {
+            BackTopAppBar(stringResource(R.string.detail_title), onBack) {
+                if (state is BusinessDetailState.Content) ReportIconButton(ReportTarget.BUSINESS, businessId)
+            }
+        },
+    ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (val s = state) {
                 BusinessDetailState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))

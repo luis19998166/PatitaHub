@@ -188,3 +188,13 @@ fecha): sobrevive a reinicios del teléfono sin pedir el permiso de alarmas exac
 aviso pueda llegar unos minutos tarde con el teléfono en reposo, aceptable para vacunas o baños. La app
 reprograma todo al iniciar sesión y tras cada cambio, y lo borra al cerrar sesión. Un recordatorio
 repetido avisa una vez por fecha: el próximo aviso se programa al marcarlo hecho.
+
+### D-029 · Moderación: reportes pendientes por contenido; el admin restaura u oculta y cierra la revisión — 2026-12-10 — aceptada
+Una sola tabla `reports` para publicaciones, avistamientos y negocios (`target_type` + `target_id`). El
+"cada usuario cuenta una vez" (D-012) se aplica sobre los reportes **pendientes** con un índice único
+parcial: cuando el admin resuelve, los reportes se cierran (`restaurado` u `oculto`) y, si el contenido
+vuelve a mostrarse, puede juntar reportes para una revisión nueva. El ocultado reutiliza lo que ya existía
+(`posts.status = 'oculta'`, `sightings.hidden`) y agrega `businesses.hidden`, que las funciones públicas
+de negocios pasan a respetar. Reportar lo hace una función (no se escribe la tabla) que valida que el
+contenido sea visible y ajeno, y serializa los reportes de un mismo contenido con un lock para que el
+umbral no se saltee. Reportar dos veces no es un error: la app agradece igual.

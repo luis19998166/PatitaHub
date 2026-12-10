@@ -93,8 +93,17 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
                     onClick = { tab = 1 },
                     text = { Text(stringResource(R.string.admin_section_credits)) },
                 )
+                Tab(
+                    selected = tab == 2,
+                    onClick = { tab = 2 },
+                    text = { Text(stringResource(R.string.admin_section_reports)) },
+                )
             }
-            if (tab == 0) BusinessesSection(state, viewModel) else CreditsSection(snackbar)
+            when (tab) {
+                0 -> BusinessesSection(state, viewModel)
+                1 -> CreditsSection(snackbar)
+                else -> ReportsSection(snackbar)
+            }
         }
     }
 }

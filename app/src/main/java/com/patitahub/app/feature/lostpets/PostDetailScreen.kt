@@ -47,7 +47,10 @@ import com.patitahub.app.R
 import com.patitahub.app.core.model.PostDetail
 import com.patitahub.app.core.model.PostKind
 import com.patitahub.app.core.model.PostStatus
+import com.patitahub.app.core.model.ReportTarget
 import com.patitahub.app.core.model.Sighting
+import com.patitahub.app.feature.reports.ReportIconButton
+import com.patitahub.app.feature.reports.ReportTextButton
 import com.patitahub.app.feature.business.CenteredLoading
 import com.patitahub.app.feature.business.ErrorWithRetry
 import com.patitahub.app.feature.business.MessageBlock
@@ -96,7 +99,14 @@ fun PostDetailScreen(
 
     val post = state.post
     Scaffold(
-        topBar = { BackTopAppBar(post?.kind?.label().orEmpty(), onBack = onBack) },
+        topBar = {
+            BackTopAppBar(post?.kind?.label().orEmpty(), onBack = onBack) {
+                // Reportar (spec 5.6): solo publicaciones ajenas y vigentes.
+                if (post != null && !post.isMine && post.status == PostStatus.ACTIVE) {
+                    ReportIconButton(ReportTarget.POST, post.id)
+                }
+            }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         when {
@@ -380,6 +390,9 @@ private fun SightingItem(
                             Text(stringResource(R.string.post_detail_call))
                         }
                     }
+                }
+                if (!sighting.isMine) {
+                    ReportTextButton(ReportTarget.SIGHTING, sighting.id, Modifier.align(Alignment.End))
                 }
             }
         }
