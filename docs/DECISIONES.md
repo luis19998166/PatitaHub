@@ -1,0 +1,56 @@
+# Registro de decisiones (ADR)
+
+> Cada decisión importante: qué se decidió, por qué y qué alternativas se descartaron.
+> Formato: `D-NNN · Título — fecha — estado`.
+
+### D-001 · Kotlin + Jetpack Compose + Material 3 — 2026-12-10 — aceptada
+Es el stack oficial y recomendado por Google para Android nativo; M3 viene integrado en Compose.
+Descartado: Flutter / React Native (el requisito es Android Studio y nativo), XML Views (más lento de desarrollar).
+
+### D-002 · Supabase como backend — 2026-12-10 — aceptada
+Postgres con RLS, Auth y PostGIS (búsquedas por distancia) en un solo servicio, con librería oficial para Kotlin.
+
+### D-003 · OpenStreetMap para el mapa — 2026-12-10 — aceptada
+Gratis y sin API key ni cuenta de facturación. Google Maps queda como mejora futura.
+
+### D-004 · Login con celular + PIN de 6 dígitos, sin SMS — 2026-12-10 — aceptada (confirmada por el usuario)
+El pedido original era "registrar con número y listo". Sin ningún secreto, cualquiera que escriba el
+número de otra persona entraría a su cuenta (créditos, mascotas, publicaciones). El PIN no cuesta nada
+y lo evita. Implementación: Supabase Auth email+contraseña, con un email técnico interno
+`591XXXXXXXX@phone.patitahub.app` (el usuario nunca lo ve) y el PIN como contraseña.
+La unicidad del número se garantiza dos veces: email único en Auth + `UNIQUE` en `profiles.phone`.
+Migración futura: activar Phone Auth de Supabase con un proveedor de SMS.
+
+### D-005 · Créditos y plan Pro asignados por admin — 2026-12-10 — aceptada
+Sin pasarela de pago en el MVP. Historial de movimientos + funciones RPC que cobran de forma atómica.
+
+### D-006 · Fotos vía Cloudflare Worker con binding a R2 — 2026-12-10 — aceptada
+El Worker recibe la subida, valida la sesión de Supabase (`/auth/v1/user`), limita tipo y tamaño, guarda
+en R2 y sirve las imágenes. Así **no hay claves de R2 en la app** ni bucket público.
+Descartado: URLs prefirmadas S3 (requieren manejar claves S3) y bucket público `r2.dev` (con límite de uso y sin control).
+
+### D-007 · Zona de servicio como círculo configurable — 2026-12-10 — aceptada
+Aproximación del 8.º anillo con ~9 km desde la Plaza 24 de Septiembre, guardada en `app_config`.
+Radio de ~9 km confirmado por el usuario el 2026-12-10.
+Se puede reemplazar por un polígono exacto sin cambiar la app.
+
+### D-008 · Panel admin dentro de la app — 2026-12-10 — aceptada
+Pantallas visibles solo para el rol `admin`. Más rápido que un panel web para el MVP.
+
+### D-009 · Contacto solo por WhatsApp / llamada — 2026-12-10 — aceptada
+Un chat interno duplicaría el trabajo. El número de quien publica solo se usa en los botones de contacto
+y solo lo ven usuarios registrados.
+
+### D-010 · Foto obligatoria en adopción — 2026-12-10 — aceptada
+Igual que en mascotas perdidas y avistamientos: una publicación sin foto casi no genera contactos y
+facilita publicaciones falsas. Se valida en la BD (columna `NOT NULL`) y en la app.
+
+### D-011 · Ampliación del panel: 1 crédito = +1 mascota o +3 recordatorios — 2026-12-10 — aceptada
+Ampliaciones permanentes sobre el límite gratis (2 mascotas / 6 recordatorios activos). Los valores
+viven en `app_config` para ajustarlos sin publicar otra versión de la app. El cobro y el control del
+límite ocurren en la BD.
+
+### D-012 · Ocultado automático con 3 reportes distintos — 2026-12-10 — aceptada
+Al llegar a 3 reportes de usuarios distintos, el contenido pasa a `oculta` hasta que un admin lo revise
+(restaurar u ocultar definitivamente). Umbral configurable en `app_config`; cada usuario cuenta una sola
+vez por contenido (`UNIQUE` en BD).
