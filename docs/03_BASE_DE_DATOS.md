@@ -21,6 +21,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 |---|---|---|---|
 | 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ✅ 2026-12-10 (test OK en Supabase) |
 | 0002 | `0002_negocios.sql` | `businesses`, `products`, verificación, Pro, funciones públicas y de admin | ✅ aplicada (2026-12-10) |
+| 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ⬜ pendiente |
 
 ---
 
@@ -49,6 +50,7 @@ Claves iniciales:
 | `credit_extra_pets` | 1 | Mascotas por crédito (D-011) |
 | `credit_extra_reminders` | 3 | Recordatorios por crédito (D-011) |
 | `lost_pet_cost_credits` / `adoption_cost_credits` | 2 / 2 | Costo de publicar |
+| `admin_credit_adjust_max` | 100 | Máximo que el admin suma o quita por movimiento (0003) |
 | `post_expiry_days` | 30 | Vencimiento de publicaciones |
 | `report_hide_threshold` | 3 | Reportes para ocultar (D-012) |
 
@@ -61,6 +63,7 @@ Un perfil por usuario de Supabase Auth. **Se crea solo** al registrarse (trigger
 | `account_type` | enum `account_type` | `usuario` (defecto) \| `negocio` \| `admin` |
 | `first_name`, `last_name` | text | 2–50 caracteres, espacios limpiados |
 | `phone` | text **UNIQUE** | `CHECK ^\+591[67][0-9]{7}$`, normalizado por trigger |
+| `credits` | integer | Saldo (0003). `CHECK >= 0`, empieza en 0. La API no lo puede escribir: solo `grant_credits` / `spend_credits` (D-026) |
 | `created_at`, `updated_at` | timestamptz | `updated_at` lo mantiene el trigger |
 
 **Permisos y RLS**
@@ -133,6 +136,24 @@ Stock de un negocio. Crear y editar exige Pro vigente (trigger); borrar siempre 
 RLS: el dueño ve, crea, edita y borra los de su negocio (`owns_business()`); el admin ve todos; el resto lee
 solo por `business_products_public`.
 
+### `credit_transactions` (0003)
+Historial de créditos (spec 5.5). Una fila por movimiento.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | bigint identity PK | |
+| `user_id` | uuid → `profiles` | `ON DELETE CASCADE` |
+| `amount` | integer | ≠ 0: positivo suma, negativo gasta |
+| `balance_after` | integer | saldo después del movimiento, ≥ 0 |
+| `reason` | enum `credit_reason` | `asignacion_admin`, `ajuste_admin`, `mascota_perdida`, `adopcion`, `ampliacion_mascotas`, `ampliacion_recordatorios` |
+| `reference_id` | uuid | publicación o mascota relacionada (fases 8 y 9) |
+| `note` | text | ≤200 |
+| `created_by` | uuid → `profiles` | quién lo hizo (el admin); `ON DELETE SET NULL` |
+| `created_at` | timestamptz | |
+
+RLS: cada uno ve los suyos; el admin ve todos. Nadie escribe desde la API (sin INSERT/UPDATE/DELETE):
+solo `grant_credits` y `spend_credits`.
+
 ## Registro (cómo encaja con Supabase Auth — D-004, D-014)
 La app llama a `signUp` con:
 - `email` = `591XXXXXXXX@phone.patitahub.app` (técnico, derivado del celular normalizado)
@@ -165,6 +186,10 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `admin_review_business(id, estado, motivo)` | fila | Verificar o rechazar (rechazar exige motivo) | admin |
 | `admin_set_business_pro(id, hasta)` | fila | Activar Pro hasta una fecha futura, o quitarlo con null | admin |
 | `businesses_before_write()`, `products_before_write()` | trigger | Limpieza, zona, Pro y re-verificación | nadie (trigger) |
+| `grant_credits(usuario, cantidad, motivo, nota, por)` | int | Suma créditos y deja el movimiento; devuelve el saldo | nadie (solo otras funciones) |
+| `spend_credits(usuario, cantidad, motivo, referencia, nota, por)` | int | **Cobra** todo o nada; sin saldo falla con hint `creditos_insuficientes`. La usan las funciones que publican (fases 8 y 9) dentro de su transacción | nadie (solo otras funciones) |
+| `admin_find_user(celular)` | fila | Busca una cuenta por celular (normaliza) con su saldo | admin |
+| `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) o quita (−) de 1 a 100 créditos; no deja saldo negativo | admin |
 
 La app replica `normalize_bo_phone` y la validación de nombres en `core/validation/` (PhoneNumber,
 PersonName) para mostrar errores antes de enviar; la BD es la que decide.
@@ -186,3 +211,12 @@ negativo rechazado · un negocio no toca el stock de otro · un usuario ve el ne
 (radio recortado a 1–15 km), la ficha Pro y su stock, pero no las tablas · mover el negocio lo vuelve a
 pendiente y lo saca del mapa · sin Pro se ocultan datos Pro y stock, no se cargan ni editan, pero sí se
 quitan datos y se borran productos · anónimo no accede a nada.
+
+## Tests SQL (`0003_creditos_test.sql`)
+Saldo inicial 0 · el usuario no cambia su saldo, no escribe el historial ni llama a `grant_credits`,
+`spend_credits` o las funciones de admin · el admin busca por celular (con espacios o +591; inválido
+rechazado; sin cuenta → 0 filas), suma y quita (no deja negativo, rechaza 0, más de 100 y usuarios
+inexistentes) y ve el historial ajeno · el historial guarda monto, saldo, motivo, nota limpia y quién lo
+hizo; cada usuario ve solo el suyo · cobro: deja la referencia, sin saldo falla con
+`creditos_insuficientes` sin cambiar nada, saldo exacto llega a 0, y si la operación que cobra falla
+después el cobro se deshace · anónimo no accede.

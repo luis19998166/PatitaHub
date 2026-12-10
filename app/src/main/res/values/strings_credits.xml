@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cuenta -->
+    <string name="credits_card_title">Créditos</string>
+    <string name="credits_card_hint">Los créditos los carga el equipo de PatitaHub. Sirven para publicar mascotas perdidas o en adopción y ampliar tu panel de mascotas.</string>
+    <string name="credits_see_history">Ver historial</string>
+    <string name="credits_balance_error">No se pudo cargar el saldo</string>
+    <string name="credits_retry">Reintentar</string>
+    <string name="credits_balance_label">Saldo: %1$d</string>
+
+    <!-- Historial -->
+    <string name="credits_history_title">Historial de créditos</string>
+    <string name="credits_history_current">Saldo actual</string>
+    <string name="credits_history_empty">Todavía no tenés movimientos.</string>
+    <string name="credits_reason_admin_grant">Asignado por PatitaHub</string>
+    <string name="credits_reason_admin_adjust">Ajuste de PatitaHub</string>
+    <string name="credits_reason_lost_pet">Mascota perdida publicada</string>
+    <string name="credits_reason_adoption">Adopción publicada</string>
+    <string name="credits_reason_extra_pets">Ampliación de mascotas</string>
+    <string name="credits_reason_extra_reminders">Ampliación de recordatorios</string>
+    <string name="credits_reason_unknown">Movimiento</string>
+
+    <!-- Admin: créditos -->
+    <string name="admin_section_credits">Créditos</string>
+    <string name="admin_credits_phone_label">Celular</string>
+    <string name="admin_credits_phone_invalid">Celular inválido: 8 dígitos, empieza con 6 o 7</string>
+    <string name="admin_credits_search">Buscar</string>
+    <string name="admin_credits_not_found">No hay ninguna cuenta con ese celular.</string>
+    <string name="admin_credits_user_balance">Saldo: %1$d créditos</string>
+    <string name="admin_credits_amount_label">Cantidad</string>
+    <string name="admin_credits_amount_invalid">Ingresá un número entre 1 y 100</string>
+    <string name="admin_credits_note_label">Nota (opcional)</string>
+    <string name="admin_credits_add">Sumar</string>
+    <string name="admin_credits_remove">Quitar</string>
+    <string name="admin_credits_confirm_add">¿Sumar %1$d créditos a %2$s?</string>
+    <string name="admin_credits_confirm_remove">¿Quitar %1$d créditos a %2$s?</string>
+    <string name="admin_credits_confirm">Confirmar</string>
+    <string name="admin_credits_done">Saldo actualizado: %1$d créditos</string>
+</resources>

@@ -11,7 +11,7 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 4 | Worker de fotos (R2) + subida desde la app | ✅ |
 | 5 | Mapa OSM: ubicación, radio ajustable, capas, zona de servicio | ✅ |
 | 6 | Negocios: perfil gratis, verificación, Pro (teléfono, stock, personalización) | ✅ 0002 aplicada; negocio verificado visible en el mapa y su ficha. Pro y stock probados con tests, falta probarlos a mano |
-| 7 | Créditos: historial, RPC de cobro, saldo en la app | ⬜ |
+| 7 | Créditos: historial, RPC de cobro, saldo en la app | 🟡 código y tests listos; falta aplicar 0003 en Supabase y probar |
 | 8 | Mascotas perdidas + avistamientos + adopción + vencimiento a 30 días | ⬜ |
 | 9 | Mis mascotas + recordatorios + notificaciones + límites gratis/ampliación | ⬜ |
 | 10 | Reportes + panel admin | ⬜ |

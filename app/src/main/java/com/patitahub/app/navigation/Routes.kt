@@ -20,6 +20,10 @@ import kotlinx.serialization.Serializable
 /** Diagnóstico de subida de fotos (solo builds debug). */
 @Serializable data object MediaTest
 
+// --- Créditos (Fase 7) ---
+/** Historial de créditos de la cuenta propia. */
+@Serializable data object CreditHistory
+
 // --- Negocios (Fase 6) ---
 /** Crear o editar los datos básicos del negocio propio (nombre, tipo, ubicación). */
 @Serializable data object BusinessEdit

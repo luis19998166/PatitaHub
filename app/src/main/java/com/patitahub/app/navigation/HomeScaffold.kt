@@ -82,7 +82,11 @@ fun HomeScaffold(
                 )
             }
             composable<AccountTab> {
-                AccountScreen(onOpenAdmin = actions.openAdmin, onOpenMediaTest = actions.openMediaTest)
+                AccountScreen(
+                    onOpenAdmin = actions.openAdmin,
+                    onOpenMediaTest = actions.openMediaTest,
+                    onOpenCreditHistory = actions.openCreditHistory,
+                )
             }
         }
     }
@@ -92,6 +96,7 @@ fun HomeScaffold(
 data class HomeActions(
     val openAdmin: () -> Unit,
     val openMediaTest: () -> Unit,
+    val openCreditHistory: () -> Unit,
     val openBusiness: (businessId: String) -> Unit,
     val editBusiness: () -> Unit,
     val editBusinessPro: () -> Unit,

@@ -154,3 +154,12 @@ Cargar o cambiar datos Pro y productos exige Pro vigente (trigger). Si el Pro ve
 quedan guardados pero no se muestran a nadie más; al renovar, vuelven a aparecer. El dueño siempre puede
 quitar datos y borrar productos. El MVP no tiene pagos: el admin activa el Pro con una fecha de
 vencimiento (1, 3, 6 o 12 meses desde el panel).
+
+### D-026 · Créditos: saldo en `profiles.credits` + historial; solo funciones de la BD los mueven — 2026-12-10 — aceptada
+El saldo vive en una columna con `CHECK >= 0` y cada movimiento queda en `credit_transactions` con el
+saldo resultante. Ninguna cuenta puede escribir ninguno de los dos desde la API: suman y cobran
+`grant_credits` y `spend_credits`, que no son llamables desde la app. El cobro es un único `UPDATE ...
+WHERE credits >= cantidad` (dos cobros simultáneos no dejan saldo negativo) y lo hacen las funciones que
+publican, en la misma transacción: si la publicación falla, el cobro se deshace. El admin suma o quita
+de 1 a 100 por movimiento (`app_config.admin_credit_adjust_max`) buscando la cuenta por celular. Las
+cuentas de negocio no usan créditos (el Pro se asigna aparte, D-025).

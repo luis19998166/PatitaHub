@@ -11,6 +11,8 @@ enum class DataError {
     OUTSIDE_ZONE,
     /** Hace falta el plan Pro vigente. */
     REQUIRES_PRO,
+    /** No alcanzan los créditos (lo rechaza la BD al cobrar). */
+    INSUFFICIENT_CREDITS,
     /** Ya existe (p. ej. un segundo negocio en la misma cuenta). */
     ALREADY_EXISTS,
     /** Sin permiso para esa acción. */
@@ -47,6 +49,7 @@ fun Throwable.toDataError(): DataError = when (this) {
     is PostgrestRestException -> when {
         hint == "zona_servicio" -> DataError.OUTSIDE_ZONE
         hint == "requiere_pro" -> DataError.REQUIRES_PRO
+        hint == "creditos_insuficientes" -> DataError.INSUFFICIENT_CREDITS
         code == "23505" -> DataError.ALREADY_EXISTS
         code == "42501" -> DataError.NOT_ALLOWED
         code == "P0002" || code == "PGRST116" -> DataError.NOT_FOUND

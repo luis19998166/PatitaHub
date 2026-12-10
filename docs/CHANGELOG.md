@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 · Fase 7
+- Migración `0003_creditos.sql`: saldo en `profiles.credits` (nunca negativo) e historial en
+  `credit_transactions`. Nadie los escribe desde la API: `grant_credits` y `spend_credits` son internas;
+  el cobro es todo o nada y se deshace si falla la operación que lo usa (D-026). El admin busca una cuenta
+  por celular y suma o quita de 1 a 100 créditos. Tests SQL nuevos, en verde en local.
+- App: tarjeta de saldo en Cuenta (no en cuentas negocio), pantalla de historial y pestaña Créditos en
+  el panel admin (buscar por celular, sumar o quitar con confirmación). Error nuevo de "créditos
+  insuficientes" para las fases 8 y 9.
+- Pantallas hechas con un subagente (según CLAUDE.md) y revisadas. 156 tests unitarios.
+
 ## 2026-12-10 · Fase 6
 - Migración `0002_negocios.sql`: `businesses` (uno por cuenta de negocio, en la zona de servicio, pendiente
   hasta que el admin lo verifica) y `products` (stock, solo Pro). Funciones públicas que solo muestran

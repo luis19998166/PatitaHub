@@ -18,15 +18,19 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,6 +55,7 @@ import com.patitahub.app.ui.components.message
 fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
 
     val message = state.message
     val messageText = when (message) {
@@ -76,20 +81,26 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
         topBar = { BackTopAppBar(stringResource(R.string.screen_admin), onBack) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        // Hoy el panel solo tiene "Negocios"; créditos y reportes se suman como otras secciones.
         Column(Modifier.fillMaxSize().padding(padding)) {
-            BusinessesSection(state, viewModel)
+            PrimaryTabRow(selectedTabIndex = tab) {
+                Tab(
+                    selected = tab == 0,
+                    onClick = { tab = 0 },
+                    text = { Text(stringResource(R.string.admin_section_businesses)) },
+                )
+                Tab(
+                    selected = tab == 1,
+                    onClick = { tab = 1 },
+                    text = { Text(stringResource(R.string.admin_section_credits)) },
+                )
+            }
+            if (tab == 0) BusinessesSection(state, viewModel) else CreditsSection(snackbar)
         }
     }
 }
 
 @Composable
 private fun BusinessesSection(state: AdminUiState, viewModel: AdminViewModel) {
-    Text(
-        stringResource(R.string.admin_section_businesses),
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
-    )
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

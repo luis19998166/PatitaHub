@@ -1,0 +1,53 @@
+package com.patitahub.app.core.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/** Motivo de un movimiento de créditos (`public.credit_reason`). */
+enum class CreditReason(val dbValue: String) {
+    ADMIN_GRANT("asignacion_admin"),
+    ADMIN_ADJUST("ajuste_admin"),
+    LOST_PET("mascota_perdida"),
+    ADOPTION("adopcion"),
+    EXTRA_PETS("ampliacion_mascotas"),
+    EXTRA_REMINDERS("ampliacion_recordatorios"),
+    ;
+
+    companion object {
+        fun fromDb(value: String): CreditReason? = entries.firstOrNull { it.dbValue == value }
+    }
+}
+
+/** Fila de `public.credit_transactions`. `amount` > 0 suma, < 0 gasta. */
+@Serializable
+data class CreditTransaction(
+    val id: Long,
+    val amount: Int,
+    @SerialName("balance_after") val balanceAfter: Int,
+    @SerialName("reason") val reasonDb: String,
+    @SerialName("reference_id") val referenceId: String? = null,
+    val note: String? = null,
+    @SerialName("created_at") val createdAtRaw: String,
+) {
+    /** Null si la BD devuelve un motivo que esta versión de la app no conoce. */
+    val reason: CreditReason? get() = CreditReason.fromDb(reasonDb)
+    val createdAt get() = parseTimestamp(createdAtRaw)
+
+    companion object {
+        const val COLUMNS = "id,amount,balance_after,reason,reference_id,note,created_at"
+    }
+}
+
+/** Resultado de `admin_find_user`. */
+@Serializable
+data class AdminUser(
+    val id: String,
+    @SerialName("first_name") val firstName: String,
+    @SerialName("last_name") val lastName: String,
+    val phone: String,
+    @SerialName("account_type") val accountTypeDb: String,
+    val credits: Int,
+) {
+    val fullName: String get() = "$firstName $lastName"
+    val accountType: AccountType get() = AccountType.fromDb(accountTypeDb) ?: AccountType.USUARIO
+}

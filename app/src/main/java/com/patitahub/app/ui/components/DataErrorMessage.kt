@@ -10,6 +10,7 @@ fun DataError.message(): String = stringResource(
     when (this) {
         DataError.OUTSIDE_ZONE -> R.string.data_error_outside_zone
         DataError.REQUIRES_PRO -> R.string.data_error_requires_pro
+        DataError.INSUFFICIENT_CREDITS -> R.string.data_error_insufficient_credits
         DataError.ALREADY_EXISTS -> R.string.data_error_already_exists
         DataError.NOT_ALLOWED -> R.string.data_error_not_allowed
         DataError.INVALID -> R.string.data_error_invalid

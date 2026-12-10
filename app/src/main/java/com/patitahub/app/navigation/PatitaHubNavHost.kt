@@ -12,6 +12,7 @@ import androidx.navigation.toRoute
 import com.patitahub.app.core.auth.AuthState
 import com.patitahub.app.core.model.AccountType
 import com.patitahub.app.feature.admin.AdminScreen
+import com.patitahub.app.feature.credits.CreditHistoryScreen
 import com.patitahub.app.feature.auth.LoginScreen
 import com.patitahub.app.feature.auth.RegisterScreen
 import com.patitahub.app.feature.auth.WelcomeScreen
@@ -55,6 +56,7 @@ fun PatitaHubNavHost(
                 actions = HomeActions(
                     openAdmin = { navController.navigate(Admin) },
                     openMediaTest = { navController.navigate(MediaTest) },
+                    openCreditHistory = { navController.navigate(CreditHistory) },
                     openBusiness = { id -> navController.navigate(BusinessDetail(id)) },
                     editBusiness = { navController.navigate(BusinessEdit) },
                     editBusinessPro = { navController.navigate(BusinessProEdit) },
@@ -67,6 +69,9 @@ fun PatitaHubNavHost(
         }
         composable<MediaTest> {
             MediaTestScreen(onBack = navController::popBackStack)
+        }
+        composable<CreditHistory> {
+            CreditHistoryScreen(onBack = navController::popBackStack)
         }
         composable<BusinessEdit> {
             BusinessEditScreen(onDone = navController::popBackStack)

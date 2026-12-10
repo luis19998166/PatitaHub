@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.AssistChip
@@ -29,11 +31,13 @@ import com.patitahub.app.BuildConfig
 import com.patitahub.app.R
 import com.patitahub.app.core.model.AccountType
 import com.patitahub.app.core.validation.PhoneNumber
+import com.patitahub.app.feature.credits.CreditsCard
 
 @Composable
 fun AccountScreen(
     onOpenAdmin: () -> Unit,
     onOpenMediaTest: () -> Unit,
+    onOpenCreditHistory: () -> Unit,
     viewModel: AccountViewModel = hiltViewModel(),
 ) {
     val profile by viewModel.profile.collectAsStateWithLifecycle()
@@ -41,6 +45,7 @@ fun AccountScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -60,6 +65,10 @@ fun AccountScreen(
             )
             AssistChip(onClick = {}, label = { Text(stringResource(p.accountType.labelRes())) })
             Spacer(Modifier.height(8.dp))
+            if (p.accountType != AccountType.NEGOCIO) {
+                CreditsCard(onOpenHistory = onOpenCreditHistory)
+                Spacer(Modifier.height(8.dp))
+            }
             if (p.accountType == AccountType.ADMIN) {
                 FilledTonalButton(onClick = onOpenAdmin) {
                     Text(stringResource(R.string.account_open_admin))
