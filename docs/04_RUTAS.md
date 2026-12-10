@@ -22,6 +22,9 @@
 | `PostCreate` | `kind`: `perdida` \| `adopcion` | Publicar: foto obligatoria, especie, nombre y fecha de pérdida (perdida) o motivo y edad (adopción), descripción, ubicación en el mapa, costo en créditos y saldo | 8 | ✅ |
 | `PostDetailRoute` | `postId` | Ficha de una publicación: foto, datos, cómo llegar, contacto (WhatsApp / llamar), "La vi"; la dueña la marca encontrada / adoptada y ve los avistamientos en un mapa con su contacto. Se abre desde Encuentra y desde el mapa | 8 | ✅ |
 | `SightingCreate` | `postId` | Avisar que se vio una mascota perdida: foto obligatoria, ubicación, fecha y hora, comentario | 8 | ✅ |
+| `PetEdit` | `petId?` (null = nueva) | Crear o editar mascota: foto, nombre, especie, raza, sexo, nacimiento aproximado, notas; borrar | 9 | ✅ |
+| `PetDetailRoute` | `petId` | Ficha de la mascota: datos, recordatorios activos (hecho, editar, agregar o ampliar) e historial | 9 | ✅ |
+| `ReminderEdit` | `petId`, `reminderId?` | Crear o editar recordatorio: tipo, título, fecha y hora, repetición, notas; borrar | 9 | ✅ |
 
 **La sesión manda (D-017).** `PatitaHubApp` observa `AuthRepository.authState`:
 - `Loading` → pantalla de carga (al abrir la app, mientras se lee la sesión guardada y el perfil).
@@ -44,7 +47,7 @@ de la Fase 1 se quitaron.
 |---|---|---|---|
 | `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Negocios verificados (fase 6, abre `BusinessDetail`) y publicaciones vigentes de perdidas y adopción (fase 8, abre `PostDetailRoute`) | 5 / 6 / 8 | ✅ |
 | `LostPetsTab` | Encuentra: pestañas Perdidas, En adopción (vigentes en el radio del mapa) y Mías (publicaciones propias); botón Publicar | 8 | ✅ |
-| `MyPetsTab` | Mis mascotas y recordatorios | 9 | ⬜ |
+| `MyPetsTab` | Mis mascotas: uso del plan, próximos recordatorios (marcar hecho), lista de mascotas, agregar (o ampliar con 1 crédito) | 9 | ✅ |
 | `MyBusinessTab` | Mi negocio: registrarlo, estado de verificación (pendiente / verificado / rechazado con motivo), estado del Pro y accesos a editar | 6 | ✅ |
 | `StockTab` | Stock (Pro): lista de productos, disponible / agotado, agregar y editar | 6 | ✅ |
 | `AccountTab` | Cuenta: nombre, celular, tipo de cuenta, saldo de créditos con acceso al historial (no en cuentas negocio, fase 7), acceso a admin (solo admin), cerrar sesión | 3 / 7 | ✅ |

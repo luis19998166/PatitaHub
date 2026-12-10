@@ -23,6 +23,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0002 | `0002_negocios.sql` | `businesses`, `products`, verificación, Pro, funciones públicas y de admin | ✅ aplicada (2026-12-10) |
 | 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ✅ aplicada (2026-12-10) |
 | 0004 | `0004_publicaciones.sql` | `posts` (perdidas y adopción), `sightings`, publicar con cobro, vencimiento, avistamientos | ✅ aplicada (2026-12-10) |
+| 0005 | `0005_mascotas.sql` | `pets`, `reminders`, `reminder_log`, límites gratis y ampliación con créditos | ⬜ pendiente |
 
 ---
 
@@ -65,6 +66,7 @@ Un perfil por usuario de Supabase Auth. **Se crea solo** al registrarse (trigger
 | `first_name`, `last_name` | text | 2–50 caracteres, espacios limpiados |
 | `phone` | text **UNIQUE** | `CHECK ^\+591[67][0-9]{7}$`, normalizado por trigger |
 | `credits` | integer | Saldo (0003). `CHECK >= 0`, empieza en 0. La API no lo puede escribir: solo `grant_credits` / `spend_credits` (D-026) |
+| `extra_pets`, `extra_reminders` | integer | Cupos comprados con créditos (0005, D-011). `CHECK >= 0`; solo los cambia `buy_extension` |
 | `created_at`, `updated_at` | timestamptz | `updated_at` lo mantiene el trigger |
 
 **Permisos y RLS**
@@ -198,6 +200,50 @@ Avistamientos de una mascota perdida (gratis, cualquier usuario con sesión, tam
 RLS: el autor ve los suyos y el admin todos; el dueño de la publicación los ve (con el contacto de quien
 avisó) por `post_sightings`.
 
+### `pets` (0005)
+Fichas de mascota (spec 5.4). Límite: `free_pet_limit` (2) + `profiles.extra_pets` (D-011, D-028).
+Las cuentas de negocio no tienen mascotas.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `owner_id` | uuid → `profiles` | lo pone el trigger (`auth.uid()`); no cambia |
+| `name` | text | 1–40, obligatorio |
+| `species` | enum `species` | `perro` \| `gato` \| `otro` |
+| `breed` | text | ≤40, opcional |
+| `sex` | enum `pet_sex` | `macho` \| `hembra` \| `desconocido` (defecto) |
+| `birth_date` | date | aproximada, opcional, no futura |
+| `photo_key` | text | opcional, clave `pet/…` del propio dueño |
+| `notes` | text | ≤500, opcional |
+| `created_at`, `updated_at` | timestamptz | |
+
+RLS: cada dueño ve, crea, edita y borra las suyas (privilegios por columna: no elige dueño). El trigger
+bloquea el perfil al crear para que dos altas a la vez no pasen el límite (hint `limite_mascotas`).
+Borrar una mascota borra sus recordatorios e historial.
+
+### `reminders` (0005)
+Recordatorios **activos** (spec 5.4). Límite: `free_reminder_limit` (6) + `profiles.extra_reminders`.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `pet_id` | uuid → `pets` | de una mascota propia; `ON DELETE CASCADE` |
+| `owner_id` | uuid → `profiles` | sale de la mascota (trigger) |
+| `kind` | enum `reminder_kind` | `vacuna` \| `desparasitacion` \| `bano` \| `consulta` \| `medicamento` \| `otro` |
+| `title` | text | ≤60, opcional |
+| `due_at` | timestamptz | fecha y hora |
+| `repeat` | enum `reminder_repeat` | `ninguna` \| `semanal` \| `mensual` \| `anual` |
+| `notes` | text | ≤300, opcional |
+| `created_at`, `updated_at` | timestamptz | |
+
+RLS: cada dueño ve, crea, edita y borra los suyos; no puede colgar uno de una mascota ajena ni moverlo
+a una (hint `limite_recordatorios` al pasar el límite). Marcar hecho va por `complete_reminder`.
+
+### `reminder_log` (0005)
+Historial de recordatorios hechos. Solo lo escribe `complete_reminder`; cada dueño ve el suyo.
+Columnas: `id`, `reminder_id` (→ `reminders`, `SET NULL`), `pet_id`, `owner_id`, `kind`, `title`,
+`due_at`, `done_at`.
+
 ## Registro (cómo encaja con Supabase Auth — D-004, D-014)
 La app llama a `signUp` con:
 - `email` = `591XXXXXXXX@phone.patitahub.app` (técnico, derivado del celular normalizado)
@@ -242,6 +288,12 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `post_public(id)` | fila | Ficha con nombre y celular del dueño; cerradas o vencidas solo para el dueño y el admin. `status` incluye `vencida` | `authenticated` |
 | `post_sightings(id)` | tabla | Avistamientos: el dueño y el admin ven todos con el contacto de quien avisó; los demás, solo los suyos | `authenticated` |
 | `posts_before_write()`, `sightings_before_write()` | trigger | Limpieza, zona, foto propia, fechas, vencimiento y campos fijos | nadie (trigger) |
+| `pet_limit(usuario)`, `reminder_limit(usuario)` | int | Límite gratis + cupos comprados | nadie (internas) |
+| `my_limits()` | fila | Uso y límite de mascotas y recordatorios, cupos por crédito y saldo | `authenticated` |
+| `buy_extension(tipo)` | int | `mascotas` (+1) o `recordatorios` (+3): **cobra 1 crédito** y amplía para siempre; devuelve el límite nuevo | `authenticated` (no negocios) |
+| `complete_reminder(id)` | fila \| nada | Marca hecho: pasa al historial; si se repite avanza a la próxima fecha futura, si no deja de estar activo | dueño |
+| `next_due_at(fecha, repetición)` | timestamptz | Próximo paso de la repetición que quede en el futuro | nadie (interna) |
+| `pets_before_write()`, `reminders_before_write()` | trigger | Dueño, límites, foto propia, fechas y campos fijos | nadie (trigger) |
 
 La app replica `normalize_bo_phone` y la validación de nombres en `core/validation/` (PhoneNumber,
 PersonName) para mostrar errores antes de enviar; la BD es la que decide.
@@ -283,3 +335,14 @@ ajena, no futuro, no fuera de zona) y no cierra publicaciones ajenas · un terce
 ajenos · la dueña ve el contacto de quien avistó y la marca encontrada (dos veces falla) · cerrada: sale
 del mapa, nadie más la ve y no se avista · vencida: sale del mapa, la dueña la ve "vencida" y la puede
 cerrar · el admin ve todo · anónimo no accede.
+
+## Tests SQL (`0005_mascotas_test.sql`)
+Crear mascota limpia textos y pone el dueño · foto ajena o de otro tipo y nacimiento futuro rechazados ·
+la tercera mascota falla con `limite_mascotas` · `my_limits` · el usuario no edita sus cupos ni elige
+dueño · ampliar sin créditos falla sin dar cupo; con créditos suma +1 mascota y +3 recordatorios, deja
+el movimiento y rechaza tipos inválidos sin cobrar · el décimo recordatorio (con 9 de límite) falla con
+`limite_recordatorios` · hecho de una vez: sale de activos, queda en el historial y libera lugar · semanal
+atrasado avanza al próximo paso futuro · otro usuario no ve ni toca mascotas, recordatorios ni historial
+ajenos, no cuelga recordatorios de mascotas ajenas ni completa los ajenos · no se mueve un recordatorio a
+una mascota ajena · una cuenta de negocio no crea mascotas ni amplía · borrar la mascota borra sus
+recordatorios y su historial.

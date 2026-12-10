@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ficha de mascota -->
+    <string name="pet_detail_edit">Editar mascota</string>
+    <string name="pet_detail_not_found">No encontramos esa mascota.</string>
+    <string name="pet_detail_photo">Foto de %1$s</string>
+    <string name="pet_detail_born">Nació aprox. el %1$s</string>
+    <plurals name="pet_detail_age_years">
+        <item quantity="one">%d año</item>
+        <item quantity="other">%d años</item>
+    </plurals>
+    <plurals name="pet_detail_age_months">
+        <item quantity="one">%d mes</item>
+        <item quantity="other">%d meses</item>
+    </plurals>
+    <string name="pet_detail_age_less_than_month">menos de un mes</string>
+    <string name="pet_detail_reminders">Recordatorios (%1$d)</string>
+    <string name="pet_detail_reminders_empty">No hay recordatorios activos.</string>
+    <string name="pet_detail_overdue">Atrasado</string>
+    <string name="pet_detail_done">Hecho</string>
+    <string name="pet_detail_done_next">Listo. Próximo: %1$s</string>
+    <string name="pet_detail_done_history">Listo, quedó en el historial.</string>
+    <string name="pet_detail_add_reminder">Agregar recordatorio</string>
+    <string name="pet_detail_history">Historial</string>
+    <string name="pet_detail_history_empty">Todavía no marcaste nada como hecho.</string>
+    <string name="pet_detail_history_done_on">Hecho el %1$s</string>
+
+    <!-- Alta y edición de recordatorio -->
+    <string name="reminder_edit_title_new">Nuevo recordatorio</string>
+    <string name="reminder_edit_title_edit">Editar recordatorio</string>
+    <string name="reminder_edit_not_found">No encontramos ese recordatorio.</string>
+    <string name="reminder_edit_kind">Tipo</string>
+    <string name="reminder_edit_kind_error">Elegí un tipo de recordatorio.</string>
+    <string name="reminder_edit_name">Título (opcional)</string>
+    <string name="reminder_edit_name_hint">Ej.: Antirrábica</string>
+    <string name="reminder_edit_name_error">El título puede tener hasta %1$d caracteres.</string>
+    <string name="reminder_edit_when">Fecha y hora</string>
+    <string name="reminder_edit_date">Fecha</string>
+    <string name="reminder_edit_time">Hora</string>
+    <string name="reminder_edit_past_error">Elegí una fecha y hora que todavía no pasó.</string>
+    <string name="reminder_edit_repeat">Repetición</string>
+    <string name="reminder_edit_notes">Notas (opcional)</string>
+    <string name="reminder_edit_notes_error">Las notas pueden tener hasta %1$d caracteres.</string>
+    <string name="reminder_edit_counter">%1$d/%2$d</string>
+    <string name="reminder_edit_save">Guardar</string>
+    <string name="reminder_edit_delete">Borrar recordatorio</string>
+    <string name="reminder_edit_delete_confirm">¿Borrar este recordatorio? No se puede deshacer.</string>
+    <string name="reminder_edit_delete_yes">Borrar</string>
+    <string name="reminder_edit_dialog_ok">Aceptar</string>
+    <string name="reminder_edit_dialog_cancel">Cancelar</string>
+</resources>

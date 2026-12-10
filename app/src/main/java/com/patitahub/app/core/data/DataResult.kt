@@ -15,6 +15,8 @@ enum class DataError {
     INSUFFICIENT_CREDITS,
     /** La publicación ya está cerrada o vencida. */
     POST_CLOSED,
+    /** Se llegó al límite de mascotas o recordatorios (se amplía con créditos, D-011). */
+    LIMIT_REACHED,
     /** Ya existe (p. ej. un segundo negocio en la misma cuenta). */
     ALREADY_EXISTS,
     /** Sin permiso para esa acción. */
@@ -53,6 +55,7 @@ fun Throwable.toDataError(): DataError = when (this) {
         hint == "requiere_pro" -> DataError.REQUIRES_PRO
         hint == "creditos_insuficientes" -> DataError.INSUFFICIENT_CREDITS
         hint == "publicacion_cerrada" -> DataError.POST_CLOSED
+        hint == "limite_mascotas" || hint == "limite_recordatorios" -> DataError.LIMIT_REACHED
         code == "23505" -> DataError.ALREADY_EXISTS
         code == "42501" -> DataError.NOT_ALLOWED
         code == "P0002" || code == "PGRST116" -> DataError.NOT_FOUND

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 · Fase 9
+- Migración `0005_mascotas.sql`: `pets`, `reminders` (solo activos) y `reminder_log` (historial). Límite
+  gratis de 2 mascotas y 6 recordatorios activos controlado por triggers en la BD; `buy_extension` cobra 1
+  crédito y suma +1 mascota o +3 recordatorios para siempre (D-011, D-028). Marcar hecho pasa al historial
+  y, si se repite, avanza a la próxima fecha futura. Tests SQL en verde en local.
+- App: pestaña Mis mascotas (uso del plan, próximos recordatorios con "Hecho", lista de mascotas, agregar
+  o ampliar con 1 crédito), alta y edición de mascota con foto, ficha con recordatorios e historial, y alta
+  y edición de recordatorios (tipo, fecha y hora, repetición). Error nuevo "llegaste al límite".
+- Notificaciones locales con WorkManager: se programan al iniciar sesión y tras cada cambio, se borran al
+  cerrar sesión. Nueva dependencia `androidx.work:work-runtime-ktx` y permiso `POST_NOTIFICATIONS`.
+- Pantallas hechas con dos subagentes en paralelo (según CLAUDE.md) y revisadas. 261 tests unitarios.
+
 ## 2026-12-10 · Fase 8
 - Migración `0004_publicaciones.sql`: `posts` (perdidas y adopción en una tabla, D-027) y `sightings`.
   Publicar cobra 2 créditos en la misma función (sin saldo no queda nada), foto obligatoria del propio

@@ -47,6 +47,16 @@ import kotlinx.serialization.Serializable
 /** Avisar que se vio una mascota perdida. */
 @Serializable data class SightingCreate(val postId: String)
 
+// --- Mis mascotas (Fase 9) ---
+/** Crear (petId null) o editar una mascota. */
+@Serializable data class PetEdit(val petId: String? = null)
+
+/** Ficha de una mascota: datos, recordatorios activos e historial. */
+@Serializable data class PetDetailRoute(val petId: String)
+
+/** Crear (reminderId null) o editar un recordatorio de una mascota. */
+@Serializable data class ReminderEdit(val petId: String, val reminderId: String? = null)
+
 // --- Pestañas dentro de Home ---
 @Serializable data object MapTab
 @Serializable data object LostPetsTab

@@ -101,6 +101,9 @@ dependencies {
     // Mapa (OpenStreetMap, D-003 / D-021)
     implementation(libs.osmdroid.android)
 
+    // Recordatorios: notificaciones locales programadas (D-028)
+    implementation(libs.androidx.work.runtime.ktx)
+
     // Tests unitarios
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

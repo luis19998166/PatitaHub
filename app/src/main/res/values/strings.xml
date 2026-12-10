@@ -78,6 +78,7 @@
     <string name="data_error_requires_pro">Esto requiere el plan Pro vigente.</string>
     <string name="data_error_insufficient_credits">No te alcanzan los créditos para esto.</string>
     <string name="data_error_post_closed">Esta publicación ya está cerrada o vencida.</string>
+    <string name="data_error_limit_reached">Llegaste al límite de tu plan. Podés ampliarlo con créditos.</string>
     <string name="data_error_already_exists">Ya existe. Tu cuenta solo puede tener un negocio.</string>
     <string name="data_error_not_allowed">No tenés permiso para hacer eso.</string>
     <string name="data_error_invalid">Revisá los datos: alguno no es válido.</string>

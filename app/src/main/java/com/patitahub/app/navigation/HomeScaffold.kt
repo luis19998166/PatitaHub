@@ -70,7 +70,7 @@ fun HomeScaffold(
             composable<LostPetsTab> {
                 LostPetsScreen(onOpenPost = actions.openPost, onCreatePost = actions.createPost)
             }
-            composable<MyPetsTab> { MyPetsScreen() }
+            composable<MyPetsTab> { MyPetsScreen(onOpenPet = actions.openPet, onAddPet = actions.addPet) }
             composable<MyBusinessTab> {
                 MyBusinessScreen(
                     onEdit = actions.editBusiness,
@@ -102,6 +102,8 @@ data class HomeActions(
     val openCreditHistory: () -> Unit,
     val openPost: (postId: String) -> Unit,
     val createPost: (kind: PostKind) -> Unit,
+    val openPet: (petId: String) -> Unit,
+    val addPet: () -> Unit,
     val openBusiness: (businessId: String) -> Unit,
     val editBusiness: () -> Unit,
     val editBusinessPro: () -> Unit,

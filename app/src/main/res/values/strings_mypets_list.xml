@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lista de mis mascotas -->
+    <string name="mypets_empty">Todavía no agregaste mascotas.</string>
+    <string name="mypets_add">Agregar mascota</string>
+    <string name="mypets_usage">Mascotas: %1$d de %2$d · Recordatorios: %3$d de %4$d</string>
+    <string name="mypets_upcoming_title">Próximos recordatorios</string>
+    <string name="mypets_reminder_line">%1$s · %2$s</string>
+    <string name="mypets_overdue">Atrasado</string>
+    <string name="mypets_done">Hecho</string>
+    <string name="mypets_next">Próximo: %1$s el %2$s</string>
+    <string name="mypets_no_reminders">Sin recordatorios</string>
+
+    <!-- Diálogo de ampliar (compartido) -->
+    <string name="mypets_extend_title">Llegaste al límite</string>
+    <plurals name="mypets_extend_pets">
+        <item quantity="one">Tu plan permite %1$d mascota. Con 1 crédito sumás %2$d más, para siempre.</item>
+        <item quantity="other">Tu plan permite %1$d mascotas. Con 1 crédito sumás %2$d más, para siempre.</item>
+    </plurals>
+    <plurals name="mypets_extend_reminders">
+        <item quantity="one">Tu plan permite %1$d recordatorio activo. Con 1 crédito sumás %2$d más, para siempre.</item>
+        <item quantity="other">Tu plan permite %1$d recordatorios activos. Con 1 crédito sumás %2$d más, para siempre.</item>
+    </plurals>
+    <plurals name="mypets_extend_credits">
+        <item quantity="one">Tenés %1$d crédito.</item>
+        <item quantity="other">Tenés %1$d créditos.</item>
+    </plurals>
+    <string name="mypets_extend_no_credits">Pedí créditos al equipo de PatitaHub desde Cuenta.</string>
+    <string name="mypets_extend_confirm">Usar 1 crédito</string>
+    <string name="mypets_extend_cancel">Cancelar</string>
+    <string name="mypets_extend_close">Cerrar</string>
+
+    <!-- Alta y edición -->
+    <string name="pet_edit_title_new">Nueva mascota</string>
+    <string name="pet_edit_title_edit">Editar mascota</string>
+    <string name="pet_edit_not_found">No encontramos esa mascota.</string>
+    <string name="pet_edit_photo">Foto (opcional)</string>
+    <string name="pet_edit_name">Nombre</string>
+    <string name="pet_edit_name_error">Poné un nombre (hasta 40 letras).</string>
+    <string name="pet_edit_species">Especie</string>
+    <string name="pet_edit_species_error">Elegí la especie.</string>
+    <string name="pet_edit_breed">Raza (opcional)</string>
+    <string name="pet_edit_breed_error">La raza puede tener hasta 40 letras.</string>
+    <string name="pet_edit_sex">Sexo</string>
+    <string name="pet_edit_birth">Fecha de nacimiento aproximada</string>
+    <string name="pet_edit_birth_none">Sin fecha</string>
+    <string name="pet_edit_birth_pick">Elegir fecha</string>
+    <string name="pet_edit_birth_clear">Quitar</string>
+    <string name="pet_edit_birth_future">La fecha no puede ser futura.</string>
+    <string name="pet_edit_notes">Notas (opcional)</string>
+    <string name="pet_edit_notes_error">Las notas pueden tener hasta 500 caracteres.</string>
+    <string name="pet_edit_counter">%1$d/%2$d</string>
+    <string name="pet_edit_save">Guardar</string>
+    <string name="pet_edit_delete">Borrar mascota</string>
+    <string name="pet_edit_delete_title">Borrar mascota</string>
+    <string name="pet_edit_delete_confirm">¿Borrar a %1$s? También se borran sus recordatorios y su historial.</string>
+    <string name="pet_edit_delete_yes">Borrar</string>
+    <string name="pet_edit_dialog_ok">Aceptar</string>
+    <string name="pet_edit_dialog_cancel">Cancelar</string>
+</resources>

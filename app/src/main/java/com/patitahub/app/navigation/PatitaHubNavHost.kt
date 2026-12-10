@@ -17,6 +17,9 @@ import com.patitahub.app.feature.credits.CreditHistoryScreen
 import com.patitahub.app.feature.lostpets.PostCreateScreen
 import com.patitahub.app.feature.lostpets.PostDetailScreen
 import com.patitahub.app.feature.lostpets.SightingCreateScreen
+import com.patitahub.app.feature.mypets.PetDetailScreen
+import com.patitahub.app.feature.mypets.PetEditScreen
+import com.patitahub.app.feature.mypets.ReminderEditScreen
 import com.patitahub.app.feature.auth.LoginScreen
 import com.patitahub.app.feature.auth.RegisterScreen
 import com.patitahub.app.feature.auth.WelcomeScreen
@@ -67,6 +70,8 @@ fun PatitaHubNavHost(
                     editBusiness = { navController.navigate(BusinessEdit) },
                     editBusinessPro = { navController.navigate(BusinessProEdit) },
                     editProduct = { id -> navController.navigate(ProductEdit(id)) },
+                    openPet = { id -> navController.navigate(PetDetailRoute(id)) },
+                    addPet = { navController.navigate(PetEdit()) },
                 ),
             )
         }
@@ -95,6 +100,33 @@ fun PatitaHubNavHost(
                 onBack = navController::popBackStack,
                 onAddSighting = { navController.navigate(SightingCreate(postId)) },
             )
+        }
+        composable<PetEdit> { entry ->
+            val isNew = entry.toRoute<PetEdit>().petId == null
+            PetEditScreen(
+                onBack = navController::popBackStack,
+                onSaved = { id ->
+                    if (isNew) {
+                        navController.navigate(PetDetailRoute(id)) { popUpTo<PetEdit> { inclusive = true } }
+                    } else {
+                        navController.popBackStack()
+                    }
+                },
+                onDeleted = { navController.popBackStack<Home>(inclusive = false) },
+            )
+        }
+        composable<PetDetailRoute> { entry ->
+            val petId = entry.toRoute<PetDetailRoute>().petId
+            PetDetailScreen(
+                petId = petId,
+                onBack = navController::popBackStack,
+                onEditPet = { navController.navigate(PetEdit(petId)) },
+                onAddReminder = { navController.navigate(ReminderEdit(petId)) },
+                onEditReminder = { id -> navController.navigate(ReminderEdit(petId, id)) },
+            )
+        }
+        composable<ReminderEdit> {
+            ReminderEditScreen(onDone = navController::popBackStack)
         }
         composable<SightingCreate> { entry ->
             SightingCreateScreen(

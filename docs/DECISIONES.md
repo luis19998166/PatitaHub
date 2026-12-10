@@ -173,3 +173,18 @@ consultas (`post_is_live`). Así no hay que activar `pg_cron` y nunca queda una 
 job atrasado. El contacto del dueño (nombre y celular) se entrega solo a usuarios con sesión y solo en
 publicaciones vigentes, por la función de la ficha (spec 5.3). Los avistamientos son gratis, de
 cualquier cuenta, y solo sobre perdidas vigentes.
+
+### D-028 · Mascotas y recordatorios: límites en la BD, historial aparte y notificaciones con WorkManager — 2026-12-10 — aceptada
+Las mascotas y recordatorios se escriben directo en sus tablas (RLS: cada uno lo suyo) y el límite lo
+controla un trigger que bloquea el perfil al crear, así dos altas simultáneas no lo pasan. Los cupos
+comprados se guardan como cantidad (`profiles.extra_pets` / `extra_reminders`), no como créditos
+gastados: si cambia la equivalencia en `app_config`, lo ya comprado no cambia. Ampliar (`buy_extension`)
+cobra 1 crédito y suma el cupo en la misma transacción (D-026).
+La tabla `reminders` guarda solo los **activos** (así "6 activos" es un simple conteo). Marcar hecho
+(`complete_reminder`) copia el recordatorio a `reminder_log`; si se repite, avanza al próximo paso que
+quede en el futuro (uno atrasado no genera una fila por cada semana perdida), y si no, se borra.
+Las notificaciones son locales con **WorkManager** (una tarea por recordatorio, con demora hasta la
+fecha): sobrevive a reinicios del teléfono sin pedir el permiso de alarmas exactas, a cambio de que el
+aviso pueda llegar unos minutos tarde con el teléfono en reposo, aceptable para vacunas o baños. La app
+reprograma todo al iniciar sesión y tras cada cambio, y lo borra al cerrar sesión. Un recordatorio
+repetido avisa una vez por fecha: el próximo aviso se programa al marcarlo hecho.

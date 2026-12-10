@@ -26,17 +26,40 @@ import com.patitahub.app.R
 import com.patitahub.app.core.auth.AuthError
 import com.patitahub.app.core.auth.AuthRepository
 import com.patitahub.app.core.auth.AuthState
+import com.patitahub.app.core.model.AccountType
+import com.patitahub.app.core.reminders.ReminderSync
 import com.patitahub.app.ui.components.message
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val authRepository: AuthRepository,
+    private val reminderSync: ReminderSync,
 ) : ViewModel() {
     val authState: StateFlow<AuthState> = authRepository.authState
+
+    init {
+        // Notificaciones de recordatorios: se programan al entrar y se borran al salir (D-028).
+        viewModelScope.launch {
+            authState
+                .map { state ->
+                    when (state) {
+                        is AuthState.SignedIn -> state.profile.takeIf { it.accountType != AccountType.NEGOCIO }?.id
+                        AuthState.SignedOut -> SIGNED_OUT
+                        else -> null
+                    }
+                }
+                .filterNotNull()
+                .distinctUntilChanged()
+                .collect { userId -> if (userId == SIGNED_OUT) reminderSync.clear() else reminderSync.sync() }
+        }
+    }
 
     fun retryProfile() {
         viewModelScope.launch { authRepository.retryProfile() }
@@ -44,6 +67,10 @@ class MainViewModel @Inject constructor(
 
     fun signOut() {
         viewModelScope.launch { authRepository.signOut() }
+    }
+
+    private companion object {
+        const val SIGNED_OUT = ""
     }
 }
 

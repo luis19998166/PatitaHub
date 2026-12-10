@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tipos de recordatorio (spec 5.4) -->
+    <string name="reminder_kind_vaccine">Vacuna</string>
+    <string name="reminder_kind_deworming">Desparasitación</string>
+    <string name="reminder_kind_bath">Baño</string>
+    <string name="reminder_kind_checkup">Consulta</string>
+    <string name="reminder_kind_medication">Medicamento</string>
+    <string name="reminder_kind_other">Otro</string>
+
+    <!-- Repetición -->
+    <string name="reminder_repeat_none">No se repite</string>
+    <string name="reminder_repeat_weekly">Cada semana</string>
+    <string name="reminder_repeat_monthly">Cada mes</string>
+    <string name="reminder_repeat_yearly">Cada año</string>
+
+    <!-- Sexo -->
+    <string name="pet_sex_male">Macho</string>
+    <string name="pet_sex_female">Hembra</string>
+    <string name="pet_sex_unknown">No sé</string>
+
+    <!-- Notificaciones -->
+    <string name="reminder_channel_name">Recordatorios de mascotas</string>
+    <string name="reminder_notification_title">%1$s de %2$s</string>
+    <string name="reminder_notification_body">Abrí PatitaHub y marcalo como hecho cuando lo hagas.</string>
+</resources>
