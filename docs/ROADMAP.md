@@ -8,7 +8,7 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 1 | Base: dependencias, tema M3 PatitaHub, navegación, Hilt, cliente Supabase, estructura de carpetas | ✅ |
 | 2 | BD núcleo: `profiles`, roles, validación de celular, `app_config`, RLS + tests SQL | ✅ |
 | 3 | Registro y login (celular + PIN), sesión persistente, selección usuario/negocio | ✅ |
-| 4 | Worker de fotos (R2) + subida desde la app | ⬜ |
+| 4 | Worker de fotos (R2) + subida desde la app | 🟡 código y tests listos; falta desplegar el Worker y probar |
 | 5 | Mapa OSM: ubicación, radio ajustable, capas, zona de servicio | ⬜ |
 | 6 | Negocios: perfil gratis, verificación, Pro (teléfono, stock, personalización) | ⬜ |
 | 7 | Créditos: historial, RPC de cobro, saldo en la app | ⬜ |

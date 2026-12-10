@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -24,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.patitahub.app.BuildConfig
 import com.patitahub.app.R
 import com.patitahub.app.core.model.AccountType
 import com.patitahub.app.core.validation.PhoneNumber
@@ -31,6 +33,7 @@ import com.patitahub.app.core.validation.PhoneNumber
 @Composable
 fun AccountScreen(
     onOpenAdmin: () -> Unit,
+    onOpenMediaTest: () -> Unit,
     viewModel: AccountViewModel = hiltViewModel(),
 ) {
     val profile by viewModel.profile.collectAsStateWithLifecycle()
@@ -65,6 +68,11 @@ fun AccountScreen(
         }
         OutlinedButton(onClick = viewModel::signOut) {
             Text(stringResource(R.string.account_sign_out))
+        }
+        if (BuildConfig.DEBUG) {
+            TextButton(onClick = onOpenMediaTest) {
+                Text(stringResource(R.string.account_media_test))
+            }
         }
     }
 }

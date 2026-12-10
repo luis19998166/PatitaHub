@@ -17,6 +17,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object Admin
 
+/** Diagnóstico de subida de fotos (solo builds debug). */
+@Serializable data object MediaTest
+
 // --- Pestañas dentro de Home ---
 @Serializable data object MapTab
 @Serializable data object LostPetsTab

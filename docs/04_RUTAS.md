@@ -13,6 +13,7 @@
 | `Login` | — | Login con celular + PIN | 3 | ✅ |
 | `Home` | `accountType`: `usuario` \| `negocio` \| `admin` | Contenedor con barra inferior (ver abajo) | 1 | ✅ |
 | `Admin` | — | Panel de administración (solo rol `admin`) | 10 | ⬜ |
+| `MediaTest` | — | Diagnóstico de fotos: elegir, comprimir, subir al Worker, ver y borrar. Solo builds debug (botón en Cuenta) | 4 | ✅ |
 
 **La sesión manda (D-017).** `PatitaHubApp` observa `AuthRepository.authState`:
 - `Loading` → pantalla de carga (al abrir la app, mientras se lee la sesión guardada y el perfil).

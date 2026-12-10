@@ -1,0 +1,16 @@
+# Worker de fotos de PatitaHub (D-006, D-019). Desplegar con: npx wrangler deploy
+name = "patitahub-media"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "patitahub-media"
+
+[observability]
+enabled = true
+
+# SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY NO van acá (no se suben a Git):
+#   npx wrangler secret put SUPABASE_URL
+#   npx wrangler secret put SUPABASE_PUBLISHABLE_KEY
+# Para `wrangler dev` en local, ponerlas en worker/.dev.vars (ignorado por Git).

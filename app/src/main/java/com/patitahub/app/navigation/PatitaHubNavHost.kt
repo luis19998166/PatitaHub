@@ -15,6 +15,7 @@ import com.patitahub.app.feature.admin.AdminScreen
 import com.patitahub.app.feature.auth.LoginScreen
 import com.patitahub.app.feature.auth.RegisterScreen
 import com.patitahub.app.feature.auth.WelcomeScreen
+import com.patitahub.app.feature.mediatest.MediaTestScreen
 
 /**
  * Grafo raíz: auth → Home (con barra inferior) → Admin.
@@ -45,16 +46,25 @@ fun PatitaHubNavHost(
         }
         composable<Home> { entry ->
             val type = AccountType.fromDb(entry.toRoute<Home>().accountType) ?: AccountType.USUARIO
-            HomeScaffold(accountType = type, onOpenAdmin = { navController.navigate(Admin) })
+            HomeScaffold(
+                accountType = type,
+                onOpenAdmin = { navController.navigate(Admin) },
+                onOpenMediaTest = { navController.navigate(MediaTest) },
+            )
         }
         composable<Admin> {
             AdminScreen(onBack = navController::popBackStack)
+        }
+        composable<MediaTest> {
+            MediaTestScreen(onBack = navController::popBackStack)
         }
     }
 
     LaunchedEffect(authState) {
         val destination = navController.currentDestination
-        val insideApp = destination?.hasRoute<Home>() == true || destination?.hasRoute<Admin>() == true
+        val insideApp = destination?.hasRoute<Home>() == true ||
+            destination?.hasRoute<Admin>() == true ||
+            destination?.hasRoute<MediaTest>() == true
         when (authState) {
             is AuthState.SignedIn -> if (!insideApp) navController.navigateToHome(authState.profile.accountType)
             AuthState.SignedOut -> if (insideApp) navController.navigateClearingStack(Welcome)

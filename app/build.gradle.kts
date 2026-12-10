@@ -38,6 +38,8 @@ android {
             "SUPABASE_PUBLISHABLE_KEY",
             "\"${localProperty("SUPABASE_PUBLISHABLE_KEY")}\"",
         )
+        // URL del Worker de fotos (ej. https://patitahub-media.<cuenta>.workers.dev), sin "/" final.
+        buildConfigField("String", "MEDIA_WORKER_URL", "\"${localProperty("MEDIA_WORKER_URL").trimEnd('/')}\"")
     }
 
     buildTypes {
@@ -91,11 +93,17 @@ dependencies {
     implementation(libs.supabase.postgrest)
     implementation(libs.ktor.client.okhttp)
 
+    // Fotos
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.exifinterface)
+
     // Tests unitarios
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.ktor.client.mock)
 
     // Tests instrumentados / UI
     androidTestImplementation(platform(libs.androidx.compose.bom))

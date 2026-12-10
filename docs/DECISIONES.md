@@ -99,3 +99,16 @@ Al registrarse se rechazan PIN con todos los dígitos iguales o en escalera (000
 Riesgo conocido: un PIN de 6 dígitos solo resiste por el límite de intentos de Supabase Auth
 (Authentication › Rate Limits). No hay "olvidé mi PIN" sin SMS: en el MVP el admin puede asignar un
 PIN nuevo desde el panel de Supabase (Authentication › Users). Con SMS (fuera del MVP) se agrega la recuperación.
+
+### D-019 · Fotos: lectura pública por clave no adivinable; la BD guarda la clave — 2026-12-10 — aceptada
+Subir y borrar exige sesión de Supabase (validada por el Worker en `/auth/v1/user`); leer no, porque
+la clave lleva un UUID aleatorio imposible de adivinar. Así las fotos se cachean un año en el teléfono
+y en Cloudflare, y Coil las carga sin headers especiales. Las fotos de mascotas y productos no son datos
+sensibles; los datos de contacto siguen protegidos por RLS. En la BD se guarda la clave
+(`pet/<usuario>/<uuid>.jpg`), no la URL: se puede cambiar el dominio del Worker sin migrar datos.
+La app re-comprime a JPEG de 1600 px, lo que además elimina la ubicación GPS de la foto.
+Descartado: URLs firmadas con vencimiento (más complejidad, rompen la caché, sin beneficio real aquí).
+
+### D-020 · Worker en JavaScript sin dependencias — 2026-12-10 — aceptada
+El Worker es un solo archivo JS que usa solo APIs web estándar; los tests corren con `node --test`
+sin `npm install`. Menos piezas que mantener que TypeScript + bundler + Vitest para ~150 líneas.

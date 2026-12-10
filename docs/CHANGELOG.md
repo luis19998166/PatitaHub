@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 · Fase 4
+- Worker `worker/` (JS sin dependencias, D-020): subir (con sesión de Supabase), servir y borrar fotos
+  en R2; valida tipo real por bytes y tamaño; claves `<tipo>/<usuario>/<uuid>`. 13 tests con `node --test`.
+- App: `ImageCompressor` (rotación EXIF, 1600 px, JPEG, sin GPS), `MediaRepository` contra el Worker,
+  Coil 3.4 para mostrar imágenes (3.5+ exige compileSdk 37.1). URL del Worker en `local.properties`.
+- Pantalla de diagnóstico de fotos (solo debug) en Cuenta. 52 tests unitarios. Docs: `05_FOTOS.md`, D-019, D-020.
+
 ## 2026-12-10 · Fase 3
 - `AuthRepository` con Supabase Auth: registro (email técnico + PIN, metadata para el perfil), login,
   cierre de sesión (aunque no haya internet) y lectura del perfil. Sesión persistente (supabase-kt).
