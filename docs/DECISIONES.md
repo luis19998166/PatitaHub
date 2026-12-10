@@ -163,3 +163,13 @@ WHERE credits >= cantidad` (dos cobros simultáneos no dejan saldo negativo) y l
 publican, en la misma transacción: si la publicación falla, el cobro se deshace. El admin suma o quita
 de 1 a 100 por movimiento (`app_config.admin_credit_adjust_max`) buscando la cuenta por celular. Las
 cuentas de negocio no usan créditos (el Pro se asigna aparte, D-025).
+
+### D-027 · Publicaciones: una tabla para perdidas y adopción; "vencida" se calcula — 2026-12-10 — aceptada
+Perdidas y adopción comparten casi todo (foto, especie, ubicación, estado, contacto), así que van en una
+sola tabla `posts` con `kind`; los campos propios de cada tipo se exigen con `CHECK`. "Encontrada" y
+"adoptada" se guardan como `resuelta`. El vencimiento a los 30 días no necesita una tarea programada:
+cada publicación guarda `expires_at` y "vencida" es "activa con `expires_at` pasado", calculado en las
+consultas (`post_is_live`). Así no hay que activar `pg_cron` y nunca queda una vencida visible por un
+job atrasado. El contacto del dueño (nombre y celular) se entrega solo a usuarios con sesión y solo en
+publicaciones vigentes, por la función de la ficha (spec 5.3). Los avistamientos son gratis, de
+cualquier cuenta, y solo sobre perdidas vigentes.

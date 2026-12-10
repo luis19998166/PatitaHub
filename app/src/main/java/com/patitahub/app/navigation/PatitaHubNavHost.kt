@@ -11,8 +11,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.patitahub.app.core.auth.AuthState
 import com.patitahub.app.core.model.AccountType
+import com.patitahub.app.core.model.PostKind
 import com.patitahub.app.feature.admin.AdminScreen
 import com.patitahub.app.feature.credits.CreditHistoryScreen
+import com.patitahub.app.feature.lostpets.PostCreateScreen
+import com.patitahub.app.feature.lostpets.PostDetailScreen
+import com.patitahub.app.feature.lostpets.SightingCreateScreen
 import com.patitahub.app.feature.auth.LoginScreen
 import com.patitahub.app.feature.auth.RegisterScreen
 import com.patitahub.app.feature.auth.WelcomeScreen
@@ -57,6 +61,8 @@ fun PatitaHubNavHost(
                     openAdmin = { navController.navigate(Admin) },
                     openMediaTest = { navController.navigate(MediaTest) },
                     openCreditHistory = { navController.navigate(CreditHistory) },
+                    openPost = { id -> navController.navigate(PostDetailRoute(id)) },
+                    createPost = { kind -> navController.navigate(PostCreate(kind.db)) },
                     openBusiness = { id -> navController.navigate(BusinessDetail(id)) },
                     editBusiness = { navController.navigate(BusinessEdit) },
                     editBusinessPro = { navController.navigate(BusinessProEdit) },
@@ -72,6 +78,29 @@ fun PatitaHubNavHost(
         }
         composable<CreditHistory> {
             CreditHistoryScreen(onBack = navController::popBackStack)
+        }
+        composable<PostCreate> { entry ->
+            PostCreateScreen(
+                kind = PostKind.fromDb(entry.toRoute<PostCreate>().kind),
+                onBack = navController::popBackStack,
+                onPublished = { id ->
+                    navController.navigate(PostDetailRoute(id)) { popUpTo<PostCreate> { inclusive = true } }
+                },
+            )
+        }
+        composable<PostDetailRoute> { entry ->
+            val postId = entry.toRoute<PostDetailRoute>().postId
+            PostDetailScreen(
+                postId = postId,
+                onBack = navController::popBackStack,
+                onAddSighting = { navController.navigate(SightingCreate(postId)) },
+            )
+        }
+        composable<SightingCreate> { entry ->
+            SightingCreateScreen(
+                postId = entry.toRoute<SightingCreate>().postId,
+                onDone = navController::popBackStack,
+            )
         }
         composable<BusinessEdit> {
             BusinessEditScreen(onDone = navController::popBackStack)

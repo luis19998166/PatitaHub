@@ -19,6 +19,9 @@
 | `BusinessDetail` | `businessId` | Ficha pública de un negocio verificado: cómo llegar; con Pro, llamar, WhatsApp, redes, horario y stock. Se abre al tocar un negocio en el mapa | 6 | ✅ |
 | `MediaTest` | — | Diagnóstico de fotos: elegir, comprimir, subir al Worker, ver y borrar. Solo builds debug (botón en Cuenta) | 4 | ✅ |
 | `CreditHistory` | — | Historial de créditos de la cuenta propia: saldo y movimientos (motivo, nota, fecha, monto) | 7 | ✅ |
+| `PostCreate` | `kind`: `perdida` \| `adopcion` | Publicar: foto obligatoria, especie, nombre y fecha de pérdida (perdida) o motivo y edad (adopción), descripción, ubicación en el mapa, costo en créditos y saldo | 8 | ✅ |
+| `PostDetailRoute` | `postId` | Ficha de una publicación: foto, datos, cómo llegar, contacto (WhatsApp / llamar), "La vi"; la dueña la marca encontrada / adoptada y ve los avistamientos en un mapa con su contacto. Se abre desde Encuentra y desde el mapa | 8 | ✅ |
+| `SightingCreate` | `postId` | Avisar que se vio una mascota perdida: foto obligatoria, ubicación, fecha y hora, comentario | 8 | ✅ |
 
 **La sesión manda (D-017).** `PatitaHubApp` observa `AuthRepository.authState`:
 - `Loading` → pantalla de carga (al abrir la app, mientras se lee la sesión guardada y el perfil).
@@ -39,8 +42,8 @@ de la Fase 1 se quitaron.
 
 | Ruta | Pantalla | Fase | Estado |
 |---|---|---|---|
-| `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Negocios verificados desde la Fase 6 (tocar uno abre `BusinessDetail`); perdidas y adopción en la Fase 8 | 5 / 6 | ✅ |
-| `LostPetsTab` | Encuentra mi mascota (perdidas, avistamientos, adopción) | 8 | ⬜ |
+| `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Negocios verificados (fase 6, abre `BusinessDetail`) y publicaciones vigentes de perdidas y adopción (fase 8, abre `PostDetailRoute`) | 5 / 6 / 8 | ✅ |
+| `LostPetsTab` | Encuentra: pestañas Perdidas, En adopción (vigentes en el radio del mapa) y Mías (publicaciones propias); botón Publicar | 8 | ✅ |
 | `MyPetsTab` | Mis mascotas y recordatorios | 9 | ⬜ |
 | `MyBusinessTab` | Mi negocio: registrarlo, estado de verificación (pendiente / verificado / rechazado con motivo), estado del Pro y accesos a editar | 6 | ✅ |
 | `StockTab` | Stock (Pro): lista de productos, disponible / agotado, agregar y editar | 6 | ✅ |

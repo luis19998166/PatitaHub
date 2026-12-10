@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 · Fase 8
+- Migración `0004_publicaciones.sql`: `posts` (perdidas y adopción en una tabla, D-027) y `sightings`.
+  Publicar cobra 2 créditos en la misma función (sin saldo no queda nada), foto obligatoria del propio
+  usuario, todo dentro de la zona; las cuentas de negocio no publican. Vencen a los 30 días sin tareas
+  programadas (`expires_at`). La ficha da el contacto del dueño solo si está vigente; la dueña ve los
+  avistamientos con el contacto de quien avisó y la marca encontrada / adoptada. Tests SQL en verde en local.
+- App: pestaña Encuentra (Perdidas, En adopción y Mías; botón Publicar), publicar con foto, especie,
+  fecha y hora, ubicación en el mapa y costo/saldo, ficha con contacto por WhatsApp / llamada y "La vi",
+  avisar un avistamiento, y en la ficha propia el mapa y la lista de avistamientos.
+- El mapa muestra perdidas y adopciones vigentes; tocar una abre su ficha.
+- Pantallas hechas con dos subagentes en paralelo (según CLAUDE.md) y revisadas. 214 tests unitarios.
+
 ## 2026-12-10 · Fase 7
 - Migración `0003_creditos.sql`: saldo en `profiles.credits` (nunca negativo) e historial en
   `credit_transactions`. Nadie los escribe desde la API: `grant_credits` y `spend_credits` son internas;

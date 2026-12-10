@@ -37,6 +37,16 @@ import kotlinx.serialization.Serializable
 /** Ficha pública de un negocio verificado. */
 @Serializable data class BusinessDetail(val businessId: String)
 
+// --- Encuentra mi mascota (Fase 8) ---
+/** Publicar una mascota perdida o en adopción. @param kind `PostKind.db` (`perdida` o `adopcion`). */
+@Serializable data class PostCreate(val kind: String)
+
+/** Ficha de una publicación (perdida o adopción). */
+@Serializable data class PostDetailRoute(val postId: String)
+
+/** Avisar que se vio una mascota perdida. */
+@Serializable data class SightingCreate(val postId: String)
+
 // --- Pestañas dentro de Home ---
 @Serializable data object MapTab
 @Serializable data object LostPetsTab

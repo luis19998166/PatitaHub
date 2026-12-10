@@ -18,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.patitahub.app.core.model.AccountType
+import com.patitahub.app.core.model.PostKind
 import com.patitahub.app.feature.account.AccountScreen
 import com.patitahub.app.feature.business.MyBusinessScreen
 import com.patitahub.app.feature.business.StockScreen
@@ -65,8 +66,10 @@ fun HomeScaffold(
             startDestination = destinations.first().route,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable<MapTab> { MapScreen(onOpenBusiness = actions.openBusiness) }
-            composable<LostPetsTab> { LostPetsScreen() }
+            composable<MapTab> { MapScreen(onOpenBusiness = actions.openBusiness, onOpenPost = actions.openPost) }
+            composable<LostPetsTab> {
+                LostPetsScreen(onOpenPost = actions.openPost, onCreatePost = actions.createPost)
+            }
             composable<MyPetsTab> { MyPetsScreen() }
             composable<MyBusinessTab> {
                 MyBusinessScreen(
@@ -97,6 +100,8 @@ data class HomeActions(
     val openAdmin: () -> Unit,
     val openMediaTest: () -> Unit,
     val openCreditHistory: () -> Unit,
+    val openPost: (postId: String) -> Unit,
+    val createPost: (kind: PostKind) -> Unit,
     val openBusiness: (businessId: String) -> Unit,
     val editBusiness: () -> Unit,
     val editBusinessPro: () -> Unit,

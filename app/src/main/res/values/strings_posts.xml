@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos compartidos de la Fase 8 (PostLabels.kt). Cada pantalla tiene además su propio archivo. -->
+<resources>
+    <string name="post_species_dog">Perro</string>
+    <string name="post_species_cat">Gato</string>
+    <string name="post_species_other">Otro</string>
+
+    <string name="post_kind_lost">Perdida</string>
+    <string name="post_kind_adoption">En adopción</string>
+
+    <string name="post_status_active">Activa</string>
+    <string name="post_status_found">Encontrada</string>
+    <string name="post_status_adopted">Adoptada</string>
+    <string name="post_status_expired">Vencida</string>
+    <string name="post_status_hidden">Oculta</string>
+
+    <string name="post_title_lost_unnamed">%1$s perdido</string>
+    <string name="post_title_adoption_unnamed">%1$s en adopción</string>
+</resources>

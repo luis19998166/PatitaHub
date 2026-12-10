@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fase 8: lista "Encuentra" y publicar. -->
+<resources>
+    <string name="posts_list_tab_lost">Perdidas</string>
+    <string name="posts_list_tab_adoption">En adopción</string>
+    <string name="posts_list_tab_mine">Mías</string>
+    <string name="posts_list_radius">En un radio de %1$d km (cambialo en el Mapa)</string>
+    <string name="posts_list_zone_center">Mostrando cerca del centro de Santa Cruz</string>
+    <string name="posts_list_empty_lost">No hay mascotas perdidas cerca.</string>
+    <string name="posts_list_empty_adoption">No hay mascotas en adopción cerca.</string>
+    <string name="posts_list_empty_mine">Todavía no publicaste nada.</string>
+    <string name="posts_list_lost_at">Se perdió el %1$s</string>
+    <string name="posts_list_published_at">Publicada el %1$s</string>
+    <string name="posts_list_distance">a %1$s km</string>
+    <string name="posts_list_distance_meters">a %1$d m</string>
+    <string name="posts_list_fab">Publicar</string>
+    <string name="posts_list_fab_lost">Mascota perdida</string>
+    <string name="posts_list_fab_adoption">Dar en adopción</string>
+    <string name="posts_list_photo_description">Foto de la mascota</string>
+
+    <string name="post_create_title_lost">Publicar mascota perdida</string>
+    <string name="post_create_title_adoption">Dar en adopción</string>
+    <string name="post_create_photo">Foto de la mascota</string>
+    <string name="post_create_photo_error">La foto es obligatoria.</string>
+    <string name="post_create_species">Especie</string>
+    <string name="post_create_species_error">Elegí la especie.</string>
+    <string name="post_create_name_lost">Nombre de la mascota</string>
+    <string name="post_create_name_lost_error">Escribí el nombre (hasta 40 letras).</string>
+    <string name="post_create_name_adoption">Nombre (opcional)</string>
+    <string name="post_create_name_adoption_error">El nombre puede tener hasta 40 letras.</string>
+    <string name="post_create_lost_at">¿Cuándo se perdió?</string>
+    <string name="post_create_lost_at_future">La fecha no puede ser futura.</string>
+    <string name="post_create_change_date">Fecha</string>
+    <string name="post_create_change_time">Hora</string>
+    <string name="post_create_dialog_ok">Aceptar</string>
+    <string name="post_create_dialog_cancel">Cancelar</string>
+    <string name="post_create_reason">Motivo de la adopción</string>
+    <string name="post_create_reason_error">Contanos el motivo (entre 3 y 300 letras).</string>
+    <string name="post_create_age">Edad aproximada (opcional)</string>
+    <string name="post_create_age_hint">Por ejemplo: 2 años</string>
+    <string name="post_create_description">Descripción (opcional)</string>
+    <string name="post_create_counter">%1$d/%2$d</string>
+    <string name="post_create_location">Ubicación</string>
+    <string name="post_create_location_hint_lost">Mové el mapa hasta donde se perdió.</string>
+    <string name="post_create_location_hint_adoption">Mové el mapa hasta donde está la mascota.</string>
+    <string name="post_create_outside_zone">Ese punto está fuera de la zona de servicio. Mové el mapa dentro del círculo.</string>
+    <string name="post_create_cost">Publicar cuesta %1$d créditos. Tenés %2$d.</string>
+    <string name="post_create_cost_one">Publicar cuesta 1 crédito. Tenés %1$d.</string>
+    <string name="post_create_insufficient">No te alcanzan los créditos. Pedíselos al equipo de PatitaHub.</string>
+    <string name="post_create_cost_load_error">No pudimos consultar tus créditos; igual podés intentar publicar.</string>
+    <string name="post_create_publish">Publicar (%1$d créditos)</string>
+    <string name="post_create_publish_one">Publicar (1 crédito)</string>
+    <string name="post_create_publish_plain">Publicar</string>
+</resources>

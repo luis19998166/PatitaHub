@@ -22,6 +22,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ✅ 2026-12-10 (test OK en Supabase) |
 | 0002 | `0002_negocios.sql` | `businesses`, `products`, verificación, Pro, funciones públicas y de admin | ✅ aplicada (2026-12-10) |
 | 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ✅ aplicada (2026-12-10) |
+| 0004 | `0004_publicaciones.sql` | `posts` (perdidas y adopción), `sightings`, publicar con cobro, vencimiento, avistamientos | ⬜ pendiente |
 
 ---
 
@@ -154,6 +155,49 @@ Historial de créditos (spec 5.5). Una fila por movimiento.
 RLS: cada uno ve los suyos; el admin ve todos. Nadie escribe desde la API (sin INSERT/UPDATE/DELETE):
 solo `grant_credits` y `spend_credits`.
 
+### `posts` (0004)
+Mascotas perdidas y en adopción (spec 5.3). Solo se crean con `create_post`, que cobra los créditos en la
+misma transacción (D-026). Las cuentas de negocio no publican.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `owner_id` | uuid → `profiles` | `ON DELETE CASCADE` |
+| `kind` | enum `post_kind` | `perdida` \| `adopcion`; no cambia |
+| `species` | enum `species` | `perro` \| `gato` \| `otro` |
+| `pet_name` | text | 1–40; **obligatorio en perdida**, opcional en adopción |
+| `description` | text | ≤500, opcional |
+| `photo_key` | text | **obligatoria**: clave `lost/…` o `adoption/…` del propio dueño (D-010, D-019) |
+| `lat`, `lng` | float8 | **dentro de la zona de servicio** |
+| `lost_at` | timestamptz | perdida: obligatoria, no futura; adopción: null |
+| `reason` | text | adopción: obligatorio (3–300); perdida: null |
+| `approx_age` | text | adopción, opcional (≤30) |
+| `status` | enum `post_status` | `activa` \| `resuelta` (encontrada / adoptada) \| `oculta` (Fase 10) |
+| `resolved_at` | timestamptz | obligatorio si `resuelta` |
+| `expires_at` | timestamptz | `created_at` + `post_expiry_days` (30); no cambia. **Vencida** = activa con `expires_at` pasado (D-027) |
+| `created_at`, `updated_at` | timestamptz | |
+
+RLS: el dueño ve las suyas (todas) y el admin ve todas. Nadie escribe directo: crear, cerrar y avistar
+van por funciones. Los demás leen por `posts_near` y `post_public`, que solo devuelven las **vigentes**.
+
+### `sightings` (0004)
+Avistamientos de una mascota perdida (gratis, cualquier usuario con sesión, también negocios).
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `post_id` | uuid → `posts` | solo perdidas **vigentes** (hint `publicacion_cerrada` si no) |
+| `author_id` | uuid → `profiles` | |
+| `photo_key` | text | **obligatoria**, clave `sighting/…` del autor |
+| `lat`, `lng` | float8 | dentro de la zona |
+| `seen_at` | timestamptz | no futura ni anterior a la pérdida |
+| `comment` | text | ≤300, opcional |
+| `hidden` | boolean | moderación (Fase 10) |
+| `created_at` | timestamptz | |
+
+RLS: el autor ve los suyos y el admin todos; el dueño de la publicación los ve (con el contacto de quien
+avisó) por `post_sightings`.
+
 ## Registro (cómo encaja con Supabase Auth — D-004, D-014)
 La app llama a `signUp` con:
 - `email` = `591XXXXXXXX@phone.patitahub.app` (técnico, derivado del celular normalizado)
@@ -190,6 +234,14 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `spend_credits(usuario, cantidad, motivo, referencia, nota, por)` | int | **Cobra** todo o nada; sin saldo falla con hint `creditos_insuficientes`. La usan las funciones que publican (fases 8 y 9) dentro de su transacción | nadie (solo otras funciones) |
 | `admin_find_user(celular)` | fila | Busca una cuenta por celular (normaliza) con su saldo | admin |
 | `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) o quita (−) de 1 a 100 créditos; no deja saldo negativo | admin |
+| `post_is_live(estado, vence)` | boolean | ¿Activa y sin vencer? | todos |
+| `create_post(tipo, especie, foto, lat, lng, nombre, descripción, perdida_el, motivo, edad)` | fila | Publica y **cobra** (2 créditos, `app_config`); sin saldo no queda nada | `authenticated` (no negocios) |
+| `resolve_post(id)` | fila | El dueño la marca encontrada / adoptada (también si venció) | dueño |
+| `create_sighting(publicación, foto, lat, lng, visto_el, comentario)` | fila | Avisar que se vio una perdida vigente | `authenticated` |
+| `posts_near(lat, lng, radio_km, tipo)` | tabla | Publicaciones **vigentes** en el radio (1–15 km), más nuevas primero | `authenticated` |
+| `post_public(id)` | fila | Ficha con nombre y celular del dueño; cerradas o vencidas solo para el dueño y el admin. `status` incluye `vencida` | `authenticated` |
+| `post_sightings(id)` | tabla | Avistamientos: el dueño y el admin ven todos con el contacto de quien avisó; los demás, solo los suyos | `authenticated` |
+| `posts_before_write()`, `sightings_before_write()` | trigger | Limpieza, zona, foto propia, fechas, vencimiento y campos fijos | nadie (trigger) |
 
 La app replica `normalize_bo_phone` y la validación de nombres en `core/validation/` (PhoneNumber,
 PersonName) para mostrar errores antes de enviar; la BD es la que decide.
@@ -220,3 +272,14 @@ inexistentes) y ve el historial ajeno · el historial guarda monto, saldo, motiv
 hizo; cada usuario ve solo el suyo · cobro: deja la referencia, sin saldo falla con
 `creditos_insuficientes` sin cambiar nada, saldo exacto llega a 0, y si la operación que cobra falla
 después el cobro se deshace · anónimo no accede.
+
+## Tests SQL (`0004_publicaciones_test.sql`)
+Sin créditos no se publica y no queda nada a medias · publicar una perdida cobra 2 (movimiento con la
+referencia), vence a los 30 días y limpia textos · fallan sin cobrar: foto ajena o de otro tipo, fuera de
+zona, fecha futura, perdida sin nombre o sin fecha, adopción sin motivo · con 1 crédito ya no alcanza ·
+nadie inserta ni actualiza directo · una cuenta de negocio no publica · otro usuario ve las vigentes
+(filtro por tipo y radio) y la ficha con el contacto, no lee la tabla, avista (no adopciones, no con foto
+ajena, no futuro, no fuera de zona) y no cierra publicaciones ajenas · un tercero no ve avistamientos
+ajenos · la dueña ve el contacto de quien avistó y la marca encontrada (dos veces falla) · cerrada: sale
+del mapa, nadie más la ve y no se avista · vencida: sale del mapa, la dueña la ve "vencida" y la puede
+cerrar · el admin ve todo · anónimo no accede.

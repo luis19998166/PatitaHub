@@ -13,6 +13,8 @@ enum class DataError {
     REQUIRES_PRO,
     /** No alcanzan los créditos (lo rechaza la BD al cobrar). */
     INSUFFICIENT_CREDITS,
+    /** La publicación ya está cerrada o vencida. */
+    POST_CLOSED,
     /** Ya existe (p. ej. un segundo negocio en la misma cuenta). */
     ALREADY_EXISTS,
     /** Sin permiso para esa acción. */
@@ -50,6 +52,7 @@ fun Throwable.toDataError(): DataError = when (this) {
         hint == "zona_servicio" -> DataError.OUTSIDE_ZONE
         hint == "requiere_pro" -> DataError.REQUIRES_PRO
         hint == "creditos_insuficientes" -> DataError.INSUFFICIENT_CREDITS
+        hint == "publicacion_cerrada" -> DataError.POST_CLOSED
         code == "23505" -> DataError.ALREADY_EXISTS
         code == "42501" -> DataError.NOT_ALLOWED
         code == "P0002" || code == "PGRST116" -> DataError.NOT_FOUND

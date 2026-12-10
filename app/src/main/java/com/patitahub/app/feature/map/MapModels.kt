@@ -5,6 +5,10 @@ import com.patitahub.app.core.business.BusinessRepository
 import com.patitahub.app.core.data.DataResult
 import com.patitahub.app.core.geo.LatLng
 import com.patitahub.app.core.model.BusinessType
+import com.patitahub.app.core.model.PostKind
+import com.patitahub.app.core.posts.PostsRepository
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -26,18 +30,30 @@ interface MapPointsRepository {
     suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint>
 }
 
-/** Negocios verificados (Fase 6). Perdidas y adopción se suman en la Fase 8. */
+/** Negocios verificados (Fase 6) y publicaciones vigentes: perdidas y adopción (Fase 8). */
 @Singleton
 class SupabaseMapPointsRepository @Inject constructor(
     private val businesses: BusinessRepository,
+    private val posts: PostsRepository,
 ) : MapPointsRepository {
-    override suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint> =
-        when (val result = businesses.nearby(center, radiusKm)) {
+    override suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint> = coroutineScope {
+        val businessCall = async { businesses.nearby(center, radiusKm) }
+        val postsCall = async { posts.nearby(center, radiusKm) }
+        val businessPoints = when (val result = businessCall.await()) {
             is DataResult.Success -> result.value.map { pin ->
                 MapPoint(pin.id, MapLayer.BUSINESSES, pin.location, pin.name, pin.type)
             }
             is DataResult.Failure -> error("No se pudieron cargar los negocios: ${result.error}")
         }
+        val postPoints = when (val result = postsCall.await()) {
+            is DataResult.Success -> result.value.map { pin ->
+                val layer = if (pin.kind == PostKind.LOST) MapLayer.LOST else MapLayer.ADOPTION
+                MapPoint(pin.id, layer, pin.location, pin.petName.orEmpty())
+            }
+            is DataResult.Failure -> error("No se pudieron cargar las publicaciones: ${result.error}")
+        }
+        businessPoints + postPoints
+    }
 }
 
 /** Preferencias del mapa que se recuerdan entre sesiones. */

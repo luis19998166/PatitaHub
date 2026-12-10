@@ -58,6 +58,7 @@ private val LOCATION_PERMISSIONS = arrayOf(
 @Composable
 fun MapScreen(
     onOpenBusiness: (businessId: String) -> Unit,
+    onOpenPost: (postId: String) -> Unit,
     viewModel: MapViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -77,7 +78,7 @@ fun MapScreen(
         OsmMap(
             state = state,
             onPointClick = { point ->
-                if (point.layer == MapLayer.BUSINESSES) onOpenBusiness(point.id) else viewModel.select(point)
+                if (point.layer == MapLayer.BUSINESSES) onOpenBusiness(point.id) else onOpenPost(point.id)
             },
             modifier = Modifier.fillMaxSize(),
             bottomPaddingPx = panelHeightPx,

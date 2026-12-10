@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de publicación y aviso de avistamiento (Fase 8). -->
+<resources>
+    <string name="post_detail_unavailable">Esta publicación ya no está disponible: puede haber sido encontrada, adoptada o vencido.</string>
+    <string name="post_detail_species">Especie: %1$s</string>
+    <string name="post_detail_lost_at">Se perdió el %1$s</string>
+    <string name="post_detail_reason">Motivo: %1$s</string>
+    <string name="post_detail_age">Edad aproximada: %1$s</string>
+    <string name="post_detail_published">Publicada el %1$s</string>
+    <string name="post_detail_expires">Vence el %1$s</string>
+    <string name="post_detail_directions">Cómo llegar</string>
+    <string name="post_detail_contact">Contactar a %1$s</string>
+    <string name="post_detail_whatsapp">WhatsApp</string>
+    <string name="post_detail_call">Llamar</string>
+    <string name="post_detail_whatsapp_text">Hola, te escribo por tu publicación en PatitaHub</string>
+    <string name="post_detail_i_saw_it">La vi</string>
+    <string name="post_detail_mark_lost">Marcar como encontrada</string>
+    <string name="post_detail_mark_adoption">Marcar como adoptada</string>
+    <string name="post_detail_confirm_lost">¿Ya encontraste a tu mascota? La publicación se va a cerrar y dejará de verse en el mapa.</string>
+    <string name="post_detail_confirm_adoption">¿Ya fue adoptada? La publicación se va a cerrar y dejará de verse en el mapa.</string>
+    <string name="post_detail_confirm_yes">Sí, marcar</string>
+    <string name="post_detail_confirm_no">Cancelar</string>
+    <string name="post_detail_marked_lost">¡Qué alegría! Marcamos la publicación como encontrada.</string>
+    <string name="post_detail_marked_adoption">¡Genial! Marcamos la publicación como adoptada.</string>
+    <string name="post_detail_sightings_title">Avistamientos (%1$d)</string>
+    <string name="post_detail_sightings_empty">Todavía nadie avisó que la vio.</string>
+    <string name="post_detail_my_sightings_title">Tus avisos (%1$d)</string>
+    <string name="post_detail_sighting_by">Avisó %1$s</string>
+    <string name="post_detail_sighting_date">Vista el %1$s</string>
+    <string name="post_detail_map_post">Lugar donde se perdió</string>
+    <string name="post_detail_map_sighting">Avistamiento del %1$s</string>
+    <string name="post_detail_photo_description">Foto de la publicación</string>
+    <string name="post_detail_sighting_photo_description">Foto del avistamiento</string>
+
+    <string name="sighting_title">Avisar que la vi</string>
+    <string name="sighting_unavailable">Ya no se puede avisar sobre esta publicación: está cerrada, vencida o no es de una mascota perdida.</string>
+    <string name="sighting_back">Volver</string>
+    <string name="sighting_for">Aviso para</string>
+    <string name="sighting_photo_label">Foto de lo que viste</string>
+    <string name="sighting_photo_required">Sumá una foto para poder enviar el aviso.</string>
+    <string name="sighting_location_title">¿Dónde la viste?</string>
+    <string name="sighting_location_hint">Mové el mapa hasta donde la viste.</string>
+    <string name="sighting_use_my_location">Usar mi ubicación</string>
+    <string name="sighting_locating">Buscando tu ubicación…</string>
+    <string name="sighting_no_permission">Sin permiso de ubicación. Mové el mapa a mano.</string>
+    <string name="sighting_location_unavailable">No pudimos obtener tu ubicación. Mové el mapa a mano.</string>
+    <string name="sighting_outside_zone">Ese punto queda fuera de la zona de servicio. Mové el mapa dentro del área marcada.</string>
+    <string name="sighting_when_title">¿Cuándo la viste?</string>
+    <string name="sighting_pick_date">Fecha</string>
+    <string name="sighting_pick_time">Hora</string>
+    <string name="sighting_future_error">La fecha y hora no pueden ser futuras.</string>
+    <string name="sighting_dialog_ok">Aceptar</string>
+    <string name="sighting_dialog_cancel">Cancelar</string>
+    <string name="sighting_comment_label">Comentario (opcional)</string>
+    <string name="sighting_comment_counter">%1$d/%2$d</string>
+    <string name="sighting_send">Enviar aviso</string>
+    <string name="sighting_thanks">¡Gracias! Le avisamos a %1$s</string>
+</resources>
