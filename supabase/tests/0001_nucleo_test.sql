@@ -67,56 +67,56 @@ do $$
 begin
     -- Mismo número escrito distinto -> mismo email técnico -> rechazado.
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59171234567@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59171234567@phone.patitahub.app',
              '{"first_name":"Otra","last_name":"Persona","phone":"+591 712-34567"}');
         raise exception 'FALLO: se permitió registrar un celular duplicado';
     exception when unique_violation then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59151234567@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59151234567@phone.patitahub.app',
              '{"first_name":"Ana","last_name":"Pérez","phone":"51234567"}');
         raise exception 'FALLO: se permitió un celular inválido';
     exception when check_violation then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59170000001@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59170000001@phone.patitahub.app',
              '{"first_name":"Ana","last_name":"Pérez","phone":"70000001","account_type":"admin"}');
         raise exception 'FALLO: se permitió registrarse como admin';
     exception when invalid_parameter_value then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59170000002@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59170000002@phone.patitahub.app',
              '{"first_name":"Ana","last_name":"Pérez","phone":"70000003"}');
         raise exception 'FALLO: se permitió un email que no corresponde al celular';
     exception when invalid_parameter_value then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59170000004@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59170000004@phone.patitahub.app',
              '{"first_name":"A","last_name":"Pérez","phone":"70000004"}');
         raise exception 'FALLO: se permitió un nombre de 1 letra';
     exception when check_violation then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59170000005@phone.patitahub.app',
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59170000005@phone.patitahub.app',
              jsonb_build_object('first_name', repeat('a', 51), 'last_name', 'Pérez', 'phone', '70000005'));
         raise exception 'FALLO: se permitió un nombre de 51 letras';
     exception when check_violation then null;
     end;
 
     begin
-        insert into auth.users (email, raw_user_meta_data) values
-            ('59170000006@phone.patitahub.app', '{"last_name":"Pérez","phone":"70000006"}');
+        insert into auth.users (id, email, raw_user_meta_data) values
+            (gen_random_uuid(), '59170000006@phone.patitahub.app', '{"last_name":"Pérez","phone":"70000006"}');
         raise exception 'FALLO: se permitió registrarse sin nombre';
     exception when not_null_violation then null;
     end;
@@ -124,16 +124,17 @@ begin
     assert (select count(*) from public.profiles) = 3, 'FALLO: quedaron perfiles de registros fallidos';
 end $$;
 
--- UNIQUE de profiles.phone por sí solo (usuario de Auth creado sin trigger).
-set local session_replication_role = replica;
-insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000d', 'sin-perfil@test.local');
-set local session_replication_role = origin;
+-- UNIQUE de profiles.phone por sí solo: un perfil existente no puede pasar a usar
+-- el celular de otro (aunque se escriba distinto).
+insert into auth.users (id, email, raw_user_meta_data) values
+    ('00000000-0000-0000-0000-00000000000d', '59170000099@phone.patitahub.app',
+     '{"first_name":"Otra","last_name":"Persona","phone":"70000099"}');
 
 do $$
 begin
     begin
-        insert into public.profiles (id, first_name, last_name, phone)
-        values ('00000000-0000-0000-0000-00000000000d', 'Otra', 'Persona', '+591 7123-4567');
+        update public.profiles set phone = '+591 7123-4567'
+        where id = '00000000-0000-0000-0000-00000000000d';
         raise exception 'FALLO: profiles.phone permitió un duplicado';
     exception when unique_violation then null;
     end;
@@ -235,7 +236,7 @@ declare
 begin
     assert public.is_admin(), 'FALLO: is_admin() no reconoce al admin';
     select count(*) into n from public.profiles;
-    assert n = 3, 'FALLO: el admin ve ' || n || ' perfiles (debe ver los 3)';
+    assert n = 4, 'FALLO: el admin ve ' || n || ' perfiles (debe ver los 4)';
 end $$;
 
 reset role;
