@@ -9,6 +9,8 @@
   el panel admin (buscar por celular, sumar o quitar con confirmación). Error nuevo de "créditos
   insuficientes" para las fases 8 y 9.
 - Pantallas hechas con un subagente (según CLAUDE.md) y revisadas. 156 tests unitarios.
+- 0003 aplicada en Supabase. Probado en el emulador con la cuenta admin: saldo en Cuenta, búsqueda por
+  celular con espacios, sumar 5 y quitar 2 con confirmación, historial con motivo, nota, fecha y saldo.
 
 ## 2026-12-10 · Fase 6
 - Migración `0002_negocios.sql`: `businesses` (uno por cuenta de negocio, en la zona de servicio, pendiente

@@ -21,7 +21,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 |---|---|---|---|
 | 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ✅ 2026-12-10 (test OK en Supabase) |
 | 0002 | `0002_negocios.sql` | `businesses`, `products`, verificación, Pro, funciones públicas y de admin | ✅ aplicada (2026-12-10) |
-| 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ⬜ pendiente |
+| 0003 | `0003_creditos.sql` | `profiles.credits`, `credit_transactions`, cobro en la BD, asignación por el admin | ✅ aplicada (2026-12-10) |
 
 ---
 
