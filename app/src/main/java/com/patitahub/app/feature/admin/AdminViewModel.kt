@@ -33,15 +33,43 @@ sealed interface AdminMessage {
 }
 
 data class AdminUiState(
-    val filter: BusinessStatus = BusinessStatus.PENDING,
-    val businesses: List<AdminBusiness> = emptyList(),
+    /** null = todos. */
+    val filter: BusinessStatus? = null,
+    val query: String = "",
+    /** Todos los negocios; la lista visible sale de filtrar y ordenar estos. */
+    val all: List<AdminBusiness> = emptyList(),
     val isLoading: Boolean = true,
     /** Error al cargar la lista (se muestra con "Reintentar"). */
     val loadError: DataError? = null,
     /** Hay una acción en curso: se bloquean los botones para evitar doble toque. */
     val isActing: Boolean = false,
     val message: AdminMessage? = null,
-)
+) {
+    /** Pendientes primero (son los que hay que revisar), después verificados y rechazados; por nombre. */
+    val businesses: List<AdminBusiness>
+        get() = all
+            .filter { filter == null || it.status == filter }
+            .filter { matchesQuery(it, query) }
+            .sortedWith(compareBy({ STATUS_ORDER.indexOf(it.status) }, { !it.hidden }, { it.name.lowercase() }))
+
+    fun count(status: BusinessStatus?): Int = if (status == null) all.size else all.count { it.status == status }
+}
+
+private val STATUS_ORDER = listOf(BusinessStatus.PENDING, BusinessStatus.VERIFIED, BusinessStatus.REJECTED)
+
+/** Busca por nombre del negocio, del dueño o por celular (ignora mayúsculas y acentos). */
+fun matchesQuery(business: AdminBusiness, query: String): Boolean {
+    val q = query.trim().normalizedForSearch()
+    if (q.isEmpty()) return true
+    val owner = business.owner
+    val digits = q.filter(Char::isDigit)
+    return business.name.normalizedForSearch().contains(q) ||
+        owner?.fullName?.normalizedForSearch()?.contains(q) == true ||
+        (digits.length >= 3 && owner?.phone?.contains(digits) == true)
+}
+
+fun String.normalizedForSearch(): String =
+    java.text.Normalizer.normalize(lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
 
 /** Meses que se pueden dar de Pro desde el panel. */
 val PRO_MONTH_OPTIONS = listOf(1, 3, 6, 12)
@@ -75,11 +103,9 @@ class AdminViewModel @Inject constructor(
         reload()
     }
 
-    fun selectFilter(status: BusinessStatus) {
-        if (status == _state.value.filter && !_state.value.isLoading) return
-        _state.update { it.copy(filter = status, businesses = emptyList()) }
-        reload()
-    }
+    fun selectFilter(status: BusinessStatus?) = _state.update { it.copy(filter = status) }
+
+    fun onQueryChange(text: String) = _state.update { it.copy(query = text.take(60)) }
 
     fun reload() {
         _state.update { it.copy(isLoading = true, loadError = null) }
@@ -87,9 +113,9 @@ class AdminViewModel @Inject constructor(
     }
 
     private suspend fun fetch() {
-        when (val result = repository.list(_state.value.filter)) {
+        when (val result = repository.list()) {
             is DataResult.Success ->
-                _state.update { it.copy(businesses = result.value, isLoading = false, loadError = null) }
+                _state.update { it.copy(all = result.value, isLoading = false, loadError = null) }
             is DataResult.Failure ->
                 _state.update { it.copy(isLoading = false, loadError = result.error) }
         }

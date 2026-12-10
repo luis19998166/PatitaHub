@@ -25,6 +25,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0004 | `0004_publicaciones.sql` | `posts` (perdidas y adopción), `sightings`, publicar con cobro, vencimiento, avistamientos | ✅ aplicada (2026-12-10) |
 | 0005 | `0005_mascotas.sql` | `pets`, `reminders`, `reminder_log`, límites gratis y ampliación con créditos | ✅ aplicada (2026-12-10) |
 | 0006 | `0006_reportes.sql` | `reports`, ocultado automático con 3 reportes, bandeja y resolución del admin, `businesses.hidden` | ✅ aplicada (2026-12-10) |
+| 0007 | `0007_admin_usuarios.sql` | `admin_list_users`: lista y buscador de cuentas del panel admin | ✅ aplicada (2026-12-10) |
 
 ---
 
@@ -300,6 +301,7 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `spend_credits(usuario, cantidad, motivo, referencia, nota, por)` | int | **Cobra** todo o nada; sin saldo falla con hint `creditos_insuficientes`. La usan las funciones que publican (fases 8 y 9) dentro de su transacción | nadie (solo otras funciones) |
 | `admin_find_user(celular)` | fila | Busca una cuenta por celular (normaliza) con su saldo | admin |
 | `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) o quita (−) de 1 a 100 créditos; no deja saldo negativo | admin |
+| `admin_list_users(texto, límite)` | filas | Todas las cuentas (más nuevas primero, hasta 500) con saldo, negocio y su estado, mascotas y publicaciones activas; busca por nombre, nombre del negocio o dígitos del celular (0007). `admin_find_user` queda sin uso en la app | admin |
 | `post_is_live(estado, vence)` | boolean | ¿Activa y sin vencer? | todos |
 | `create_post(tipo, especie, foto, lat, lng, nombre, descripción, perdida_el, motivo, edad)` | fila | Publica y **cobra** (2 créditos, `app_config`); sin saldo no queda nada | `authenticated` (no negocios) |
 | `resolve_post(id)` | fila | El dueño la marca encontrada / adoptada (también si venció) | dueño |
@@ -379,3 +381,14 @@ la dueña la ve `oculta` · bandeja del admin: lo oculto y más reportado primer
 motivos y detalles · restaurar vuelve a mostrar y cierra los reportes; después se puede reportar de
 nuevo · ocultar definitivo un avistamiento · negocio oculto: sale del mapa, la ficha y el stock, y el
 dueño no puede des-ocultarlo · anónimo no reporta.
+
+## Tests SQL (`0007_admin_usuarios_test.sql`)
+Un usuario común no lista cuentas (42501) · el admin ve todas, las más nuevas primero, con saldo,
+negocio, mascotas y publicaciones activas · busca por nombre sin importar mayúsculas, por nombre del
+negocio y por dígitos del celular (con o sin 591) · el límite se respeta.
+
+## Datos de prueba (`supabase/seed/`, D-032)
+`build_seed.mjs` genera `seed_demo.sql` (19 cuentas, 11 negocios, 11 publicaciones, 2 avistamientos y
+créditos) y la lista de fotos a subir; `make_images.mjs` dibuja las fotos (PNG) sin dependencias.
+Se carga con `supabase/run_sql.ps1 supabase/seed/seed_demo.sql` (con `-DryRun` termina en ROLLBACK) y se
+borra con `seed_demo_clean.sql`. Todo lo de prueba usa ids `de000000-…` y celulares `+591 6999 00xx`.

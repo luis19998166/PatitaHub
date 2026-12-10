@@ -196,7 +196,7 @@ class SupabaseBusinessRepository @Inject constructor(
 
     // ----------------------------------------------------------------- Admin
 
-    override suspend fun list(status: BusinessStatus): DataResult<List<AdminBusiness>> = dataCall {
+    override suspend fun list(): DataResult<List<AdminBusiness>> = dataCall {
         client.from("businesses")
             .select(
                 Columns.raw(
@@ -204,8 +204,7 @@ class SupabaseBusinessRepository @Inject constructor(
                         "owner:profiles!businesses_owner_id_fkey(first_name,last_name,phone)",
                 ),
             ) {
-                filter { eq("status", status.db) }
-                order("created_at", Order.ASCENDING)
+                order("name", Order.ASCENDING)
             }
             .decodeList<AdminBusiness>()
     }

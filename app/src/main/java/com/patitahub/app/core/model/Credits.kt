@@ -38,7 +38,7 @@ data class CreditTransaction(
     }
 }
 
-/** Resultado de `admin_find_user`. */
+/** Una cuenta en el panel admin (`admin_list_users`, 0007). */
 @Serializable
 data class AdminUser(
     val id: String,
@@ -47,7 +47,14 @@ data class AdminUser(
     val phone: String,
     @SerialName("account_type") val accountTypeDb: String,
     val credits: Int,
+    @SerialName("created_at") val createdAtRaw: String? = null,
+    @SerialName("business_name") val businessName: String? = null,
+    @SerialName("business_status") val businessStatusDb: String? = null,
+    val pets: Int = 0,
+    @SerialName("active_posts") val activePosts: Int = 0,
 ) {
     val fullName: String get() = "$firstName $lastName"
+    val createdAt: java.time.Instant? get() = parseTimestamp(createdAtRaw)
+    val businessStatus: BusinessStatus? get() = businessStatusDb?.let(BusinessStatus::fromDb)
     val accountType: AccountType get() = AccountType.fromDb(accountTypeDb) ?: AccountType.USUARIO
 }

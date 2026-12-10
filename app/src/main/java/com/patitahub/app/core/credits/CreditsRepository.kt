@@ -18,8 +18,8 @@ interface CreditsRepository {
 
 /** Solo admin (la BD lo controla). */
 interface AdminCreditsRepository {
-    /** Success(null) si el celular es válido pero no tiene cuenta. */
-    suspend fun findUser(phone: String): DataResult<AdminUser?>
+    /** Cuentas registradas, las más nuevas primero; [query] busca por nombre, celular o negocio. */
+    suspend fun listUsers(query: String?): DataResult<List<AdminUser>>
 
     /** Suma (amount > 0) o quita (amount < 0). Devuelve el saldo nuevo. */
     suspend fun adjust(userId: String, amount: Int, note: String?): DataResult<Int>

@@ -45,6 +45,41 @@
     <string name="admin_reject_confirm">Rechazar</string>
     <string name="admin_cancel">Cancelar</string>
 
+    <!-- Panel: pestaña Usuarios y mejoras de Negocios (D-033) -->
+    <string name="admin_section_users">Usuarios</string>
+    <string name="admin_users_search">Buscar por nombre, celular o negocio</string>
+    <string name="admin_users_filter_all">Todas</string>
+    <string name="admin_users_filter_owners">Dueños</string>
+    <string name="admin_users_filter_businesses">Negocios</string>
+    <string name="admin_users_filter_admins">Admin</string>
+    <string name="admin_users_type_owner">Dueño</string>
+    <string name="admin_users_type_business">Negocio</string>
+    <string name="admin_users_type_admin">Admin</string>
+    <string name="admin_users_empty">No hay cuentas que coincidan.</string>
+    <string name="admin_users_business">%1$s · %2$s</string>
+    <string name="admin_users_since">Desde el %s</string>
+    <string name="admin_users_credits_button">Créditos</string>
+    <string name="admin_users_credits_done">%1$s ahora tiene %2$d créditos.</string>
+    <plurals name="admin_users_credits">
+        <item quantity="one">%d crédito</item>
+        <item quantity="other">%d créditos</item>
+    </plurals>
+    <plurals name="admin_users_pets">
+        <item quantity="one">%d mascota</item>
+        <item quantity="other">%d mascotas</item>
+    </plurals>
+    <plurals name="admin_users_posts">
+        <item quantity="one">%d publicación activa</item>
+        <item quantity="other">%d publicaciones activas</item>
+    </plurals>
+    <string name="admin_filter_all">Todos</string>
+    <string name="admin_status_pending">Pendiente</string>
+    <string name="admin_status_verified">Verificado</string>
+    <string name="admin_status_rejected">Rechazado</string>
+    <string name="admin_businesses_search">Buscar negocio, dueño o celular</string>
+    <string name="admin_badge_pro">Pro</string>
+    <string name="admin_badge_hidden">Oculto</string>
+
     <string name="admin_pro_dialog_title">Plan Pro</string>
     <string name="admin_pro_dialog_hint">Elegí por cuánto tiempo activar o extender el Pro.</string>
     <string name="admin_pro_months_1">1 mes</string>

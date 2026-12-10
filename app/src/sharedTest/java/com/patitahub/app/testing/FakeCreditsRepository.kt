@@ -33,8 +33,9 @@ class FakeCreditsRepository(
     override suspend fun history(limit: Int): DataResult<List<CreditTransaction>> =
         respond("history") { DataResult.Success(transactions.take(limit)) }
 
-    override suspend fun findUser(phone: String): DataResult<AdminUser?> = respond("findUser:$phone") {
-        DataResult.Success(users.values.firstOrNull { it.phone == phone || it.phone.endsWith(phone.takeLast(8)) })
+    override suspend fun listUsers(query: String?): DataResult<List<AdminUser>> = respond("listUsers:${query.orEmpty()}") {
+        val q = query?.trim()?.lowercase().orEmpty()
+        DataResult.Success(users.values.filter { q.isEmpty() || it.fullName.lowercase().contains(q) || it.phone.contains(q) })
     }
 
     override suspend fun adjust(userId: String, amount: Int, note: String?): DataResult<Int> =
@@ -62,4 +63,5 @@ fun testAdminUser(
     phone: String = "+59170000301",
     credits: Int = 0,
     accountType: String = "usuario",
-) = AdminUser(id, "Uno", "Usuario", phone, accountType, credits)
+    firstName: String = "Uno",
+) = AdminUser(id, firstName, "Usuario", phone, accountType, credits)

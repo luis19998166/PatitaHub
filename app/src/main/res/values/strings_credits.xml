@@ -21,11 +21,6 @@
     <string name="credits_reason_unknown">Movimiento</string>
 
     <!-- Admin: créditos -->
-    <string name="admin_section_credits">Créditos</string>
-    <string name="admin_credits_phone_label">Celular</string>
-    <string name="admin_credits_phone_invalid">Celular inválido: 8 dígitos, empieza con 6 o 7</string>
-    <string name="admin_credits_search">Buscar</string>
-    <string name="admin_credits_not_found">No hay ninguna cuenta con ese celular.</string>
     <string name="admin_credits_user_balance">Saldo: %1$d créditos</string>
     <string name="admin_credits_amount_label">Cantidad</string>
     <string name="admin_credits_amount_invalid">Ingresá un número entre 1 y 100</string>

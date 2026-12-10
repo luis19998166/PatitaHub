@@ -93,6 +93,11 @@
     <string name="map_radius">Radio de búsqueda</string>
     <string name="map_radius_value">%1$d km</string>
     <string name="map_my_location">Mi ubicación</string>
+    <string name="map_preview_stock">Stock</string>
+    <string name="map_preview_open">Ver ficha</string>
+    <string name="map_preview_open_pro">Ver ficha y todo el stock</string>
+    <string name="map_preview_pro">PRO</string>
+    <string name="map_preview_sold_out">Agotado</string>
     <string name="map_empty">Todavía no hay negocios ni publicaciones en este radio.</string>
     <string name="map_status_no_permission">Sin permiso de ubicación: el mapa se centra en la Plaza 24 de Septiembre. Tocá el botón de ubicación para activarlo.</string>
     <string name="map_status_outside_zone">Estás fuera de la zona de servicio (Santa Cruz, hasta el 8.º anillo): el mapa se centra en la plaza.</string>

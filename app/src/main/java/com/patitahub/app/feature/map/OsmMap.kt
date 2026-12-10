@@ -36,6 +36,7 @@ private data class MapColors(
     val search: Int,
     val searchFill: Int,
     val business: Int,
+    val businessPro: Int,
     val lost: Int,
     val adoption: Int,
 )
@@ -65,6 +66,7 @@ fun OsmMap(
             search = scheme.primary.toArgb(),
             searchFill = scheme.primary.copy(alpha = 0.12f).toArgb(),
             business = scheme.secondary.toArgb(),
+            businessPro = scheme.tertiary.toArgb(),
             lost = Color(0xFFD32F2F).toArgb(),
             adoption = scheme.primary.toArgb(),
         )
@@ -98,16 +100,17 @@ fun OsmMap(
             map.overlays.clear()
             map.overlays += circle(map, state.config.zoneCenter, state.config.zoneRadiusKm, colors.zone, null, 2f * density.density, dashed = true)
             map.overlays += circle(map, state.center, state.radiusKm.toDouble(), colors.search, colors.searchFill, 2.5f * density.density)
-            state.visiblePoints.forEach { point ->
+            // Los Pro se dibujan al final para quedar encima.
+            state.visiblePoints.sortedBy { it.isPro }.forEach { point ->
                 val color = when (point.layer) {
-                    MapLayer.BUSINESSES -> colors.business
+                    MapLayer.BUSINESSES -> point.accentArgb?.toInt() ?: if (point.isPro) colors.businessPro else colors.business
                     MapLayer.LOST -> colors.lost
                     MapLayer.ADOPTION -> colors.adoption
                 }
                 map.overlays += Marker(map).apply {
                     position = point.position.toGeoPoint()
                     title = point.title
-                    icon = pinIcon(map.context, color)
+                    icon = pinIcon(map.context, color, if (point.isPro) PRO_PIN_SCALE else 1f)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     setOnMarkerClickListener { _, _ ->
                         currentOnPointClick.value(point)
@@ -180,8 +183,19 @@ private fun fitCircle(map: MapView, center: LatLng, radiusKm: Int, animate: Bool
     if (map.width > 0 && map.height > 0) apply() else map.addOnFirstLayoutListener { _, _, _, _, _ -> apply() }
 }
 
-private fun pinIcon(context: Context, color: Int): Drawable? =
-    ContextCompat.getDrawable(context, org.osmdroid.library.R.drawable.marker_default)?.mutate()?.apply { setTint(color) }
+private const val PRO_PIN_SCALE = 1.5f
+
+private fun pinIcon(context: Context, color: Int, scale: Float = 1f): Drawable? {
+    val base = ContextCompat.getDrawable(context, org.osmdroid.library.R.drawable.marker_default)?.mutate()
+        ?.apply { setTint(color) } ?: return null
+    if (scale == 1f) return base
+    val width = (base.intrinsicWidth * scale).toInt()
+    val height = (base.intrinsicHeight * scale).toInt()
+    val bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+    base.setBounds(0, 0, width, height)
+    base.draw(android.graphics.Canvas(bitmap))
+    return android.graphics.drawable.BitmapDrawable(context.resources, bitmap)
+}
 
 private fun userLocationIcon(density: Float) = GradientDrawable().apply {
     shape = GradientDrawable.OVAL

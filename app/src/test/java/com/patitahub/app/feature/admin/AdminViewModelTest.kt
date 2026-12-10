@@ -36,21 +36,37 @@ class AdminViewModelTest {
     private fun viewModel() = AdminViewModel(repo, reports, clock)
 
     @Test
-    fun `carga pendientes por defecto`() {
-        repo.adminBusinesses += listOf(business("a"), business("b", "verificado"))
+    fun `carga todos con pendientes primero y por nombre`() {
+        repo.adminBusinesses += listOf(business("b", "verificado"), business("c"), business("a", "rechazado"), business("d"))
         val state = viewModel().state.value
-        assertEquals(BusinessStatus.PENDING, state.filter)
-        assertEquals(listOf("a"), state.businesses.map { it.id })
+        assertNull(state.filter)
+        assertEquals(listOf("c", "d", "b", "a"), state.businesses.map { it.id })
+        assertEquals(2, state.count(BusinessStatus.PENDING))
+        assertEquals(4, state.count(null))
         assertFalse(state.isLoading)
     }
 
     @Test
-    fun `cambiar de filtro pide esa lista`() {
+    fun `filtrar por estado no vuelve a pedir la lista`() {
         repo.adminBusinesses += listOf(business("a"), business("b", "verificado"))
         val vm = viewModel()
         vm.selectFilter(BusinessStatus.VERIFIED)
         assertEquals(listOf("b"), vm.state.value.businesses.map { it.id })
-        assertTrue("list:verificado" in repo.calls)
+        assertEquals(1, repo.calls.count { it == "list" })
+    }
+
+    @Test
+    fun `buscar por nombre del negocio, del duenio o celular ignora acentos`() {
+        repo.adminBusinesses += listOf(business("a"), business("b", "verificado"))
+        val vm = viewModel()
+        vm.onQueryChange("NEGOCIO a")
+        assertEquals(listOf("a"), vm.state.value.businesses.map { it.id })
+        vm.onQueryChange("perez")
+        assertEquals(2, vm.state.value.businesses.size)
+        vm.onQueryChange("234567")
+        assertEquals(2, vm.state.value.businesses.size)
+        vm.onQueryChange("nada")
+        assertTrue(vm.state.value.businesses.isEmpty())
     }
 
     @Test
@@ -68,7 +84,7 @@ class AdminViewModelTest {
         val vm = viewModel()
         vm.verify("a")
         assertTrue("verify:a" in repo.calls)
-        assertTrue(vm.state.value.businesses.isEmpty()) // ya no es pendiente
+        assertEquals(BusinessStatus.VERIFIED, vm.state.value.businesses.single().status)
         assertEquals(AdminMessage.Success(AdminMessage.Done.VERIFIED), vm.state.value.message)
         assertFalse(vm.state.value.isActing)
     }

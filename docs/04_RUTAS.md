@@ -12,7 +12,7 @@
 | `Register` | `accountType`: `usuario` \| `negocio` (preselección; se puede cambiar en la pantalla) | Registro: nombre, apellido, celular, PIN y confirmación | 3 | ✅ |
 | `Login` | — | Login con celular + PIN | 3 | ✅ |
 | `Home` | `accountType`: `usuario` \| `negocio` \| `admin` | Contenedor con barra inferior (ver abajo) | 1 | ✅ |
-| `Admin` | — | Panel de administración (solo rol `admin`). Pestañas: Negocios (fase 6: verificar, rechazar con motivo, activar o quitar Pro) , Créditos (fase 7: buscar cuenta por celular, sumar o quitar) y Reportes (fase 10: contenido reportado, restaurar u ocultar) | 6 / 7 / 10 | ✅ |
+| `Admin` | — | Panel de administración (solo rol `admin`). Pestañas: Usuarios (todas las cuentas, buscador por nombre/celular/negocio, filtro por tipo, sumar o quitar créditos — D-033), Negocios (todos, con buscador, filtros con contadores; verificar, rechazar con motivo, Pro, volver a mostrar) y Reportes (fase 10: contenido reportado, restaurar u ocultar) | 6 / 7 / 10 / 12 | ✅ |
 | `BusinessEdit` | — | Crear o editar los datos básicos del negocio propio: nombre, tipo y ubicación con mapa (pin fijo al centro) | 6 | ✅ |
 | `BusinessProEdit` | — | Personalización Pro: teléfono, descripción, horario, color, enlaces, logo y portada | 6 | ✅ |
 | `ProductEdit` | `productId`: id o null (nuevo) | Crear, editar o borrar un producto del stock | 6 | ✅ |
@@ -46,7 +46,7 @@ de la Fase 1 se quitaron.
 
 | Ruta | Pantalla | Fase | Estado |
 |---|---|---|---|
-| `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Negocios verificados (fase 6, abre `BusinessDetail`) y publicaciones vigentes de perdidas y adopción (fase 8, abre `PostDetailRoute`) | 5 / 6 / 8 | ✅ |
+| `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Negocios verificados (fase 6; los Pro con pin más grande y su color; al tocar abre una vista previa — con stock si es Pro — y desde ahí `BusinessDetail`) y publicaciones vigentes de perdidas y adopción (fase 8, abre `PostDetailRoute`) | 5 / 6 / 8 / 12 | ✅ |
 | `LostPetsTab` | Encuentra: pestañas Perdidas, En adopción (vigentes en el radio del mapa) y Mías (publicaciones propias); botón Publicar | 8 | ✅ |
 | `MyPetsTab` | Mis mascotas: uso del plan, próximos recordatorios (marcar hecho), lista de mascotas, agregar (o ampliar con 1 crédito) | 9 | ✅ |
 | `MyBusinessTab` | Mi negocio: registrarlo, estado de verificación (pendiente / verificado / rechazado con motivo), estado del Pro y accesos a editar | 6 | ✅ |

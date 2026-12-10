@@ -35,7 +35,8 @@ interface BusinessRepository {
 
 /** Acciones del panel admin sobre negocios (spec 5.7). */
 interface AdminBusinessRepository {
-    suspend fun list(status: BusinessStatus): DataResult<List<AdminBusiness>>
+    /** Todos los negocios (el panel filtra y ordena). */
+    suspend fun list(): DataResult<List<AdminBusiness>>
     suspend fun verify(id: String): DataResult<Unit>
     suspend fun reject(id: String, reason: String): DataResult<Unit>
 

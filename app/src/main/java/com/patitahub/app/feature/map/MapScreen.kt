@@ -85,7 +85,7 @@ fun MapScreen(
         OsmMap(
             state = state,
             onPointClick = { point ->
-                if (point.layer == MapLayer.BUSINESSES) onOpenBusiness(point.id) else onOpenPost(point.id)
+                if (point.layer == MapLayer.BUSINESSES) viewModel.select(point) else onOpenPost(point.id)
             },
             modifier = Modifier.fillMaxSize(),
             bottomPaddingPx = panelHeightPx,
@@ -119,7 +119,15 @@ fun MapScreen(
                 }
             }
             state.selected?.let { point ->
-                SelectedPointCard(point = point, onClose = { viewModel.select(null) })
+                if (point.layer == MapLayer.BUSINESSES) {
+                    BusinessPreviewCard(
+                        point = point,
+                        onOpen = { onOpenBusiness(point.id) },
+                        onClose = { viewModel.select(null) },
+                    )
+                } else {
+                    SelectedPointCard(point = point, onClose = { viewModel.select(null) })
+                }
             }
             RadiusPanel(
                 state = state,

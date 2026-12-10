@@ -83,8 +83,7 @@ class FakeBusinessRepository : BusinessRepository, AdminBusinessRepository {
     override suspend fun publicProducts(businessId: String) =
         respond("publicProducts") { publicProductsById[businessId].orEmpty() }
 
-    override suspend fun list(status: BusinessStatus) =
-        respond("list:${status.db}") { adminBusinesses.filter { it.status == status } }
+    override suspend fun list() = respond("list") { adminBusinesses.toList() }
 
     override suspend fun verify(id: String) = respond("verify:$id") {
         adminBusinesses.replaceAll { if (it.id == id) it.copy(statusDb = "verificado", rejectionReason = null) else it }

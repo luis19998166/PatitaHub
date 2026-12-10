@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 · Datos de prueba, panel admin y mapa
+- Datos de prueba cargados en Supabase (D-032): 5 veterinarias y tiendas gratis, 4 Pro con stock y fotos
+  (Hospital Veterinario Santa Cruz, VetCare 24 Horas, Clínica Mascotas Felices, Mundo Animal), una
+  pendiente y una rechazada, 6 mascotas perdidas, 5 en adopción, 2 avistamientos y cuentas con créditos.
+- Migración `0007_admin_usuarios.sql` (`admin_list_users`), aplicada y con test en verde.
+- Panel admin (D-033): pestaña Usuarios con todas las cuentas, buscador, filtro por tipo y carga de
+  créditos; Negocios lista todos con buscador, contadores, orden (pendientes primero) e insignias.
+- Mapa: los negocios Pro tienen pin más grande con su color; al tocar un negocio se abre una vista previa
+  (los Pro con logo, horario, descripción y stock con fotos y precios).
+
 ## 2026-12-10 · Fase 11
 - Tests de UI (Compose) de los flujos críticos: registro (validación y datos normalizados), login (PIN
   corto no envía), publicar perdida (foto obligatoria, cobro de 2 créditos) y sin créditos no deja

@@ -4,6 +4,7 @@ import android.content.Context
 import com.patitahub.app.core.business.BusinessRepository
 import com.patitahub.app.core.data.DataResult
 import com.patitahub.app.core.geo.LatLng
+import com.patitahub.app.core.model.AccentColor
 import com.patitahub.app.core.model.BusinessType
 import com.patitahub.app.core.model.PostKind
 import com.patitahub.app.core.posts.PostsRepository
@@ -23,6 +24,9 @@ data class MapPoint(
     val position: LatLng,
     val title: String,
     val businessType: BusinessType? = null,
+    /** Negocio con plan Pro vigente: pin más grande, con su color y encima de los demás. */
+    val isPro: Boolean = false,
+    val accentArgb: Long? = null,
 )
 
 /** Fuente de los puntos del mapa. */
@@ -41,7 +45,10 @@ class SupabaseMapPointsRepository @Inject constructor(
         val postsCall = async { posts.nearby(center, radiusKm) }
         val businessPoints = when (val result = businessCall.await()) {
             is DataResult.Success -> result.value.map { pin ->
-                MapPoint(pin.id, MapLayer.BUSINESSES, pin.location, pin.name, pin.type)
+                MapPoint(
+                    pin.id, MapLayer.BUSINESSES, pin.location, pin.name, pin.type,
+                    isPro = pin.isPro, accentArgb = AccentColor.fromKey(pin.accentColorKey)?.argb,
+                )
             }
             is DataResult.Failure -> error("No se pudieron cargar los negocios: ${result.error}")
         }

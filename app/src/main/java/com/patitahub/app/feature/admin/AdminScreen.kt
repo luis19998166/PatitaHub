@@ -1,6 +1,7 @@
 package com.patitahub.app.feature.admin
 
 import android.content.Intent
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -22,6 +29,7 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,12 +95,12 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
                 Tab(
                     selected = tab == 0,
                     onClick = { tab = 0 },
-                    text = { Text(stringResource(R.string.admin_section_businesses)) },
+                    text = { Text(stringResource(R.string.admin_section_users)) },
                 )
                 Tab(
                     selected = tab == 1,
                     onClick = { tab = 1 },
-                    text = { Text(stringResource(R.string.admin_section_credits)) },
+                    text = { Text(stringResource(R.string.admin_section_businesses)) },
                 )
                 Tab(
                     selected = tab == 2,
@@ -101,8 +109,8 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
                 )
             }
             when (tab) {
-                0 -> BusinessesSection(state, viewModel)
-                1 -> CreditsSection(snackbar)
+                0 -> UsersSection(snackbar)
+                1 -> BusinessesSection(state, viewModel)
                 else -> ReportsSection(snackbar)
             }
         }
@@ -111,11 +119,18 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
 
 @Composable
 private fun BusinessesSection(state: AdminUiState, viewModel: AdminViewModel) {
+    SearchField(
+        value = state.query,
+        onValueChange = viewModel::onQueryChange,
+        placeholder = stringResource(R.string.admin_businesses_search),
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+    )
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         listOf(
+            null to R.string.admin_filter_all,
             BusinessStatus.PENDING to R.string.admin_filter_pending,
             BusinessStatus.VERIFIED to R.string.admin_filter_verified,
             BusinessStatus.REJECTED to R.string.admin_filter_rejected,
@@ -123,14 +138,14 @@ private fun BusinessesSection(state: AdminUiState, viewModel: AdminViewModel) {
             FilterChip(
                 selected = state.filter == status,
                 onClick = { viewModel.selectFilter(status) },
-                label = { Text(stringResource(label)) },
+                label = { Text("${stringResource(label)} (${state.count(status)})") },
             )
         }
     }
 
     Box(Modifier.fillMaxSize()) {
         when {
-            state.isLoading && state.businesses.isEmpty() ->
+            state.isLoading && state.all.isEmpty() ->
                 CircularProgressIndicator(Modifier.align(Alignment.Center))
             state.loadError != null -> Column(
                 Modifier.align(Alignment.Center).padding(24.dp),
@@ -165,6 +180,11 @@ private fun BusinessCard(business: AdminBusiness, enabled: Boolean, viewModel: A
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                StatusBadge(business.status)
+                if (business.isPro()) Badge(stringResource(R.string.admin_badge_pro), MaterialTheme.colorScheme.tertiaryContainer)
+                if (business.hidden) Badge(stringResource(R.string.admin_badge_hidden), MaterialTheme.colorScheme.errorContainer)
+            }
             Text(business.name, style = MaterialTheme.typography.titleMedium)
             Text(
                 stringResource(if (business.type == BusinessType.VET) R.string.admin_type_vet else R.string.admin_type_shop),
@@ -310,5 +330,47 @@ private fun ProDialog(
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.admin_pro_close)) } },
+    )
+}
+
+@Composable
+private fun StatusBadge(status: BusinessStatus) {
+    val (label, color) = when (status) {
+        BusinessStatus.PENDING -> R.string.admin_status_pending to MaterialTheme.colorScheme.secondaryContainer
+        BusinessStatus.VERIFIED -> R.string.admin_status_verified to MaterialTheme.colorScheme.primaryContainer
+        BusinessStatus.REJECTED -> R.string.admin_status_rejected to MaterialTheme.colorScheme.errorContainer
+    }
+    Badge(stringResource(label), color)
+}
+
+/** Etiqueta chica de color (estado, Pro, oculto, tipo de cuenta). */
+@Composable
+internal fun Badge(text: String, color: androidx.compose.ui.graphics.Color) {
+    Surface(color = color, shape = MaterialTheme.shapes.small) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+    }
+}
+
+/** Buscador del panel (negocios y usuarios). */
+@Composable
+internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(placeholder) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+        trailingIcon = {
+            if (value.isNotEmpty()) {
+                IconButton(onClick = { onValueChange("") }) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close))
+                }
+            }
+        },
+        singleLine = true,
+        modifier = modifier.fillMaxWidth(),
     )
 }

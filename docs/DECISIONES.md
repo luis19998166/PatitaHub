@@ -216,3 +216,20 @@ Se corren con `.\gradlew.bat connectedDebugAndroidTest "-Pandroid.injected.andro
 El APK de prueba es el debug (`dist/PatitaHub-1.0-prueba.apk`, fuera de Git): se instala en cualquier
 Android sin manejar una clave de firma. Para publicar en Play Store hará falta un keystore propio (que
 va fuera de Git) y revisar las reglas de R8 del build release.
+
+### D-032 · Datos de prueba reproducibles y fáciles de borrar — 2026-12-10 — aceptada
+Los datos de demostración (veterinarias y tiendas gratis y Pro con stock, un negocio pendiente y uno
+rechazado, perdidas, adopciones, avistamientos, cuentas con créditos) se generan con scripts de Node en
+`supabase/seed/` y se cargan por la Management API (D-030). Todas las filas usan ids `de000000-…` y
+celulares `+591 6999 00xx`, así `seed_demo_clean.sql` los borra sin tocar cuentas reales. Las cuentas de
+prueba no tienen PIN utilizable: sirven para mirar, no para entrar. Las fotos se dibujan localmente (sin
+bajar imágenes de terceros) y se suben a R2 con `wrangler` con claves válidas para `media_key_owner`.
+
+### D-033 · Panel admin: pestaña Usuarios con buscador; Negocios lista todo — 2026-12-10 — aceptada
+La pestaña Créditos (búsqueda exacta por celular) se reemplaza por **Usuarios**: lista todas las cuentas
+(`admin_list_users`, 0007) con buscador por nombre, celular o negocio, filtro por tipo de cuenta y el
+botón "Créditos" en cada una (sumar o quitar con confirmación, como antes). **Negocios** deja de pedir
+una lista por estado: trae todos una vez y filtra y busca en la app (son pocos), ordenados pendientes
+primero, después ocultos y por nombre, con contadores en los filtros e insignias de estado, Pro y oculto.
+En el mapa, los negocios Pro tienen pin más grande con su color y encima de los demás; tocar un negocio
+abre una vista previa (los Pro muestran logo, horario, descripción y hasta 8 productos del stock).

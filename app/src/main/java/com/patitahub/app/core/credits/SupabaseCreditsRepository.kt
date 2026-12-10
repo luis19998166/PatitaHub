@@ -51,10 +51,14 @@ class SupabaseCreditsRepository @Inject constructor(
         }
     }
 
-    override suspend fun findUser(phone: String): DataResult<AdminUser?> = dataCall {
-        client.postgrest.rpc("admin_find_user", buildJsonObject { put("p_phone", phone) })
-            .decodeList<AdminUser>()
-            .firstOrNull()
+    override suspend fun listUsers(query: String?): DataResult<List<AdminUser>> = dataCall {
+        client.postgrest.rpc(
+            "admin_list_users",
+            buildJsonObject {
+                put("p_query", query?.trim()?.ifEmpty { null })
+                put("p_limit", 300)
+            },
+        ).decodeList<AdminUser>()
     }
 
     override suspend fun adjust(userId: String, amount: Int, note: String?): DataResult<Int> = dataCall {
