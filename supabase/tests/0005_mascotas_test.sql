@@ -196,9 +196,16 @@ begin
     assert r.repeat = 'semanal', 'FALLO: repetición';
     assert (select count(*) from public.reminder_log) = 2, 'FALLO: historial del semanal';
 
+end $$;
+
+-- next_due_at es interna (la usa complete_reminder, security definer): se prueba como dueño.
+reset role;
+do $$
+begin
     assert public.next_due_at('2026-01-31 10:00+00', 'mensual') > now(), 'FALLO: mensual al futuro';
     assert public.next_due_at(now() - interval '2 days', 'ninguna') is null, 'FALLO: sin repetición';
 end $$;
+set local role authenticated;
 
 -- -----------------------------------------------------------------------------
 -- 4. Aislamiento: otro usuario no ve ni toca nada; el negocio no tiene mascotas

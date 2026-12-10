@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-10 · Fases 9 y 10 cerradas
+- 0005 y 0006 aplicadas en Supabase; sus tests SQL pasan también en la base remota (con
+  `supabase/apply_remote.ps1 -Test`, D-030). El test de `next_due_at` ahora corre como dueño.
+- Probado en el emulador: alta de mascotas, recordatorio mensual, "Hecho" (avanza al mes siguiente y queda
+  en el historial), permiso de notificaciones, límite de 2 mascotas y ampliación con 1 crédito; reportar un
+  negocio (validación, agradecimiento, "ya lo habías reportado"), bandeja del admin, restaurar y ocultar
+  (el negocio sale del mapa).
+- Arreglos de la prueba: las filas de motivos del diálogo de reporte miden 48 dp (era fácil tocar la de al
+  lado); a un negocio no se le ofrece "ya se resolvió"; el dueño de un negocio oculto ve el aviso "Oculto
+  por reportes" en Mi negocio.
+
 ## 2026-12-10 · Fase 10
 - Migración `0006_reportes.sql`: `reports` (un reporte pendiente por usuario y contenido), ocultado
   automático con 3 reportes de usuarios distintos (D-012), bandeja del admin y resolución (restaurar u

@@ -118,7 +118,7 @@ private fun BusinessSummary(
         OutlinedButton(onClick = onEditPro, enabled = isPro, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.biz_my_edit_pro))
         }
-        if (business.status == BusinessStatus.VERIFIED) {
+        if (business.status == BusinessStatus.VERIFIED && !business.hidden) {
             OutlinedButton(onClick = { onOpenPublic(business.id) }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.biz_my_open_public))
             }
@@ -128,17 +128,23 @@ private fun BusinessSummary(
 
 @Composable
 private fun StatusCard(business: Business) {
-    val (title, containerColor) = when (business.status) {
-        BusinessStatus.PENDING -> R.string.biz_status_pending_title to MaterialTheme.colorScheme.secondaryContainer
-        BusinessStatus.VERIFIED -> R.string.biz_status_verified_title to MaterialTheme.colorScheme.primaryContainer
-        BusinessStatus.REJECTED -> R.string.biz_status_rejected_title to MaterialTheme.colorScheme.errorContainer
+    val (title, containerColor) = when {
+        business.status == BusinessStatus.VERIFIED && business.hidden ->
+            R.string.biz_status_hidden_title to MaterialTheme.colorScheme.errorContainer
+        else -> when (business.status) {
+            BusinessStatus.PENDING -> R.string.biz_status_pending_title to MaterialTheme.colorScheme.secondaryContainer
+            BusinessStatus.VERIFIED -> R.string.biz_status_verified_title to MaterialTheme.colorScheme.primaryContainer
+            BusinessStatus.REJECTED -> R.string.biz_status_rejected_title to MaterialTheme.colorScheme.errorContainer
+        }
     }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = containerColor)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
             when (business.status) {
                 BusinessStatus.PENDING -> Text(stringResource(R.string.biz_status_pending_body))
-                BusinessStatus.VERIFIED -> Text(stringResource(R.string.biz_status_verified_body))
+                BusinessStatus.VERIFIED -> Text(
+                    stringResource(if (business.hidden) R.string.biz_status_hidden_body else R.string.biz_status_verified_body),
+                )
                 BusinessStatus.REJECTED -> {
                     business.rejectionReason?.takeIf { it.isNotBlank() }?.let {
                         Text(stringResource(R.string.biz_status_rejected_reason, it))

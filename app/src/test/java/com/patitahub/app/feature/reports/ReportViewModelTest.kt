@@ -81,6 +81,13 @@ class ReportViewModelTest {
     }
 
     @Test
+    fun `a un negocio no se le ofrece ya se resolvio`() {
+        assertFalse(ReportReason.ALREADY_RESOLVED in ReportTarget.BUSINESS.reasons())
+        assertTrue(ReportReason.ALREADY_RESOLVED in ReportTarget.POST.reasons())
+        assertEquals(ReportReason.entries.size, ReportTarget.SIGHTING.reasons().size)
+    }
+
+    @Test
     fun `cerrar oculta el dialogo`() {
         vm.open(ReportTarget.POST, "p1")
         vm.dismiss()

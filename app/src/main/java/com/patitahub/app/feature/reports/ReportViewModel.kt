@@ -17,6 +17,12 @@ import kotlinx.coroutines.launch
 
 const val REPORT_DETAIL_MAX = 300
 
+/** Motivos que tienen sentido para cada tipo de contenido ("ya se resolvió" no aplica a un negocio). */
+fun ReportTarget.reasons(): List<ReportReason> = when (this) {
+    ReportTarget.BUSINESS -> ReportReason.entries - ReportReason.ALREADY_RESOLVED
+    else -> ReportReason.entries
+}
+
 /** Cómo terminó el envío. */
 enum class ReportOutcome { SENT, ALREADY_REPORTED }
 

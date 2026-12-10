@@ -67,6 +67,8 @@ data class Business(
     @SerialName("instagram_url") val instagramUrl: String? = null,
     @SerialName("logo_key") val logoKey: String? = null,
     @SerialName("cover_key") val coverKey: String? = null,
+    /** Oculto por moderación (0006, D-029): no aparece en el mapa ni en la ficha pública. */
+    val hidden: Boolean = false,
 ) {
     val type: BusinessType get() = BusinessType.fromDb(typeDb)
     val status: BusinessStatus get() = BusinessStatus.fromDb(statusDb)

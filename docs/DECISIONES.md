@@ -198,3 +198,11 @@ vuelve a mostrarse, puede juntar reportes para una revisión nueva. El ocultado 
 de negocios pasan a respetar. Reportar lo hace una función (no se escribe la tabla) que valida que el
 contenido sea visible y ajeno, y serializa los reportes de un mismo contenido con un lock para que el
 umbral no se saltee. Reportar dos veces no es un error: la app agradece igual.
+
+### D-030 · Migraciones remotas por la Management API con token personal — 2026-12-10 — aceptada
+`supabase/apply_remote.ps1` aplica una migración (o, con `-Test`, corre su test, que termina en ROLLBACK)
+mandando el archivo entero a `POST /v1/projects/<ref>/database/query`. El token personal va en
+`local.properties` (`SUPABASE_ACCESS_TOKEN`), nunca en Git ni en la app; la app sigue usando solo la clave
+publicable. Así las migraciones y sus tests se pueden correr sin abrir el panel. Diferencia a tener en
+cuenta: en Supabase, `revoke ... from public` deja sin permiso a `authenticated` si no hay un `grant`
+explícito (en el Postgres local de los tests no pasaba); las funciones internas se prueban como dueño.

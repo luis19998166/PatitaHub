@@ -21,6 +21,8 @@
     <string name="biz_status_pending_body">Un admin va a visitar tu negocio para verificarlo. Hasta entonces no aparece en el mapa.</string>
     <string name="biz_status_verified_title">Verificado</string>
     <string name="biz_status_verified_body">Tu negocio aparece en el mapa.</string>
+    <string name="biz_status_hidden_title">Oculto por reportes</string>
+    <string name="biz_status_hidden_body">Varias personas reportaron tu negocio y el equipo de PatitaHub lo ocultó del mapa mientras lo revisa. Si creés que es un error, escribinos.</string>
     <string name="biz_status_rejected_title">Rechazado</string>
     <string name="biz_status_rejected_reason">Motivo: %1$s</string>
     <string name="biz_status_rejected_body">Corregí los datos y guardá: se vuelve a revisar.</string>
