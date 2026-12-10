@@ -9,15 +9,19 @@
 | Ruta | Argumentos | Pantalla | Fase | Estado |
 |---|---|---|---|---|
 | `Welcome` | — | Bienvenida: registrarse como usuario / negocio, o iniciar sesión | 1 | ✅ |
-| `Register` | `accountType`: `usuario` \| `negocio` | Registro (celular + PIN) | 3 | ⬜ |
-| `Login` | — | Login con celular + PIN | 3 | ⬜ |
+| `Register` | `accountType`: `usuario` \| `negocio` (preselección; se puede cambiar en la pantalla) | Registro: nombre, apellido, celular, PIN y confirmación | 3 | ✅ |
+| `Login` | — | Login con celular + PIN | 3 | ✅ |
 | `Home` | `accountType`: `usuario` \| `negocio` \| `admin` | Contenedor con barra inferior (ver abajo) | 1 | ✅ |
 | `Admin` | — | Panel de administración (solo rol `admin`) | 10 | ⬜ |
 
-- Entrar a `Home` borra el historial (no se vuelve con "atrás" a la bienvenida).
-- "Cerrar sesión" vuelve a `Welcome` y borra el historial. En la Fase 3 además cierra la sesión de Supabase.
-- **Modo desarrollo** (solo builds debug): la bienvenida muestra accesos directos a `Home` como
-  usuario / negocio / admin, para probar pantallas antes de tener login. Se quitan al cerrar la Fase 3.
+**La sesión manda (D-017).** `PatitaHubApp` observa `AuthRepository.authState`:
+- `Loading` → pantalla de carga (al abrir la app, mientras se lee la sesión guardada y el perfil).
+- `ProfileError` → "No pudimos cargar tu cuenta" con Reintentar / Cerrar sesión.
+- `SignedOut` → grafo con inicio en `Welcome`. Si estaba en `Home`/`Admin` (sesión cerrada o vencida), vuelve a `Welcome` borrando el historial.
+- `SignedIn` → grafo con inicio en `Home`. Al registrarse o entrar, va a `Home` borrando el historial.
+
+Las pantallas de registro y login no navegan: solo llaman al repositorio. Los accesos de "modo desarrollo"
+de la Fase 1 se quitaron.
 
 ## Pestañas de `Home` (`HomeScaffold`)
 
@@ -34,6 +38,6 @@
 | `MyPetsTab` | Mis mascotas y recordatorios | 9 | ⬜ |
 | `MyBusinessTab` | Perfil del negocio (gratis / Pro) | 6 | ⬜ |
 | `StockTab` | Stock del negocio (Pro) | 6 | ⬜ |
-| `AccountTab` | Cuenta: tipo de cuenta, estado de Supabase, acceso a admin, cerrar sesión | 3 | ⬜ (diagnóstico) |
+| `AccountTab` | Cuenta: nombre, celular, tipo de cuenta, acceso a admin (solo admin), cerrar sesión | 3 | ✅ |
 
 Cada pestaña guarda y restaura su estado al cambiar de pestaña (`saveState` / `restoreState`).

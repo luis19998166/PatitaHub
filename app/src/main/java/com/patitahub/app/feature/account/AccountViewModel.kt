@@ -1,32 +1,35 @@
 package com.patitahub.app.feature.account
 
 import androidx.lifecycle.ViewModel
-import com.patitahub.app.core.config.SupabaseConfig
-import dagger.Lazy
+import androidx.lifecycle.viewModelScope
+import com.patitahub.app.core.auth.AuthRepository
+import com.patitahub.app.core.auth.AuthState
+import com.patitahub.app.core.model.Profile
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.jan.supabase.SupabaseClient
 import javax.inject.Inject
-
-sealed interface SupabaseStatus {
-    data class Ready(val host: String) : SupabaseStatus
-    data object MissingConfig : SupabaseStatus
-    data object Error : SupabaseStatus
-}
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 class AccountViewModel @Inject constructor(
-    config: SupabaseConfig,
-    client: Lazy<SupabaseClient>,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
 
-    /** Estado del cliente Supabase (diagnóstico de la Fase 1; se reemplaza por el perfil en la Fase 3). */
-    val supabaseStatus: SupabaseStatus = resolveSupabaseStatus(config) { client.get() }
-}
+    val profile: StateFlow<Profile?> = authRepository.authState
+        .map { it.profileOrNull() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = authRepository.authState.value.profileOrNull(),
+        )
 
-/** Crea el cliente solo si hay configuración; cualquier fallo al crearlo se reporta como [SupabaseStatus.Error]. */
-internal fun resolveSupabaseStatus(config: SupabaseConfig, createClient: () -> Any): SupabaseStatus {
-    val host = config.host
-    if (!config.isConfigured || host == null) return SupabaseStatus.MissingConfig
-    return runCatching { createClient() }
-        .fold(onSuccess = { SupabaseStatus.Ready(host) }, onFailure = { SupabaseStatus.Error })
+    /** Al cerrar sesión, PatitaHubApp vuelve a la bienvenida. */
+    fun signOut() {
+        viewModelScope.launch { authRepository.signOut() }
+    }
+
+    private fun AuthState.profileOrNull(): Profile? = (this as? AuthState.SignedIn)?.profile
 }

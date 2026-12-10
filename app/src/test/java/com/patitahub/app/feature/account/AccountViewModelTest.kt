@@ -1,36 +1,37 @@
 package com.patitahub.app.feature.account
 
-import com.patitahub.app.core.config.SupabaseConfig
-import dagger.Lazy
-import io.github.jan.supabase.SupabaseClient
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.verify
+import app.cash.turbine.test
+import com.patitahub.app.core.auth.AuthState
+import com.patitahub.app.testing.FakeAuthRepository
+import com.patitahub.app.testing.MainDispatcherRule
+import com.patitahub.app.testing.testProfile
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Rule
 import org.junit.Test
 
 class AccountViewModelTest {
 
-    private val validConfig = SupabaseConfig("https://abcd.supabase.co", "sb_publishable_xyz")
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     @Test
-    fun `con configuracion valida el estado es Ready con el host`() {
-        val client = mockk<Lazy<SupabaseClient>> { every { get() } returns mockk() }
-        val viewModel = AccountViewModel(validConfig, client)
-        assertEquals(SupabaseStatus.Ready("abcd.supabase.co"), viewModel.supabaseStatus)
+    fun `expone el perfil de la sesion`() = runTest {
+        val profile = testProfile()
+        val viewModel = AccountViewModel(FakeAuthRepository(AuthState.SignedIn(profile)))
+        assertEquals(profile, viewModel.profile.value)
     }
 
     @Test
-    fun `sin claves no intenta crear el cliente`() {
-        val client = mockk<Lazy<SupabaseClient>>()
-        val viewModel = AccountViewModel(SupabaseConfig("", ""), client)
-        assertEquals(SupabaseStatus.MissingConfig, viewModel.supabaseStatus)
-        verify(exactly = 0) { client.get() }
-    }
+    fun `al cerrar sesion el perfil pasa a null`() = runTest {
+        val repo = FakeAuthRepository(AuthState.SignedIn(testProfile()))
+        val viewModel = AccountViewModel(repo)
 
-    @Test
-    fun `si crear el cliente falla el estado es Error`() {
-        val status = resolveSupabaseStatus(validConfig) { error("boom") }
-        assertEquals(SupabaseStatus.Error, status)
+        viewModel.profile.test {
+            assertEquals(testProfile(), awaitItem())
+            viewModel.signOut()
+            assertNull(awaitItem())
+        }
+        assertEquals(1, repo.signOutCalls)
     }
 }

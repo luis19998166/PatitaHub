@@ -86,3 +86,16 @@ Los tests son SQL plano con `ASSERT` dentro de una transacción con `ROLLBACK`: 
 sin instalar nada (pgTAP no hace falta). En local, `run_local.ps1` levanta un Postgres temporal con una
 imitación mínima de Supabase (roles, `auth.users`, `auth.uid()`). Descartado por ahora: Supabase CLI +
 Docker (descarga pesada; se puede sumar más adelante).
+
+### D-017 · La sesión decide la navegación — 2026-12-10 — aceptada
+Un único `AuthRepository` traduce el `sessionStatus` de supabase-kt a `AuthState`
+(`Loading` / `SignedOut` / `SignedIn(perfil)` / `ProfileError`) y la raíz de la UI reacciona a ese estado.
+Registro, login y "cerrar sesión" no navegan por su cuenta. Así no hay forma de quedar en Home sin
+sesión (p. ej. si la sesión vence) ni de volver con "atrás" al login. La sesión la guarda y renueva
+supabase-kt en el teléfono.
+
+### D-018 · PIN: 6 dígitos y sin PIN triviales; sin recuperación en el MVP — 2026-12-10 — aceptada
+Al registrarse se rechazan PIN con todos los dígitos iguales o en escalera (000000, 123456, 987654…).
+Riesgo conocido: un PIN de 6 dígitos solo resiste por el límite de intentos de Supabase Auth
+(Authentication › Rate Limits). No hay "olvidé mi PIN" sin SMS: en el MVP el admin puede asignar un
+PIN nuevo desde el panel de Supabase (Authentication › Users). Con SMS (fuera del MVP) se agrega la recuperación.

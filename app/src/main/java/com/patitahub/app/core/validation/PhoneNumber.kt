@@ -12,6 +12,9 @@ value class PhoneNumber private constructor(val e164: String) {
     /** Los 8 dígitos locales, ej. `71234567`. */
     val localDigits: String get() = e164.removePrefix(COUNTRY_PREFIX)
 
+    /** Para mostrar: `+591 7123 4567`. */
+    val display: String get() = "$COUNTRY_PREFIX ${localDigits.take(4)} ${localDigits.drop(4)}"
+
     /** Email técnico interno de Supabase Auth (D-004). El usuario nunca lo ve. */
     val authEmail: String get() = e164.removePrefix("+") + AUTH_EMAIL_DOMAIN
 

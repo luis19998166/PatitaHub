@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.patitahub.app.navigation.PatitaHubNavHost
+import com.patitahub.app.navigation.PatitaHubApp
 import com.patitahub.app.ui.theme.PatitaHubTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PatitaHubTheme {
-                PatitaHubNavHost()
+                PatitaHubApp()
             }
         }
     }

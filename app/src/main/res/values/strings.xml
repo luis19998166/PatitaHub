@@ -6,15 +6,50 @@
     <string name="welcome_register_user">Soy dueño de mascota</string>
     <string name="welcome_register_business">Tengo un negocio</string>
     <string name="welcome_login">Ya tengo cuenta</string>
-    <string name="welcome_dev_title">Modo desarrollo</string>
-    <string name="welcome_dev_user">Usuario</string>
-    <string name="welcome_dev_business">Negocio</string>
-    <string name="welcome_dev_admin">Admin</string>
 
-    <!-- Auth -->
-    <string name="register_user_title">Crear cuenta</string>
-    <string name="register_business_title">Registrar mi negocio</string>
+    <!-- Sesión -->
+    <string name="session_loading">Cargando…</string>
+    <string name="session_profile_error_title">No pudimos cargar tu cuenta</string>
+    <string name="session_retry">Reintentar</string>
+
+    <!-- Registro -->
+    <string name="register_title">Crear cuenta</string>
+    <string name="register_type_user">Dueño de mascota</string>
+    <string name="register_type_business">Negocio</string>
+    <string name="register_business_hint">Para el negocio usá un número distinto al de tu cuenta personal: cada número es una sola cuenta.</string>
+    <string name="register_first_name">Nombre</string>
+    <string name="register_last_name">Apellido</string>
+    <string name="register_pin_confirm">Repetí el PIN</string>
+    <string name="register_submit">Crear cuenta</string>
+    <string name="register_pin_hint">6 números. Lo vas a usar para entrar.</string>
+
+    <!-- Login -->
     <string name="login_title">Iniciar sesión</string>
+    <string name="login_submit">Entrar</string>
+
+    <!-- Campos comunes -->
+    <string name="field_phone">Celular</string>
+    <string name="field_phone_prefix">+591 </string>
+    <string name="field_pin">PIN</string>
+    <string name="field_show_pin">Mostrar PIN</string>
+    <string name="field_hide_pin">Ocultar PIN</string>
+
+    <!-- Errores de formulario -->
+    <string name="error_name_length">Entre 2 y 50 letras</string>
+    <string name="error_phone_invalid">8 números, empieza con 6 o 7</string>
+    <string name="error_pin_length">Tiene que tener 6 números</string>
+    <string name="error_pin_too_simple">Muy fácil de adivinar. Elegí otro.</string>
+    <string name="error_pin_mismatch">Los PIN no coinciden</string>
+
+    <!-- Errores de autenticación -->
+    <string name="auth_error_phone_taken">Ese celular ya tiene una cuenta. Iniciá sesión.</string>
+    <string name="auth_error_invalid_credentials">Celular o PIN incorrectos.</string>
+    <string name="auth_error_weak_pin">El PIN no es válido. Probá con otro.</string>
+    <string name="auth_error_rate_limited">Demasiados intentos. Esperá unos minutos.</string>
+    <string name="auth_error_network">Sin conexión. Revisá tu internet e intentá de nuevo.</string>
+    <string name="auth_error_email_confirmation">Configuración pendiente: desactivá \"Confirm email\" en Supabase.</string>
+    <string name="auth_error_signup_disabled">El registro está desactivado por ahora.</string>
+    <string name="auth_error_unknown">Algo salió mal. Intentá de nuevo.</string>
 
     <!-- Barra inferior -->
     <string name="tab_map">Mapa</string>
@@ -30,19 +65,14 @@
     <string name="screen_my_pets">Mis mascotas</string>
     <string name="screen_my_business">Mi negocio</string>
     <string name="screen_stock">Stock</string>
-    <string name="screen_account">Cuenta</string>
     <string name="screen_admin">Panel de administración</string>
     <string name="coming_in_phase">Próximamente · Fase %1$d</string>
     <string name="back">Volver</string>
 
     <!-- Cuenta -->
-    <string name="account_type_label">Tipo de cuenta: %1$s</string>
     <string name="account_type_usuario">Usuario</string>
     <string name="account_type_negocio">Negocio</string>
     <string name="account_type_admin">Administrador</string>
-    <string name="account_supabase_ready">Cliente Supabase listo · %1$s</string>
-    <string name="account_supabase_missing">Faltan las claves de Supabase en local.properties</string>
-    <string name="account_supabase_error">No se pudo iniciar Supabase</string>
     <string name="account_open_admin">Panel de administración</string>
     <string name="account_sign_out">Cerrar sesión</string>
 </resources>

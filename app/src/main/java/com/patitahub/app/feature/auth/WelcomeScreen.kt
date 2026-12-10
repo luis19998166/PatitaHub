@@ -1,8 +1,6 @@
 package com.patitahub.app.feature.auth
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -27,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.patitahub.app.BuildConfig
 import com.patitahub.app.R
 import com.patitahub.app.core.model.AccountType
 import com.patitahub.app.ui.theme.PatitaHubTheme
@@ -36,8 +32,6 @@ import com.patitahub.app.ui.theme.PatitaHubTheme
 fun WelcomeScreen(
     onRegister: (AccountType) -> Unit,
     onLogin: () -> Unit,
-    onDevEnter: (AccountType) -> Unit,
-    showDevShortcuts: Boolean = BuildConfig.DEBUG,
 ) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
@@ -78,34 +72,6 @@ fun WelcomeScreen(
             ) { Text(stringResource(R.string.welcome_register_business)) }
             Spacer(Modifier.height(8.dp))
             TextButton(onClick = onLogin) { Text(stringResource(R.string.welcome_login)) }
-
-            if (showDevShortcuts) {
-                DevShortcuts(onDevEnter)
-            }
-        }
-    }
-}
-
-/** Accesos solo en builds debug para ver las pantallas antes de tener login (Fase 3). */
-@Composable
-private fun DevShortcuts(onDevEnter: (AccountType) -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        HorizontalDivider(Modifier.padding(vertical = 12.dp))
-        Text(
-            text = stringResource(R.string.welcome_dev_title),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { onDevEnter(AccountType.USUARIO) }) {
-                Text(stringResource(R.string.welcome_dev_user))
-            }
-            TextButton(onClick = { onDevEnter(AccountType.NEGOCIO) }) {
-                Text(stringResource(R.string.welcome_dev_business))
-            }
-            TextButton(onClick = { onDevEnter(AccountType.ADMIN) }) {
-                Text(stringResource(R.string.welcome_dev_admin))
-            }
         }
     }
 }
@@ -114,6 +80,6 @@ private fun DevShortcuts(onDevEnter: (AccountType) -> Unit) {
 @Composable
 private fun WelcomeScreenPreview() {
     PatitaHubTheme {
-        WelcomeScreen(onRegister = {}, onLogin = {}, onDevEnter = {}, showDevShortcuts = true)
+        WelcomeScreen(onRegister = {}, onLogin = {})
     }
 }

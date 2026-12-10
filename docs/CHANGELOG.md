@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 · Fase 3
+- `AuthRepository` con Supabase Auth: registro (email técnico + PIN, metadata para el perfil), login,
+  cierre de sesión (aunque no haya internet) y lectura del perfil. Sesión persistente (supabase-kt).
+- La navegación raíz sigue el estado de la sesión (D-017): carga, error de perfil con reintentar,
+  bienvenida o Home según corresponda. Se quitaron los accesos de "modo desarrollo".
+- Pantallas de registro (usuario/negocio, nombre, apellido, celular, PIN + confirmación) y login,
+  con validación y mensajes de error de Supabase en español.
+- PIN: 6 dígitos y sin PIN triviales (D-018). Cuenta muestra el perfil real y permite cerrar sesión.
+- 42 tests unitarios (PIN, errores de auth, ViewModels de registro, login y cuenta).
+
 ## 2026-12-10 · Fase 2
 - Migración `0001_nucleo.sql`: `app_config` con todos los valores configurables, `profiles` con tipo de
   cuenta, celular normalizado y único, nombres 2–50; perfil creado por trigger al registrarse (D-014);

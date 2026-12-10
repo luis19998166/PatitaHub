@@ -40,5 +40,6 @@ class PhoneNumberTest {
         val phone = PhoneNumber.parse("71234567")!!
         assertEquals("59171234567@phone.patitahub.app", phone.authEmail)
         assertEquals("71234567", phone.localDigits)
+        assertEquals("+591 7123 4567", phone.display)
     }
 }

@@ -30,7 +30,6 @@ import com.patitahub.app.feature.mypets.MyPetsScreen
 fun HomeScaffold(
     accountType: AccountType,
     onOpenAdmin: () -> Unit,
-    onSignOut: () -> Unit,
 ) {
     val tabsNavController = rememberNavController()
     val destinations = TopLevelDestination.forAccount(accountType)
@@ -72,11 +71,7 @@ fun HomeScaffold(
             composable<MyBusinessTab> { MyBusinessScreen() }
             composable<StockTab> { StockScreen() }
             composable<AccountTab> {
-                AccountScreen(
-                    accountType = accountType,
-                    onOpenAdmin = onOpenAdmin,
-                    onSignOut = onSignOut,
-                )
+                AccountScreen(onOpenAdmin = onOpenAdmin)
             }
         }
     }
