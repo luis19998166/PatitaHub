@@ -12,6 +12,9 @@
   de negocios (verificar, rechazar, Pro de 1 a 12 meses, quitar Pro, llamar al dueño y ver ubicación).
 - El mapa muestra los negocios verificados; tocar uno abre su ficha.
 - Pantallas de la Fase 6 hechas con dos subagentes (según CLAUDE.md) y revisadas. 136 tests unitarios.
+- 0002 aplicada en Supabase. Probado en el emulador: el negocio verificado aparece en el mapa y abre su ficha.
+  Corregido: en la ficha sin color Pro, el texto de la cabecera y del botón era blanco sobre naranja claro
+  (ilegible en modo oscuro); ahora usa el color de texto del tema.
 
 ## 2026-12-10 · Fase 5
 - Mapa OpenStreetMap con osmdroid (D-021): círculo de búsqueda de 1–15 km (por defecto 3, se recuerda),

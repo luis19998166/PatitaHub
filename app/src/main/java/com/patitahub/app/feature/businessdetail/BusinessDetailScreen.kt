@@ -83,8 +83,11 @@ fun BusinessDetailScreen(
 @Composable
 private fun DetailContent(business: PublicBusiness, products: List<Product>, photoUrl: (String) -> String) {
     val context = LocalContext.current
-    val accent = business.accentColor?.let { Color(it.argb) } ?: MaterialTheme.colorScheme.primary
-    val onAccent = Color.White
+    // Los colores de la paleta son oscuros (texto blanco); sin color, se usa el par primario del tema,
+    // que en modo oscuro es claro y necesita texto oscuro.
+    val custom = business.accentColor?.let { Color(it.argb) }
+    val accent = custom ?: MaterialTheme.colorScheme.primary
+    val onAccent = if (custom != null) Color.White else MaterialTheme.colorScheme.onPrimary
     val buttonColors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = onAccent)
 
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(0.dp)) {
