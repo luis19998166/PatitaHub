@@ -10,7 +10,12 @@
   fecha y hora, ubicación en el mapa y costo/saldo, ficha con contacto por WhatsApp / llamada y "La vi",
   avisar un avistamiento, y en la ficha propia el mapa y la lista de avistamientos.
 - El mapa muestra perdidas y adopciones vigentes; tocar una abre su ficha.
-- Pantallas hechas con dos subagentes en paralelo (según CLAUDE.md) y revisadas. 214 tests unitarios.
+- Pantallas hechas con dos subagentes en paralelo (según CLAUDE.md) y revisadas. 215 tests unitarios.
+- 0004 aplicada en Supabase. Probado en el emulador con la cuenta admin: publicar una perdida con foto
+  (saldo 3 → 1), verla en Perdidas, Mías y el mapa, abrir la ficha desde el pin y marcarla encontrada
+  (sale del mapa). Arreglado: el mapa no recargaba los puntos al volver, así que una publicación nueva
+  no aparecía hasta reabrir la app. Falta probar a mano un avistamiento desde otra cuenta (cubierto por
+  los tests SQL).
 
 ## 2026-12-10 · Fase 7
 - Migración `0003_creditos.sql`: saldo en `profiles.credits` (nunca negativo) e historial en

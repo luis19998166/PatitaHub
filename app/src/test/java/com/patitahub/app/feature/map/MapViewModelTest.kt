@@ -127,6 +127,15 @@ class MapViewModelTest {
     }
 
     @Test
+    fun `refreshPoints al volver recarga los puntos`() = runTest {
+        val points = FakePoints()
+        val vm = viewModel(points = points)
+        val callsBefore = points.calls
+        vm.refreshPoints()
+        assertEquals(callsBefore + 1, points.calls)
+    }
+
+    @Test
     fun `capas, tipos de negocio y radio filtran los puntos visibles`() = runTest {
         val near = LatLng(-17.79, -63.18) // ~0,7 km de la plaza
         val far = LatLng(-17.83, -63.18) // ~5 km

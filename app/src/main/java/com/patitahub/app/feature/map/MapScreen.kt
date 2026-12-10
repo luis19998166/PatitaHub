@@ -46,6 +46,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patitahub.app.R
 import kotlin.math.roundToInt
@@ -70,6 +71,12 @@ fun MapScreen(
         if (state.locationStatus == LocationStatus.UNKNOWN) {
             if (viewModel.hasLocationPermission()) viewModel.locate() else permissionLauncher.launch(LOCATION_PERMISSIONS)
         }
+    }
+
+    // Al volver (p. ej. después de publicar) se recargan los puntos.
+    LifecycleResumeEffect(viewModel) {
+        viewModel.refreshPoints()
+        onPauseOrDispose { }
     }
 
     var panelHeightPx by remember { mutableIntStateOf(0) }

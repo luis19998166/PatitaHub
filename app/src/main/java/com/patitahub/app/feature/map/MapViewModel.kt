@@ -135,6 +135,11 @@ class MapViewModel @Inject constructor(
         loadPoints()
     }
 
+    /** Al volver a la pantalla: recarga los puntos (p. ej. una publicación recién creada). */
+    fun refreshPoints() {
+        if (config.isCompleted) loadPoints()
+    }
+
     fun toggleLayer(layer: MapLayer) {
         _state.update { it.copy(layers = it.layers.toggle(layer), selected = null) }
     }
