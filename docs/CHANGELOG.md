@@ -7,6 +7,8 @@
 - Tests SQL `0001_nucleo_test.sql` (ejecutables en el SQL Editor) y runner local `run_local.ps1` (D-016).
 - App: `PhoneNumber` y `PersonName` en `core/validation/`, con la misma lógica que la BD. 24 tests unitarios.
 - Documentación de la base: `03_BASE_DE_DATOS.md`.
+- Migración `0001` aplicada en Supabase; `0001_nucleo_test.sql` pasa en el SQL Editor. Fase 2 cerrada.
+- Test SQL ajustado para Supabase (`auth.users.id` sin default, sin `session_replication_role`).
 
 ## 2026-12-10 · Fase 1
 - Dependencias: Hilt + KSP, Navigation Compose tipada, supabase-kt (Auth, Postgrest) con Ktor OkHttp,

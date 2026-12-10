@@ -19,7 +19,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 
 | N.º | Archivo | Contenido | Aplicada en Supabase |
 |---|---|---|---|
-| 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ⬜ pendiente |
+| 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ✅ 2026-12-10 (test OK en Supabase) |
 
 ---
 
