@@ -34,7 +34,7 @@ de la Fase 1 se quitaron.
 
 | Ruta | Pantalla | Fase | Estado |
 |---|---|---|---|
-| `MapTab` | Mapa OSM con negocios, perdidas y adopción | 5 | ⬜ |
+| `MapTab` | Mapa OSM: ubicación (permiso opcional), radio 1–15 km, capas negocios / perdidas / adopción y filtro veterinaria / tienda, zona de servicio. Los puntos llegan en las fases 6 y 8 | 5 | ✅ |
 | `LostPetsTab` | Encuentra mi mascota (perdidas, avistamientos, adopción) | 8 | ⬜ |
 | `MyPetsTab` | Mis mascotas y recordatorios | 9 | ⬜ |
 | `MyBusinessTab` | Perfil del negocio (gratis / Pro) | 6 | ⬜ |

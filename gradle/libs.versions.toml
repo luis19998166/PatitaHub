@@ -16,6 +16,7 @@ ktor = "3.6.0"
 # 3.5+ arrastra Compose 1.11+/1.13 (exige compileSdk 37.1); subir junto con el BOM de Compose.
 coil = "3.4.0"
 exifinterface = "1.4.2"
+osmdroid = "6.1.20"
 junit = "4.13.2"
 mockk = "1.14.13"
 turbine = "1.2.1"
@@ -57,6 +58,7 @@ ktor-client-mock = { group = "io.ktor", name = "ktor-client-mock", version.ref =
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
+osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }

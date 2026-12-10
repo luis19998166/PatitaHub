@@ -112,3 +112,22 @@ Descartado: URLs firmadas con vencimiento (más complejidad, rompen la caché, s
 ### D-020 · Worker en JavaScript sin dependencias — 2026-12-10 — aceptada
 El Worker es un solo archivo JS que usa solo APIs web estándar; los tests corren con `node --test`
 sin `npm install`. Menos piezas que mantener que TypeScript + bundler + Vitest para ~150 líneas.
+
+### D-021 · Mapa con osmdroid + tiles de OpenStreetMap; ubicación sin Google Play — 2026-12-10 — aceptada
+osmdroid 6.1.20 dentro de Compose (`AndroidView`), con los tiles estándar de OSM (`MAPNIK`): sin clave ni
+cuenta. Se identifica la app en el User-Agent y se muestra "© OpenStreetMap contributors", como pide la
+política de uso de los tiles; la caché de tiles va al directorio de caché de la app.
+Riesgos asumidos: osmdroid está en modo mantenimiento (sin versiones nuevas) y los tiles públicos de OSM no
+son para tráfico alto. Si la app crece, se cambia la fuente de tiles (una línea en `OsmMap.kt`) por un
+proveedor con plan gratis/pago, o se migra a MapLibre. Descartado por ahora: MapLibre (más pesado y su
+versión Compose exige un Compose más nuevo) y Google Maps (D-003).
+La ubicación usa `LocationManager` del sistema (GPS o red) en lugar de Google Play Services: una
+dependencia menos y funciona en teléfonos sin Google. El permiso es opcional: sin él, el mapa se centra en
+la plaza. Si el usuario está fuera de la zona de servicio, también se centra en la plaza y se le avisa.
+
+### D-022 · El mapa no consulta la BD hasta que existan las tablas — 2026-12-10 — aceptada
+La Fase 5 deja el mapa con capas, filtros y radio funcionando sobre una interfaz `MapPointsRepository`
+que por ahora devuelve una lista vacía. Las fases 6 (negocios) y 8 (perdidas / adopción) la reemplazan por
+una consulta en Supabase que filtre por radio en la BD. La zona de servicio y el radio de búsqueda se leen
+de `app_config` (con los valores de la migración como respaldo si no hay red); el radio elegido se
+recuerda en el teléfono.

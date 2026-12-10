@@ -60,7 +60,6 @@
     <string name="tab_stock">Stock</string>
 
     <!-- Pantallas -->
-    <string name="screen_map">Mapa</string>
     <string name="screen_lost_pets">Encuentra mi mascota</string>
     <string name="screen_my_pets">Mis mascotas</string>
     <string name="screen_my_business">Mi negocio</string>
@@ -76,6 +75,22 @@
     <string name="account_open_admin">Panel de administración</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_media_test">Probar subida de fotos (debug)</string>
+
+    <!-- Mapa -->
+    <string name="map_layer_businesses">Negocios</string>
+    <string name="map_layer_lost">Perdidas</string>
+    <string name="map_layer_adoption">Adopción</string>
+    <string name="map_type_vet">Veterinarias</string>
+    <string name="map_type_shop">Tiendas</string>
+    <string name="map_radius">Radio de búsqueda</string>
+    <string name="map_radius_value">%1$d km</string>
+    <string name="map_my_location">Mi ubicación</string>
+    <string name="map_empty">Todavía no hay negocios ni publicaciones en este radio.</string>
+    <string name="map_status_no_permission">Sin permiso de ubicación: el mapa se centra en la Plaza 24 de Septiembre. Tocá el botón de ubicación para activarlo.</string>
+    <string name="map_status_outside_zone">Estás fuera de la zona de servicio (Santa Cruz, hasta el 8.º anillo): el mapa se centra en la plaza.</string>
+    <string name="map_status_unavailable">No pudimos obtener tu ubicación. Revisá que el GPS esté encendido.</string>
+    <string name="map_status_locating">Buscando tu ubicación…</string>
+    <string name="action_close">Cerrar</string>
 
     <!-- Fotos -->
     <string name="media_error_not_configured">Falta MEDIA_WORKER_URL en local.properties.</string>

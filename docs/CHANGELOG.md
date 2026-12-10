@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 · Fase 5
+- Mapa OpenStreetMap con osmdroid (D-021): círculo de búsqueda de 1–15 km (por defecto 3, se recuerda),
+  zona de servicio punteada, punto azul del usuario y atribución de OSM.
+- Ubicación con el `LocationManager` del sistema (sin Google Play). Sin permiso o fuera de la zona,
+  el mapa se centra en la Plaza 24 de Septiembre y lo avisa.
+- Capas Negocios / Perdidas / Adopción y filtro Veterinarias / Tiendas. Los puntos llegan con las
+  fases 6 y 8 (D-022). Zona y radios leídos de `app_config`.
+- 71 tests unitarios (Geo, MapConfig, MapViewModel). Probado en el emulador: permiso denegado,
+  permitido, radio máximo y ubicación fuera de la zona.
+
 ## 2026-12-10 · Fase 4
 - Worker `worker/` (JS sin dependencias, D-020): subir (con sesión de Supabase), servir y borrar fotos
   en R2; valida tipo real por bytes y tamaño; claves `<tipo>/<usuario>/<uuid>`. 13 tests con `node --test`.

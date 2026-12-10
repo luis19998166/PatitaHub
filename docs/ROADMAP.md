@@ -9,7 +9,7 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 2 | BD núcleo: `profiles`, roles, validación de celular, `app_config`, RLS + tests SQL | ✅ |
 | 3 | Registro y login (celular + PIN), sesión persistente, selección usuario/negocio | ✅ |
 | 4 | Worker de fotos (R2) + subida desde la app | ✅ |
-| 5 | Mapa OSM: ubicación, radio ajustable, capas, zona de servicio | ⬜ |
+| 5 | Mapa OSM: ubicación, radio ajustable, capas, zona de servicio | ✅ |
 | 6 | Negocios: perfil gratis, verificación, Pro (teléfono, stock, personalización) | ⬜ |
 | 7 | Créditos: historial, RPC de cobro, saldo en la app | ⬜ |
 | 8 | Mascotas perdidas + avistamientos + adopción + vencimiento a 30 días | ⬜ |

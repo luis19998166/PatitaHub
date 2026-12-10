@@ -98,6 +98,9 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.exifinterface)
 
+    // Mapa (OpenStreetMap, D-003 / D-021)
+    implementation(libs.osmdroid.android)
+
     // Tests unitarios
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
