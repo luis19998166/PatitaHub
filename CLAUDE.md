@@ -25,5 +25,8 @@ App Android (Kotlin + Compose + M3) + Supabase + Cloudflare R2. Idioma del proye
 - Windows, proyecto en `C:\Dev\PatitaHub`, pruebas en el emulador de Android Studio.
 - Si Claude tiene terminal local (pestaña Code), compilar y testear con `.\gradlew.bat assembleDebug`
   y `.\gradlew.bat testDebugUnitTest` antes de cerrar cada tarea. Si no la tiene, pedir el resultado al usuario.
+- Si se tocan archivos de Gradle (`*.gradle.kts`, `libs.versions.toml`), avisar al usuario que haga
+  **File › Sync Project with Gradle Files** en Android Studio: si no, el editor marca "Unresolved reference"
+  aunque el build compile.
 - Confirmado por el usuario (2026-12-10): PIN de 6 dígitos (D-004), foto obligatoria en adopción (D-010),
   1 crédito = +1 mascota / +3 recordatorios (D-011), zona de ~9 km (D-007), ocultado con 3 reportes (D-012).

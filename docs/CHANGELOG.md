@@ -9,6 +9,9 @@
   con validación y mensajes de error de Supabase en español.
 - PIN: 6 dígitos y sin PIN triviales (D-018). Cuenta muestra el perfil real y permite cerrar sesión.
 - 42 tests unitarios (PIN, errores de auth, ViewModels de registro, login y cuenta).
+- Probado por el usuario en el emulador: registro, login, validaciones, sesión persistente, celular
+  duplicado y panel de admin tras asignar el rol por SQL. Fase 3 cerrada.
+- Limpieza de avisos de lint (colores sin usar, etiqueta redundante).
 
 ## 2026-12-10 · Fase 2
 - Migración `0001_nucleo.sql`: `app_config` con todos los valores configurables, `profiles` con tipo de
