@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Intents -->
+    <string name="admin_no_app_for_action">No hay ninguna app para abrir esto.</string>
+
+    <!-- Ficha pública del negocio -->
+    <string name="detail_title">Negocio</string>
+    <string name="detail_unavailable">Este negocio no está disponible.</string>
+    <string name="detail_retry">Reintentar</string>
+    <string name="detail_type_vet">Veterinaria</string>
+    <string name="detail_type_shop">Tienda</string>
+    <string name="detail_pro_badge">Pro</string>
+    <string name="detail_directions">Cómo llegar</string>
+    <string name="detail_call">Llamar</string>
+    <string name="detail_whatsapp">WhatsApp</string>
+    <string name="detail_facebook">Facebook</string>
+    <string name="detail_instagram">Instagram</string>
+    <string name="detail_description">Sobre nosotros</string>
+    <string name="detail_hours">Horario</string>
+    <string name="detail_stock">Productos</string>
+    <string name="detail_sold_out">Agotado</string>
+
+    <!-- Panel admin -->
+    <string name="admin_section_businesses">Negocios</string>
+    <string name="admin_filter_pending">Pendientes</string>
+    <string name="admin_filter_verified">Verificados</string>
+    <string name="admin_filter_rejected">Rechazados</string>
+    <string name="admin_empty">No hay negocios en esta lista.</string>
+    <string name="admin_retry">Reintentar</string>
+    <string name="admin_type_vet">Veterinaria</string>
+    <string name="admin_type_shop">Tienda</string>
+    <string name="admin_owner">Dueño: %1$s · %2$s</string>
+    <string name="admin_created">Alta: %1$s</string>
+    <string name="admin_pro_until">Pro hasta %1$s</string>
+    <string name="admin_no_pro">Sin Pro</string>
+    <string name="admin_rejection_reason">Motivo del rechazo: %1$s</string>
+    <string name="admin_call_owner">Llamar al dueño</string>
+    <string name="admin_see_location">Ver ubicación</string>
+    <string name="admin_verify">Verificar</string>
+    <string name="admin_reject">Rechazar</string>
+    <string name="admin_pro_plan">Plan Pro</string>
+
+    <string name="admin_reject_title">Rechazar negocio</string>
+    <string name="admin_reject_reason_label">Motivo (3 a 200 caracteres)</string>
+    <string name="admin_reject_confirm">Rechazar</string>
+    <string name="admin_cancel">Cancelar</string>
+
+    <string name="admin_pro_dialog_title">Plan Pro</string>
+    <string name="admin_pro_dialog_hint">Elegí por cuánto tiempo activar o extender el Pro.</string>
+    <string name="admin_pro_months_1">1 mes</string>
+    <string name="admin_pro_months_3">3 meses</string>
+    <string name="admin_pro_months_6">6 meses</string>
+    <string name="admin_pro_months_12">12 meses</string>
+    <string name="admin_pro_remove">Quitar Pro</string>
+    <string name="admin_pro_close">Cerrar</string>
+
+    <string name="admin_done_verified">Negocio verificado.</string>
+    <string name="admin_done_rejected">Negocio rechazado.</string>
+    <string name="admin_done_pro_set">Plan Pro actualizado.</string>
+    <string name="admin_done_pro_removed">Pro quitado.</string>
+</resources>

@@ -15,6 +15,10 @@ import com.patitahub.app.feature.admin.AdminScreen
 import com.patitahub.app.feature.auth.LoginScreen
 import com.patitahub.app.feature.auth.RegisterScreen
 import com.patitahub.app.feature.auth.WelcomeScreen
+import com.patitahub.app.feature.business.BusinessEditScreen
+import com.patitahub.app.feature.business.BusinessProEditScreen
+import com.patitahub.app.feature.business.ProductEditScreen
+import com.patitahub.app.feature.businessdetail.BusinessDetailScreen
 import com.patitahub.app.feature.mediatest.MediaTestScreen
 
 /**
@@ -48,8 +52,14 @@ fun PatitaHubNavHost(
             val type = AccountType.fromDb(entry.toRoute<Home>().accountType) ?: AccountType.USUARIO
             HomeScaffold(
                 accountType = type,
-                onOpenAdmin = { navController.navigate(Admin) },
-                onOpenMediaTest = { navController.navigate(MediaTest) },
+                actions = HomeActions(
+                    openAdmin = { navController.navigate(Admin) },
+                    openMediaTest = { navController.navigate(MediaTest) },
+                    openBusiness = { id -> navController.navigate(BusinessDetail(id)) },
+                    editBusiness = { navController.navigate(BusinessEdit) },
+                    editBusinessPro = { navController.navigate(BusinessProEdit) },
+                    editProduct = { id -> navController.navigate(ProductEdit(id)) },
+                ),
             )
         }
         composable<Admin> {
@@ -58,13 +68,27 @@ fun PatitaHubNavHost(
         composable<MediaTest> {
             MediaTestScreen(onBack = navController::popBackStack)
         }
+        composable<BusinessEdit> {
+            BusinessEditScreen(onDone = navController::popBackStack)
+        }
+        composable<BusinessProEdit> {
+            BusinessProEditScreen(onDone = navController::popBackStack)
+        }
+        composable<ProductEdit> { entry ->
+            ProductEditScreen(productId = entry.toRoute<ProductEdit>().productId, onDone = navController::popBackStack)
+        }
+        composable<BusinessDetail> { entry ->
+            BusinessDetailScreen(businessId = entry.toRoute<BusinessDetail>().businessId, onBack = navController::popBackStack)
+        }
     }
 
     LaunchedEffect(authState) {
         val destination = navController.currentDestination
-        val insideApp = destination?.hasRoute<Home>() == true ||
-            destination?.hasRoute<Admin>() == true ||
-            destination?.hasRoute<MediaTest>() == true
+        // Dentro de la app = cualquier pantalla que no sea de auth.
+        val insideApp = destination != null &&
+            !destination.hasRoute<Welcome>() &&
+            !destination.hasRoute<Register>() &&
+            !destination.hasRoute<Login>()
         when (authState) {
             is AuthState.SignedIn -> if (!insideApp) navController.navigateToHome(authState.profile.accountType)
             AuthState.SignedOut -> if (insideApp) navController.navigateClearingStack(Welcome)

@@ -1,0 +1,20 @@
+package com.patitahub.app.ui.components
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.patitahub.app.R
+import com.patitahub.app.core.data.DataError
+
+@Composable
+fun DataError.message(): String = stringResource(
+    when (this) {
+        DataError.OUTSIDE_ZONE -> R.string.data_error_outside_zone
+        DataError.REQUIRES_PRO -> R.string.data_error_requires_pro
+        DataError.ALREADY_EXISTS -> R.string.data_error_already_exists
+        DataError.NOT_ALLOWED -> R.string.data_error_not_allowed
+        DataError.INVALID -> R.string.data_error_invalid
+        DataError.NOT_FOUND -> R.string.data_error_not_found
+        DataError.NETWORK -> R.string.auth_error_network
+        DataError.UNKNOWN -> R.string.auth_error_unknown
+    },
+)

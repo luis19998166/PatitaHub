@@ -131,3 +131,26 @@ que por ahora devuelve una lista vacía. Las fases 6 (negocios) y 8 (perdidas / 
 una consulta en Supabase que filtre por radio en la BD. La zona de servicio y el radio de búsqueda se leen
 de `app_config` (con los valores de la migración como respaldo si no hay red); el radio elegido se
 recuerda en el teléfono.
+
+### D-023 · Negocios: lectura pública por funciones que ocultan lo que no corresponde — 2026-12-10 — aceptada
+La tabla `businesses` solo la leen directamente el dueño y el admin. El resto (mapa y ficha) lee por
+`businesses_near`, `business_public` y `business_products_public` (`SECURITY DEFINER`), que devuelven solo
+negocios verificados y ponen en null los datos Pro (teléfono, descripción, fotos, enlaces) y el stock cuando
+el Pro no está vigente. Así un negocio sin Pro no expone su teléfono aunque alguien llame a la API directo.
+El filtro por radio también se hace en la BD (caja + haversine), y el radio se recorta a los límites de
+`app_config`. Estado, verificación y Pro no tienen permiso de escritura desde la API: solo cambian con las
+funciones `admin_review_business` y `admin_set_business_pro`, que verifican `is_admin()`.
+Descartado: vistas con `security_invoker` (no pueden ocultar columnas según el Pro de cada fila).
+
+### D-024 · Cambiar nombre, tipo o ubicación de un negocio exige re-verificarlo — 2026-12-10 — aceptada
+El admin verifica visitando el local; si el dueño después lo mueve o le cambia el nombre, esa verificación
+ya no vale. El trigger lo vuelve a `pendiente` (sale del mapa) hasta que el admin lo revise de nuevo. Lo
+mismo pasa si estaba rechazado: corregir los datos lo reenvía a revisión. Los datos Pro (descripción,
+fotos, teléfono…) se editan sin re-verificar. Las fotos referenciadas deben ser claves del Worker subidas
+por el mismo dueño (la BD lo comprueba con el id que va dentro de la clave).
+
+### D-025 · Datos Pro y stock: se guardan solo con Pro vigente; al vencer, se ocultan sin borrarse — 2026-12-10 — aceptada
+Cargar o cambiar datos Pro y productos exige Pro vigente (trigger). Si el Pro vence, los datos y el stock
+quedan guardados pero no se muestran a nadie más; al renovar, vuelven a aparecer. El dueño siempre puede
+quitar datos y borrar productos. El MVP no tiene pagos: el admin activa el Pro con una fecha de
+vencimiento (1, 3, 6 o 12 meses desde el panel).

@@ -1,5 +1,6 @@
 package com.patitahub.app.feature.map
 
+import com.patitahub.app.core.model.BusinessType
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.patitahub.app.core.config.AppConfigRepository

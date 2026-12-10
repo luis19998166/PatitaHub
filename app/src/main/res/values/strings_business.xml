@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Común -->
+    <string name="biz_retry">Reintentar</string>
+    <string name="biz_save">Guardar</string>
+    <string name="biz_delete">Borrar</string>
+    <string name="biz_cancel">Cancelar</string>
+    <string name="biz_type_vet">Veterinaria</string>
+    <string name="biz_type_shop">Tienda</string>
+    <string name="biz_photo_pick">Elegir foto</string>
+    <string name="biz_photo_change">Cambiar foto</string>
+    <string name="biz_photo_remove">Quitar foto</string>
+    <string name="biz_photo_uploading">Subiendo foto…</string>
+    <string name="biz_price_format">Bs %1$s</string>
+
+    <!-- Mi negocio -->
+    <string name="biz_my_empty_title">Todavía no registraste tu negocio</string>
+    <string name="biz_my_empty_body">Registrá tu veterinaria o tienda de mascotas para aparecer en el mapa de PatitaHub. Un admin lo va a verificar antes de publicarlo.</string>
+    <string name="biz_my_register">Registrar mi negocio</string>
+    <string name="biz_status_pending_title">Pendiente de verificación</string>
+    <string name="biz_status_pending_body">Un admin va a visitar tu negocio para verificarlo. Hasta entonces no aparece en el mapa.</string>
+    <string name="biz_status_verified_title">Verificado</string>
+    <string name="biz_status_verified_body">Tu negocio aparece en el mapa.</string>
+    <string name="biz_status_rejected_title">Rechazado</string>
+    <string name="biz_status_rejected_reason">Motivo: %1$s</string>
+    <string name="biz_status_rejected_body">Corregí los datos y guardá: se vuelve a revisar.</string>
+    <string name="biz_pro_active">Pro activo hasta %1$s</string>
+    <string name="biz_pro_inactive_title">Plan Pro</string>
+    <string name="biz_pro_inactive_body">Pro incluye teléfono con botones de llamada y WhatsApp, stock de productos y personalización de tu ficha (logo, portada, color, horarios y redes). Se pide al admin de PatitaHub.</string>
+    <string name="biz_my_edit">Editar datos</string>
+    <string name="biz_my_edit_pro">Personalizar (Pro)</string>
+    <string name="biz_my_open_public">Ver mi ficha pública</string>
+
+    <!-- Editar negocio -->
+    <string name="biz_edit_title_new">Registrar negocio</string>
+    <string name="biz_edit_title_edit">Editar negocio</string>
+    <string name="biz_edit_name">Nombre del negocio</string>
+    <string name="biz_edit_name_error">El nombre tiene que tener entre 2 y 80 caracteres.</string>
+    <string name="biz_edit_type">Tipo de negocio</string>
+    <string name="biz_edit_location">Ubicación</string>
+    <string name="biz_edit_location_hint">Mové el mapa hasta que el pin quede sobre la puerta de tu negocio.</string>
+    <string name="biz_edit_use_my_location">Usar mi ubicación</string>
+    <string name="biz_edit_locating">Buscando tu ubicación…</string>
+    <string name="biz_edit_no_permission">Sin permiso de ubicación. Podés mover el mapa a mano.</string>
+    <string name="biz_edit_location_unavailable">No pudimos obtener tu ubicación. Revisá que el GPS esté prendido.</string>
+    <string name="biz_edit_outside_zone">Ese punto está fuera de la zona de servicio. Mové el pin adentro del círculo punteado.</string>
+    <string name="biz_edit_review_warning">Si cambiás el nombre, el tipo o la ubicación, tu negocio vuelve a revisión y sale del mapa hasta que lo verifiquen.</string>
+    <string name="biz_edit_pin_description">Ubicación elegida</string>
+
+    <!-- Personalizar Pro -->
+    <string name="biz_pro_edit_title">Personalizar mi ficha</string>
+    <string name="biz_pro_edit_not_pro">Necesitás un plan Pro vigente para personalizar tu ficha. Pedíselo al admin de PatitaHub.</string>
+    <string name="biz_pro_edit_no_business">Primero registrá tu negocio en la pestaña Mi negocio.</string>
+    <string name="biz_pro_phone">Teléfono de contacto (opcional)</string>
+    <string name="biz_pro_phone_error">Ingresá un celular boliviano válido, de 8 dígitos.</string>
+    <string name="biz_pro_description">Descripción (opcional)</string>
+    <string name="biz_pro_description_error">Máximo 500 caracteres.</string>
+    <string name="biz_pro_hours">Horario de atención (opcional)</string>
+    <string name="biz_pro_hours_hint">Ej.: Lun a Sáb 8:00–20:00</string>
+    <string name="biz_pro_hours_error">Máximo 200 caracteres.</string>
+    <string name="biz_pro_accent">Color de acento</string>
+    <string name="biz_pro_accent_none">Sin color</string>
+    <string name="biz_pro_accent_selected">%1$s (elegido)</string>
+    <string name="biz_pro_facebook">Facebook (opcional)</string>
+    <string name="biz_pro_facebook_hint">https://facebook.com/tunegocio</string>
+    <string name="biz_pro_facebook_error">Pegá el enlace completo, que empiece con https://facebook.com/</string>
+    <string name="biz_pro_instagram">Instagram (opcional)</string>
+    <string name="biz_pro_instagram_hint">https://instagram.com/tunegocio</string>
+    <string name="biz_pro_instagram_error">Pegá el enlace completo, que empiece con https://instagram.com/</string>
+    <string name="biz_pro_logo">Logo</string>
+    <string name="biz_pro_cover">Portada</string>
+    <string name="biz_color_naranja">Naranja</string>
+    <string name="biz_color_verde">Verde</string>
+    <string name="biz_color_azul">Azul</string>
+    <string name="biz_color_violeta">Violeta</string>
+    <string name="biz_color_rosa">Rosa</string>
+    <string name="biz_color_rojo">Rojo</string>
+    <string name="biz_color_turquesa">Turquesa</string>
+    <string name="biz_color_marron">Marrón</string>
+
+    <!-- Stock -->
+    <string name="biz_stock_no_business">Primero registrá tu negocio en la pestaña Mi negocio.</string>
+    <string name="biz_stock_not_pro_title">El stock es parte del plan Pro</string>
+    <string name="biz_stock_not_pro_body">Con Pro mostrás tus productos y precios en tu ficha. Pedile el plan Pro al admin de PatitaHub.</string>
+    <string name="biz_stock_empty_title">Todavía no cargaste productos</string>
+    <string name="biz_stock_empty_body">Agregá tus productos para que los vecinos vean qué tenés y cuánto cuesta.</string>
+    <string name="biz_stock_add">Agregar producto</string>
+    <string name="biz_stock_available">Disponible</string>
+    <string name="biz_stock_sold_out">Agotado</string>
+
+    <!-- Producto -->
+    <string name="biz_product_title_new">Nuevo producto</string>
+    <string name="biz_product_title_edit">Editar producto</string>
+    <string name="biz_product_name">Nombre del producto</string>
+    <string name="biz_product_name_error">El nombre tiene que tener entre 2 y 80 caracteres.</string>
+    <string name="biz_product_brand">Marca (opcional)</string>
+    <string name="biz_product_brand_error">Máximo 60 caracteres.</string>
+    <string name="biz_product_price">Precio en Bs</string>
+    <string name="biz_product_price_error">Ingresá un precio entre 0 y 100.000, con hasta 2 decimales.</string>
+    <string name="biz_product_available">Disponible</string>
+    <string name="biz_product_photo">Foto (opcional)</string>
+    <string name="biz_product_not_pro">Necesitás un plan Pro vigente para cargar productos.</string>
+    <string name="biz_product_delete_title">¿Borrar este producto?</string>
+    <string name="biz_product_delete_body">Se borra de tu stock y no se puede deshacer.</string>
+</resources>

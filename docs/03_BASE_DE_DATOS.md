@@ -20,6 +20,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | N.º | Archivo | Contenido | Aplicada en Supabase |
 |---|---|---|---|
 | 0001 | `0001_nucleo.sql` | `app_config`, `profiles`, celular, roles, RLS, zona de servicio | ✅ 2026-12-10 (test OK en Supabase) |
+| 0002 | `0002_negocios.sql` | `businesses`, `products`, verificación, Pro, funciones públicas y de admin | ⬜ pendiente |
 
 ---
 
@@ -76,6 +77,62 @@ Celular y tipo de cuenta no se pueden cambiar desde la app (privilegios por colu
 update public.profiles set account_type = 'admin' where phone = '+5917XXXXXXX';
 ```
 
+### `businesses` (0002)
+Un negocio por cuenta de tipo `negocio` (`owner_id` UNIQUE). Solo aparece en el mapa cuando el admin lo
+verifica.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `owner_id` | uuid UNIQUE → `profiles` | `ON DELETE CASCADE` |
+| `name` | text | 2–80, espacios limpiados |
+| `type` | enum `business_type` | `veterinaria` \| `tienda` |
+| `lat`, `lng` | float8 | **dentro de la zona de servicio** (trigger) |
+| `status` | enum `business_status` | `pendiente` (siempre al crear) \| `verificado` \| `rechazado` |
+| `rejection_reason` | text | obligatorio si `rechazado`, ≤200 |
+| `verified_at` | timestamptz | |
+| `pro_until` | timestamptz | Pro vigente si es futuro (`pro_active()`) |
+| `contact_phone` | text | Pro · normalizado a `+591…` |
+| `description`, `opening_hours` | text | Pro · ≤500 y ≤200 |
+| `accent_color` | text | Pro · `naranja`, `verde`, `azul`, `violeta`, `rosa`, `rojo`, `turquesa`, `marron` |
+| `facebook_url`, `instagram_url` | text | Pro · solo enlaces `https://` de facebook.com e instagram.com |
+| `logo_key`, `cover_key` | text | Pro · clave del Worker (D-019) **del propio dueño** |
+| `created_at`, `updated_at` | timestamptz | |
+
+Reglas del trigger `businesses_before_write`: solo cuentas `negocio` crean negocios; todo negocio nuevo
+queda `pendiente` y sin Pro; cambiar nombre, tipo o ubicación de un negocio verificado o rechazado lo
+vuelve a `pendiente` (D-024); los datos Pro solo se cargan o cambian con el Pro vigente (quitarlos siempre
+se puede, D-025).
+
+**Permisos y RLS**
+
+| Quién | SELECT directo | INSERT | UPDATE | DELETE |
+|---|---|---|---|---|
+| `anon` | ✗ | ✗ | ✗ | ✗ |
+| dueño | su negocio | `owner_id, name, type, lat, lng` | nombre, tipo, ubicación y campos Pro | el suyo |
+| admin | todos | — | solo con las funciones `admin_*` | — |
+| otros usuarios | ✗ (leen por `businesses_near` y `business_public`, D-023) | ✗ | ✗ | ✗ |
+
+`status`, `rejection_reason`, `verified_at` y `pro_until` no tienen permiso de escritura desde la API:
+solo cambian con `admin_review_business` y `admin_set_business_pro`.
+
+### `products` (0002)
+Stock de un negocio. Crear y editar exige Pro vigente (trigger); borrar siempre se puede.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `id` | uuid PK | |
+| `business_id` | uuid → `businesses` | `ON DELETE CASCADE`, no se puede cambiar |
+| `name` | text | 2–80 |
+| `brand` | text | opcional, ≤60 |
+| `price_bs` | numeric(10,2) | 0–100 000 |
+| `photo_key` | text | opcional, clave `product/…` del dueño |
+| `available` | boolean | disponible o agotado |
+| `created_at`, `updated_at` | timestamptz | |
+
+RLS: el dueño ve, crea, edita y borra los de su negocio (`owns_business()`); el admin ve todos; el resto lee
+solo por `business_products_public`.
+
 ## Registro (cómo encaja con Supabase Auth — D-004, D-014)
 La app llama a `signUp` con:
 - `email` = `591XXXXXXXX@phone.patitahub.app` (técnico, derivado del celular normalizado)
@@ -98,6 +155,16 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `in_service_zone(lat, lng)` | boolean | ¿El punto está en la zona de servicio? | todos |
 | `handle_new_user()` | trigger | Crea el perfil al registrarse | nadie (trigger) |
 | `profiles_before_write()` | trigger | Normaliza nombre/celular, `updated_at` | nadie (trigger) |
+| `pro_active(ts)` | boolean | ¿Pro vigente? | todos |
+| `media_key_owner(key, tipo)` | uuid \| null | Dueño de una clave de foto del Worker | todos |
+| `clean_text(text)` | text \| null | Recorta y convierte "" en null | todos |
+| `owns_business(id)` | boolean | ¿El negocio es de la sesión? (`SECURITY DEFINER`) | `authenticated` |
+| `businesses_near(lat, lng, radio_km)` | tabla | Negocios **verificados** en el radio (recortado a 1–15 km); logo y color solo con Pro | `authenticated` |
+| `business_public(id)` | fila | Ficha de un negocio verificado; campos Pro en null sin Pro vigente | `authenticated` |
+| `business_products_public(id)` | tabla | Stock de un negocio verificado con Pro vigente | `authenticated` |
+| `admin_review_business(id, estado, motivo)` | fila | Verificar o rechazar (rechazar exige motivo) | admin |
+| `admin_set_business_pro(id, hasta)` | fila | Activar Pro hasta una fecha futura, o quitarlo con null | admin |
+| `businesses_before_write()`, `products_before_write()` | trigger | Limpieza, zona, Pro y re-verificación | nadie (trigger) |
 
 La app replica `normalize_bo_phone` y la validación de nombres en `core/validation/` (PhoneNumber,
 PersonName) para mostrar errores antes de enviar; la BD es la que decide.
@@ -108,3 +175,14 @@ celular duplicado (aunque se escriba distinto), inválido, registro como admin, 
 nombres fuera de rango o faltantes · UNIQUE de `profiles.phone` por sí solo · RLS: un usuario ve y edita
 solo lo suyo, no cambia celular ni tipo, no inserta ni borra · anónimo no ve perfiles · nadie escribe
 `app_config` · el admin ve todos · `config_numeric` · distancia y zona de servicio.
+
+## Tests SQL (`0002_negocios_test.sql`)
+Un negocio nuevo queda pendiente y sin Pro aunque se intente otra cosa · un solo negocio por cuenta · no
+puede elegir estado ni Pro · datos Pro y stock rechazados sin Pro · el negocio no llama funciones de admin ·
+fuera de zona rechazado · no crea a nombre de otro · una cuenta `usuario` no puede tener negocio · los
+pendientes no salen en el mapa ni en la tabla · el admin rechaza (motivo obligatorio), verifica y activa Pro
+(no con fecha pasada) · con Pro: teléfono normalizado, paleta, enlaces y fotos propias validados, precio
+negativo rechazado · un negocio no toca el stock de otro · un usuario ve el negocio verificado en el mapa
+(radio recortado a 1–15 km), la ficha Pro y su stock, pero no las tablas · mover el negocio lo vuelve a
+pendiente y lo saca del mapa · sin Pro se ocultan datos Pro y stock, no se cargan ni editan, pero sí se
+quitan datos y se borran productos · anónimo no accede a nada.

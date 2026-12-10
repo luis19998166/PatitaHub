@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-10 · Fase 6
+- Migración `0002_negocios.sql`: `businesses` (uno por cuenta de negocio, en la zona de servicio, pendiente
+  hasta que el admin lo verifica) y `products` (stock, solo Pro). Funciones públicas que solo muestran
+  negocios verificados y ocultan datos Pro sin Pro vigente (D-023); funciones de admin para verificar,
+  rechazar con motivo y activar o quitar el Pro. Mover o renombrar un negocio lo vuelve a revisión (D-024);
+  datos Pro y stock solo con Pro vigente (D-025). Tests SQL nuevos, todos en verde en local.
+- App: Mi negocio (estado y Pro), registrar/editar con selector de ubicación en el mapa, personalización
+  Pro (teléfono, descripción, horario, color, redes, logo y portada), Stock (agregar, editar, borrar,
+  disponible/agotado), ficha pública (cómo llegar; con Pro: llamar, WhatsApp, redes y stock) y panel admin
+  de negocios (verificar, rechazar, Pro de 1 a 12 meses, quitar Pro, llamar al dueño y ver ubicación).
+- El mapa muestra los negocios verificados; tocar uno abre su ficha.
+- Pantallas de la Fase 6 hechas con dos subagentes (según CLAUDE.md) y revisadas. 136 tests unitarios.
+
 ## 2026-12-10 · Fase 5
 - Mapa OpenStreetMap con osmdroid (D-021): círculo de búsqueda de 1–15 km (por defecto 3, se recuerda),
   zona de servicio punteada, punto azul del usuario y atribución de OSM.

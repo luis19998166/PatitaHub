@@ -1,16 +1,16 @@
 package com.patitahub.app.feature.map
 
 import android.content.Context
+import com.patitahub.app.core.business.BusinessRepository
+import com.patitahub.app.core.data.DataResult
 import com.patitahub.app.core.geo.LatLng
+import com.patitahub.app.core.model.BusinessType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /** Capas del mapa (spec 5.1). */
 enum class MapLayer { BUSINESSES, LOST, ADOPTION }
-
-/** Tipo de negocio; `db` es el valor que tendrá la columna en la BD (Fase 6). */
-enum class BusinessType(val db: String) { VET("veterinaria"), SHOP("tienda") }
 
 /** Algo que se dibuja en el mapa: un negocio verificado, una mascota perdida o una en adopción. */
 data class MapPoint(
@@ -26,13 +26,18 @@ interface MapPointsRepository {
     suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint>
 }
 
-/**
- * Todavía no hay tablas de negocios (Fase 6) ni de publicaciones (Fase 8): el mapa queda vacío.
- * Esas fases reemplazan esta clase por una consulta a Supabase.
- */
+/** Negocios verificados (Fase 6). Perdidas y adopción se suman en la Fase 8. */
 @Singleton
-class PendingMapPointsRepository @Inject constructor() : MapPointsRepository {
-    override suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint> = emptyList()
+class SupabaseMapPointsRepository @Inject constructor(
+    private val businesses: BusinessRepository,
+) : MapPointsRepository {
+    override suspend fun pointsNear(center: LatLng, radiusKm: Int): List<MapPoint> =
+        when (val result = businesses.nearby(center, radiusKm)) {
+            is DataResult.Success -> result.value.map { pin ->
+                MapPoint(pin.id, MapLayer.BUSINESSES, pin.location, pin.name, pin.type)
+            }
+            is DataResult.Failure -> error("No se pudieron cargar los negocios: ${result.error}")
+        }
 }
 
 /** Preferencias del mapa que se recuerdan entre sesiones. */

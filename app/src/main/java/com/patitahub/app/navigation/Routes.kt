@@ -20,6 +20,19 @@ import kotlinx.serialization.Serializable
 /** Diagnóstico de subida de fotos (solo builds debug). */
 @Serializable data object MediaTest
 
+// --- Negocios (Fase 6) ---
+/** Crear o editar los datos básicos del negocio propio (nombre, tipo, ubicación). */
+@Serializable data object BusinessEdit
+
+/** Personalización Pro del negocio propio. */
+@Serializable data object BusinessProEdit
+
+/** Crear (productId null) o editar un producto del stock propio. */
+@Serializable data class ProductEdit(val productId: String? = null)
+
+/** Ficha pública de un negocio verificado. */
+@Serializable data class BusinessDetail(val businessId: String)
+
 // --- Pestañas dentro de Home ---
 @Serializable data object MapTab
 @Serializable data object LostPetsTab

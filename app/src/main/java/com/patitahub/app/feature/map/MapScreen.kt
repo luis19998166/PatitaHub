@@ -1,5 +1,6 @@
 package com.patitahub.app.feature.map
 
+import com.patitahub.app.core.model.BusinessType
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,7 +56,10 @@ private val LOCATION_PERMISSIONS = arrayOf(
 )
 
 @Composable
-fun MapScreen(viewModel: MapViewModel = hiltViewModel()) {
+fun MapScreen(
+    onOpenBusiness: (businessId: String) -> Unit,
+    viewModel: MapViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
@@ -72,7 +76,9 @@ fun MapScreen(viewModel: MapViewModel = hiltViewModel()) {
     Box(Modifier.fillMaxSize()) {
         OsmMap(
             state = state,
-            onPointClick = viewModel::select,
+            onPointClick = { point ->
+                if (point.layer == MapLayer.BUSINESSES) onOpenBusiness(point.id) else viewModel.select(point)
+            },
             modifier = Modifier.fillMaxSize(),
             bottomPaddingPx = panelHeightPx,
         )

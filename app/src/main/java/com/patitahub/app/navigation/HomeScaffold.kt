@@ -29,8 +29,7 @@ import com.patitahub.app.feature.mypets.MyPetsScreen
 @Composable
 fun HomeScaffold(
     accountType: AccountType,
-    onOpenAdmin: () -> Unit,
-    onOpenMediaTest: () -> Unit,
+    actions: HomeActions,
 ) {
     val tabsNavController = rememberNavController()
     val destinations = TopLevelDestination.forAccount(accountType)
@@ -66,14 +65,36 @@ fun HomeScaffold(
             startDestination = destinations.first().route,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable<MapTab> { MapScreen() }
+            composable<MapTab> { MapScreen(onOpenBusiness = actions.openBusiness) }
             composable<LostPetsTab> { LostPetsScreen() }
             composable<MyPetsTab> { MyPetsScreen() }
-            composable<MyBusinessTab> { MyBusinessScreen() }
-            composable<StockTab> { StockScreen() }
+            composable<MyBusinessTab> {
+                MyBusinessScreen(
+                    onEdit = actions.editBusiness,
+                    onEditPro = actions.editBusinessPro,
+                    onOpenPublic = actions.openBusiness,
+                )
+            }
+            composable<StockTab> {
+                StockScreen(
+                    onAddProduct = { actions.editProduct(null) },
+                    onEditProduct = { id -> actions.editProduct(id) },
+                )
+            }
             composable<AccountTab> {
-                AccountScreen(onOpenAdmin = onOpenAdmin, onOpenMediaTest = onOpenMediaTest)
+                AccountScreen(onOpenAdmin = actions.openAdmin, onOpenMediaTest = actions.openMediaTest)
             }
         }
     }
 }
+
+/** Navegación que las pestañas piden al grafo raíz. */
+data class HomeActions(
+    val openAdmin: () -> Unit,
+    val openMediaTest: () -> Unit,
+    val openBusiness: (businessId: String) -> Unit,
+    val editBusiness: () -> Unit,
+    val editBusinessPro: () -> Unit,
+    /** null = producto nuevo. */
+    val editProduct: (productId: String?) -> Unit,
+)

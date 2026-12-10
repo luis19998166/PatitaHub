@@ -1,5 +1,6 @@
 package com.patitahub.app.feature.map
 
+import com.patitahub.app.core.model.BusinessType
 import com.patitahub.app.core.config.AppConfigRepository
 import com.patitahub.app.core.config.MapConfig
 import com.patitahub.app.core.geo.LatLng

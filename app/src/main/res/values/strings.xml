@@ -62,8 +62,6 @@
     <!-- Pantallas -->
     <string name="screen_lost_pets">Encuentra mi mascota</string>
     <string name="screen_my_pets">Mis mascotas</string>
-    <string name="screen_my_business">Mi negocio</string>
-    <string name="screen_stock">Stock</string>
     <string name="screen_admin">Panel de administración</string>
     <string name="coming_in_phase">Próximamente · Fase %1$d</string>
     <string name="back">Volver</string>
@@ -75,6 +73,14 @@
     <string name="account_open_admin">Panel de administración</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_media_test">Probar subida de fotos (debug)</string>
+
+    <!-- Errores de datos -->
+    <string name="data_error_outside_zone">Esa ubicación está fuera de la zona de servicio (Santa Cruz, hasta el 8.º anillo).</string>
+    <string name="data_error_requires_pro">Esto requiere el plan Pro vigente.</string>
+    <string name="data_error_already_exists">Ya existe. Tu cuenta solo puede tener un negocio.</string>
+    <string name="data_error_not_allowed">No tenés permiso para hacer eso.</string>
+    <string name="data_error_invalid">Revisá los datos: alguno no es válido.</string>
+    <string name="data_error_not_found">No se encontró. Puede que ya no exista.</string>
 
     <!-- Mapa -->
     <string name="map_layer_businesses">Negocios</string>
