@@ -6,6 +6,8 @@
 - App: `ImageCompressor` (rotación EXIF, 1600 px, JPEG, sin GPS), `MediaRepository` contra el Worker,
   Coil 3.4 para mostrar imágenes (3.5+ exige compileSdk 37.1). URL del Worker en `local.properties`.
 - Pantalla de diagnóstico de fotos (solo debug) en Cuenta. 52 tests unitarios. Docs: `05_FOTOS.md`, D-019, D-020.
+- Worker desplegado en Cloudflare con sus secretos; subida, lectura y borrado verificados en producción
+  desde el emulador. Fase 4 cerrada.
 
 ## 2026-12-10 · Fase 3
 - `AuthRepository` con Supabase Auth: registro (email técnico + PIN, metadata para el perfil), login,

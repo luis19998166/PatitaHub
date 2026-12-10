@@ -34,6 +34,11 @@ Tipos (`kind`): `pet`, `lost`, `sighting`, `adoption`, `product`, `logo`, `cover
 - Las imágenes se muestran con Coil (`AsyncImage`), que las cachea en el teléfono.
 - Pantalla de diagnóstico **"Probar subida de fotos (debug)"** en Cuenta, solo en builds debug.
 
+## Estado
+Desplegado el 2026-12-10 en `https://patitahub-media.patitahub-media-worker.workers.dev` (secretos cargados).
+Verificado en producción: sin token → 401, token inválido → 401, subida real desde el emulador
+(foto de 3000×2000 → JPEG 1600×1066 de 29 KB, `Cache-Control: immutable`), y borrado por el dueño → 404 después.
+
 ## Desplegar el Worker
 Desde `worker/` (requiere Node y `npx wrangler login`, ver `01_GUIA_SETUP.md` parte C):
 
