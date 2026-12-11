@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo redondo para el inicio y la carga: el círculo ocupa 2/3, como pide el splash de Android 12+. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M18,54a36,36 0 1,0 72,0a36,36 0 1,0 -72,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FF0077B6"
+                android:endX="80"
+                android:endY="80"
+                android:startColor="#FF6FD0F5"
+                android:startX="28"
+                android:startY="28"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,51C62,51 72,61 72,70C72,76 67.5,78.5 63,77.5C59.5,76.7 57,75.5 54,75.5C51,75.5 48.5,76.7 45,77.5C40.5,78.5 36,76 36,70C36,61 46,51 54,51ZM54,71.5C49,68 47,65.3 47,62.6C47,60.2 48.7,58.6 50.7,58.6C52.1,58.6 53.3,59.3 54,60.5C54.7,59.3 55.9,58.6 57.3,58.6C59.3,58.6 61,60.2 61,62.6C61,65.3 59,68 54,71.5Z" />
+    <group android:pivotX="46.3" android:pivotY="38.5" android:rotation="-8">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M40.7,38.5a5.6,8.2 0 1,0 11.2,0a5.6,8.2 0 1,0 -11.2,0z" />
+    </group>
+    <group android:pivotX="61.7" android:pivotY="38.5" android:rotation="8">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M56.1,38.5a5.6,8.2 0 1,0 11.2,0a5.6,8.2 0 1,0 -11.2,0z" />
+    </group>
+    <group android:pivotX="34.3" android:pivotY="51" android:rotation="-28">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M29.4,51a4.9,7.2 0 1,0 9.8,0a4.9,7.2 0 1,0 -9.8,0z" />
+    </group>
+    <group android:pivotX="73.7" android:pivotY="51" android:rotation="28">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M68.8,51a4.9,7.2 0 1,0 9.8,0a4.9,7.2 0 1,0 -9.8,0z" />
+    </group>
+</vector>

@@ -16,12 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.LocalHospital
 import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,8 +36,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -147,22 +142,22 @@ private fun LayerChips(
 ) {
     Column(modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MapChip(MapLayer.BUSINESSES in state.layers, R.string.map_layer_businesses, Icons.Filled.Store) {
+            MapChip(MapLayer.BUSINESSES in state.layers, R.string.map_layer_businesses, R.drawable.ic_business, R.drawable.ic_business_filled) {
                 onToggleLayer(MapLayer.BUSINESSES)
             }
-            MapChip(MapLayer.LOST in state.layers, R.string.map_layer_lost, Icons.Filled.Pets) {
+            MapChip(MapLayer.LOST in state.layers, R.string.map_layer_lost, R.drawable.ic_paw, R.drawable.ic_paw_filled) {
                 onToggleLayer(MapLayer.LOST)
             }
-            MapChip(MapLayer.ADOPTION in state.layers, R.string.map_layer_adoption, Icons.Filled.Favorite) {
+            MapChip(MapLayer.ADOPTION in state.layers, R.string.map_layer_adoption, R.drawable.ic_heart, R.drawable.ic_heart_filled) {
                 onToggleLayer(MapLayer.ADOPTION)
             }
         }
         if (MapLayer.BUSINESSES in state.layers) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MapChip(BusinessType.VET in state.businessTypes, R.string.map_type_vet, Icons.Filled.LocalHospital) {
+                MapChip(BusinessType.VET in state.businessTypes, R.string.map_type_vet, R.drawable.ic_vet, R.drawable.ic_vet_filled) {
                     onToggleType(BusinessType.VET)
                 }
-                MapChip(BusinessType.SHOP in state.businessTypes, R.string.map_type_shop, Icons.Filled.ShoppingBag) {
+                MapChip(BusinessType.SHOP in state.businessTypes, R.string.map_type_shop, R.drawable.ic_shop, R.drawable.ic_shop_filled) {
                     onToggleType(BusinessType.SHOP)
                 }
             }
@@ -171,12 +166,14 @@ private fun LayerChips(
 }
 
 @Composable
-private fun MapChip(selected: Boolean, label: Int, icon: ImageVector, onClick: () -> Unit) {
+private fun MapChip(selected: Boolean, label: Int, icon: Int, selectedIcon: Int, onClick: () -> Unit) {
     FilterChip(
         selected = selected,
         onClick = onClick,
         label = { Text(stringResource(label)) },
-        leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        leadingIcon = {
+            Icon(painterResource(if (selected) selectedIcon else icon), contentDescription = null, modifier = Modifier.size(18.dp))
+        },
         colors = FilterChipDefaults.filterChipColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = FilterChipDefaults.filterChipElevation(elevation = 2.dp),
     )

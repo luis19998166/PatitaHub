@@ -233,3 +233,13 @@ una lista por estado: trae todos una vez y filtra y busca en la app (son pocos),
 primero, después ocultos y por nombre, con contadores en los filtros e insignias de estado, Pro y oculto.
 En el mapa, los negocios Pro tienen pin más grande con su color y encima de los demás; tocar un negocio
 abre una vista previa (los Pro muestran logo, horario, descripción y hasta 8 productos del stock).
+
+### D-034 · Identidad visual: celeste y blanco, íconos propios y logo — 2026-12-10 — aceptada
+Reemplaza la paleta de D-013. Tres colores: **celeste** (`#B5E3F8`), **blanco** y **celeste medio**
+(`#0077B6`, con contraste suficiente para texto blanco); el resto son tintes de esos y el rojo de error.
+La app es **siempre clara**, aunque el celular esté en modo oscuro: si no, el blanco desaparecería.
+Los íconos salen de los SVG de `Assets/` (básico = sin seleccionar, relleno = seleccionado) con
+`node Assets/convertir.mjs`. En el mapa cada punto lleva su ícono: veterinaria, tienda, huella (perdida) o
+corazón (adopción); los negocios Pro siguen más grandes y con el color que eligieron (D-033). El logo es
+una huella con un corazón: ícono de la app, bienvenida, arranque y carga. El arranque usa el splash nativo
+(sin dependencias nuevas) y `LoadingScreen` repite el logo en el mismo lugar para que no salte.

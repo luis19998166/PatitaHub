@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 · Identidad visual (D-034)
+- Íconos propios (carpeta `Assets/`) en la barra inferior, los filtros del mapa y las pantallas; relleno
+  cuando están seleccionados.
+- Paleta celeste, blanco y celeste medio; la app queda siempre en modo claro.
+- Mapa: cada punto muestra su ícono (veterinaria, tienda, perdida, adopción) en vez del pin genérico;
+  también en el mapa de avistamientos.
+- Logo de huella: ícono de la app, bienvenida, arranque y pantalla de carga.
+
 ## 2026-12-10 · Datos de prueba, panel admin y mapa
 - Datos de prueba cargados en Supabase (D-032): 5 veterinarias y tiendas gratis, 4 Pro con stock y fotos
   (Hospital Veterinario Santa Cruz, VetCare 24 Horas, Clínica Mascotas Felices, Mundo Animal), una

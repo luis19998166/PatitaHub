@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -40,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -227,7 +227,7 @@ private fun PetHeader(pet: Pet, state: PetDetailUiState, viewModel: PetDetailVie
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.secondaryContainer) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Filled.Pets,
+                            painterResource(R.drawable.ic_paw_filled),
                             contentDescription = null,
                             modifier = Modifier.size(96.dp),
                             tint = MaterialTheme.colorScheme.onSecondaryContainer,

@@ -91,8 +91,7 @@ fun BusinessDetailScreen(
 @Composable
 private fun DetailContent(business: PublicBusiness, products: List<Product>, photoUrl: (String) -> String) {
     val context = LocalContext.current
-    // Los colores de la paleta son oscuros (texto blanco); sin color, se usa el par primario del tema,
-    // que en modo oscuro es claro y necesita texto oscuro.
+    // Los colores de la paleta son oscuros (texto blanco); sin color, se usa el primario del tema.
     val custom = business.accentColor?.let { Color(it.argb) }
     val accent = custom ?: MaterialTheme.colorScheme.primary
     val onAccent = if (custom != null) Color.White else MaterialTheme.colorScheme.onPrimary

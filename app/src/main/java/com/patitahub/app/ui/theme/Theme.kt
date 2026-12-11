@@ -1,90 +1,52 @@
 package com.patitahub.app.ui.theme
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val LightColorScheme = lightColorScheme(
-    primary = PrimaryLight,
-    onPrimary = OnPrimaryLight,
-    primaryContainer = PrimaryContainerLight,
-    onPrimaryContainer = OnPrimaryContainerLight,
-    secondary = SecondaryLight,
-    onSecondary = OnSecondaryLight,
-    secondaryContainer = SecondaryContainerLight,
-    onSecondaryContainer = OnSecondaryContainerLight,
-    tertiary = TertiaryLight,
-    onTertiary = OnTertiaryLight,
-    tertiaryContainer = TertiaryContainerLight,
-    onTertiaryContainer = OnTertiaryContainerLight,
-    error = ErrorLight,
-    onError = OnErrorLight,
-    errorContainer = ErrorContainerLight,
-    onErrorContainer = OnErrorContainerLight,
-    background = BackgroundLight,
-    onBackground = OnBackgroundLight,
-    surface = SurfaceLight,
-    onSurface = OnSurfaceLight,
-    surfaceVariant = SurfaceVariantLight,
-    onSurfaceVariant = OnSurfaceVariantLight,
-    outline = OutlineLight,
-    outlineVariant = OutlineVariantLight,
+private val PatitaHubColorScheme = lightColorScheme(
+    primary = CelesteMedio,
+    onPrimary = Blanco,
+    primaryContainer = Celeste,
+    onPrimaryContainer = SobreCeleste,
+    inversePrimary = Celeste,
+    secondary = CelesteMedio,
+    onSecondary = Blanco,
+    secondaryContainer = Celeste,
+    onSecondaryContainer = SobreCeleste,
+    tertiary = CelesteMedio,
+    onTertiary = Blanco,
+    tertiaryContainer = CelesteSuave,
+    onTertiaryContainer = SobreCeleste,
+    error = Error,
+    onError = Blanco,
+    errorContainer = ErrorContainer,
+    onErrorContainer = OnErrorContainer,
+    background = Blanco,
+    onBackground = Texto,
+    surface = Blanco,
+    onSurface = Texto,
+    surfaceVariant = CelesteClaro,
+    onSurfaceVariant = TextoSuave,
+    surfaceTint = CelesteMedio,
+    inverseSurface = Texto,
+    inverseOnSurface = CelesteMuyClaro,
+    outline = Borde,
+    outlineVariant = BordeSuave,
+    surfaceBright = Blanco,
+    surfaceDim = CelesteSuave,
+    surfaceContainerLowest = Blanco,
+    surfaceContainerLow = CelesteMuyClaro,
+    surfaceContainer = CelesteMuyClaro,
+    surfaceContainerHigh = CelesteMuyClaro,
+    surfaceContainerHighest = CelesteClaro,
 )
 
-private val DarkColorScheme = darkColorScheme(
-    primary = PrimaryDark,
-    onPrimary = OnPrimaryDark,
-    primaryContainer = PrimaryContainerDark,
-    onPrimaryContainer = OnPrimaryContainerDark,
-    secondary = SecondaryDark,
-    onSecondary = OnSecondaryDark,
-    secondaryContainer = SecondaryContainerDark,
-    onSecondaryContainer = OnSecondaryContainerDark,
-    tertiary = TertiaryDark,
-    onTertiary = OnTertiaryDark,
-    tertiaryContainer = TertiaryContainerDark,
-    onTertiaryContainer = OnTertiaryContainerDark,
-    error = ErrorDark,
-    onError = OnErrorDark,
-    errorContainer = ErrorContainerDark,
-    onErrorContainer = OnErrorContainerDark,
-    background = BackgroundDark,
-    onBackground = OnBackgroundDark,
-    surface = SurfaceDark,
-    onSurface = OnSurfaceDark,
-    surfaceVariant = SurfaceVariantDark,
-    onSurfaceVariant = OnSurfaceVariantDark,
-    outline = OutlineDark,
-    outlineVariant = OutlineVariantDark,
-)
-
-/**
- * Tema M3 de PatitaHub. El color dinámico (Android 12+) está apagado por defecto para
- * mantener la identidad de marca (D-013).
- */
+/** Tema de PatitaHub: siempre claro, para que se vea celeste y blanco en cualquier celular (D-034). */
 @Composable
-fun PatitaHubTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
-    content: @Composable () -> Unit,
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun PatitaHubTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = PatitaHubColorScheme,
         typography = Typography,
         content = content,
     )

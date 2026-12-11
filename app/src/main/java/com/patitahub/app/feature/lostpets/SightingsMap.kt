@@ -8,15 +8,16 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.patitahub.app.R
 import com.patitahub.app.core.geo.LatLng
+import com.patitahub.app.feature.map.MarkerIcons
+import com.patitahub.app.feature.map.MarkerStyle
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
@@ -33,8 +34,8 @@ private class FitHolder {
 }
 
 /**
- * Mapa chico de la ficha de una perdida (vista del dueño): el pin de la publicación (rojo)
- * y un marcador por avistamiento (color primario). Encuadra todos los puntos.
+ * Mapa chico de la ficha de una perdida (vista del dueño): la publicación (huella)
+ * y un marcador por avistamiento (lupa). Encuadra todos los puntos.
  */
 @Composable
 fun SightingsMap(
@@ -44,8 +45,11 @@ fun SightingsMap(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val postColor = remember { Color(0xFFD32F2F).toArgb() }
-    val sightingColor = MaterialTheme.colorScheme.primary.toArgb()
+    val medium = MaterialTheme.colorScheme.primary.toArgb()
+    val white = MaterialTheme.colorScheme.surface.toArgb()
+    val markers = remember { MarkerIcons(context) }
+    val postStyle = MarkerStyle(R.drawable.ic_paw_filled, fill = medium, content = white, ring = white)
+    val sightingStyle = MarkerStyle(R.drawable.ic_search_filled, fill = white, content = medium, ring = medium)
     val holder = remember { FitHolder() }
     val copyright = remember { CopyrightOverlay(context) }
     val mapView = remember {
@@ -91,8 +95,8 @@ fun SightingsMap(
         modifier = modifier.clipToBounds(),
         update = { map ->
             map.overlays.clear()
-            map.overlays += marker(map, postLocation, postTitle, postColor)
-            sightings.forEach { map.overlays += marker(map, it.position, it.title, sightingColor) }
+            map.overlays += marker(map, postLocation, postTitle, markers.get(postStyle))
+            sightings.forEach { map.overlays += marker(map, it.position, it.title, markers.get(sightingStyle)) }
             map.overlays += copyright
             map.invalidate()
 
@@ -105,11 +109,10 @@ fun SightingsMap(
     )
 }
 
-private fun marker(map: MapView, position: LatLng, title: String, color: Int) = Marker(map).apply {
+private fun marker(map: MapView, position: LatLng, title: String, pin: Drawable) = Marker(map).apply {
     this.position = GeoPoint(position.lat, position.lng)
     this.title = title
-    icon = ContextCompat.getDrawable(map.context, org.osmdroid.library.R.drawable.marker_default)
-        ?.mutate()?.apply { setTint(color) } as Drawable?
+    icon = pin
     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
 }
 

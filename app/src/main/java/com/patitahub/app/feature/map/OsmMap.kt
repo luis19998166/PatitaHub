@@ -2,7 +2,6 @@ package com.patitahub.app.feature.map
 
 import android.content.Context
 import android.graphics.Color as AndroidColor
-import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -11,12 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -35,10 +32,9 @@ private data class MapColors(
     val zone: Int,
     val search: Int,
     val searchFill: Int,
-    val business: Int,
-    val businessPro: Int,
-    val lost: Int,
-    val adoption: Int,
+    val medium: Int,
+    val light: Int,
+    val white: Int,
 )
 
 /** Estado que no debe provocar recomposición (cámara ya encuadrada). */
@@ -65,16 +61,16 @@ fun OsmMap(
             zone = scheme.secondary.toArgb(),
             search = scheme.primary.toArgb(),
             searchFill = scheme.primary.copy(alpha = 0.12f).toArgb(),
-            business = scheme.secondary.toArgb(),
-            businessPro = scheme.tertiary.toArgb(),
-            lost = Color(0xFFD32F2F).toArgb(),
-            adoption = scheme.primary.toArgb(),
+            medium = scheme.primary.toArgb(),
+            light = scheme.primaryContainer.toArgb(),
+            white = scheme.surface.toArgb(),
         )
     }
     val currentOnPointClick = rememberUpdatedState(onPointClick)
     val camera = remember { CameraHolder() }
     val mapView = remember { createMapView(context) }
     val copyright = remember { CopyrightOverlay(context) }
+    val markers = remember { MarkerIcons(context) }
     val userIcon = remember { userLocationIcon(density.density) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -102,15 +98,18 @@ fun OsmMap(
             map.overlays += circle(map, state.center, state.radiusKm.toDouble(), colors.search, colors.searchFill, 2.5f * density.density)
             // Los Pro se dibujan al final para quedar encima.
             state.visiblePoints.sortedBy { it.isPro }.forEach { point ->
-                val color = when (point.layer) {
-                    MapLayer.BUSINESSES -> point.accentArgb?.toInt() ?: if (point.isPro) colors.businessPro else colors.business
-                    MapLayer.LOST -> colors.lost
-                    MapLayer.ADOPTION -> colors.adoption
+                val scale = if (point.isPro) PRO_MARKER_SCALE else 1f
+                val style = when (point.layer) {
+                    MapLayer.BUSINESSES -> MarkerStyle(
+                        point.markerIcon(), point.accentArgb?.toInt() ?: colors.medium, colors.white, colors.white, scale,
+                    )
+                    MapLayer.LOST -> MarkerStyle(point.markerIcon(), colors.white, colors.medium, colors.medium)
+                    MapLayer.ADOPTION -> MarkerStyle(point.markerIcon(), colors.light, colors.medium, colors.medium)
                 }
                 map.overlays += Marker(map).apply {
                     position = point.position.toGeoPoint()
                     title = point.title
-                    icon = pinIcon(map.context, color, if (point.isPro) PRO_PIN_SCALE else 1f)
+                    icon = markers.get(style)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     setOnMarkerClickListener { _, _ ->
                         currentOnPointClick.value(point)
@@ -183,19 +182,7 @@ private fun fitCircle(map: MapView, center: LatLng, radiusKm: Int, animate: Bool
     if (map.width > 0 && map.height > 0) apply() else map.addOnFirstLayoutListener { _, _, _, _, _ -> apply() }
 }
 
-private const val PRO_PIN_SCALE = 1.5f
-
-private fun pinIcon(context: Context, color: Int, scale: Float = 1f): Drawable? {
-    val base = ContextCompat.getDrawable(context, org.osmdroid.library.R.drawable.marker_default)?.mutate()
-        ?.apply { setTint(color) } ?: return null
-    if (scale == 1f) return base
-    val width = (base.intrinsicWidth * scale).toInt()
-    val height = (base.intrinsicHeight * scale).toInt()
-    val bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
-    base.setBounds(0, 0, width, height)
-    base.draw(android.graphics.Canvas(bitmap))
-    return android.graphics.drawable.BitmapDrawable(context.resources, bitmap)
-}
+private const val PRO_MARKER_SCALE = 1.35f
 
 private fun userLocationIcon(density: Float) = GradientDrawable().apply {
     shape = GradientDrawable.OVAL

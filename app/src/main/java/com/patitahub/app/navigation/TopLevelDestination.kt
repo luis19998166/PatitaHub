@@ -1,14 +1,7 @@
 package com.patitahub.app.navigation
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.patitahub.app.R
 import com.patitahub.app.core.model.AccountType
 
@@ -16,14 +9,15 @@ import com.patitahub.app.core.model.AccountType
 enum class TopLevelDestination(
     val route: Any,
     @param:StringRes val labelRes: Int,
-    val icon: ImageVector,
+    @param:DrawableRes val icon: Int,
+    @param:DrawableRes val selectedIcon: Int,
 ) {
-    MAP(MapTab, R.string.tab_map, Icons.Filled.Map),
-    LOST_PETS(LostPetsTab, R.string.tab_lost_pets, Icons.Filled.Search),
-    MY_PETS(MyPetsTab, R.string.tab_my_pets, Icons.Filled.Pets),
-    ACCOUNT(AccountTab, R.string.tab_account, Icons.Filled.AccountCircle),
-    MY_BUSINESS(MyBusinessTab, R.string.tab_my_business, Icons.Filled.Storefront),
-    STOCK(StockTab, R.string.tab_stock, Icons.Filled.Inventory2);
+    MAP(MapTab, R.string.tab_map, R.drawable.ic_map, R.drawable.ic_map_filled),
+    LOST_PETS(LostPetsTab, R.string.tab_lost_pets, R.drawable.ic_search, R.drawable.ic_search_filled),
+    MY_PETS(MyPetsTab, R.string.tab_my_pets, R.drawable.ic_paw, R.drawable.ic_paw_filled),
+    ACCOUNT(AccountTab, R.string.tab_account, R.drawable.ic_profile, R.drawable.ic_profile_filled),
+    MY_BUSINESS(MyBusinessTab, R.string.tab_my_business, R.drawable.ic_business, R.drawable.ic_business_filled),
+    STOCK(StockTab, R.string.tab_stock, R.drawable.ic_stock, R.drawable.ic_stock_filled);
 
     companion object {
         /**
