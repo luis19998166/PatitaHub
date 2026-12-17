@@ -31,11 +31,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patitahub.app.R
 import com.patitahub.app.core.model.AccountType
@@ -45,7 +45,7 @@ import com.patitahub.app.core.validation.PhoneNumber
 import com.patitahub.app.ui.components.message
 
 @Composable
-fun UsersSection(snackbar: SnackbarHostState, viewModel: AdminUsersViewModel = hiltViewModel()) {
+fun UsersSection(snackbar: SnackbarHostState, viewModel: AdminUsersViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     val message = state.message
@@ -90,19 +90,9 @@ fun UsersSection(snackbar: SnackbarHostState, viewModel: AdminUsersViewModel = h
         Box(Modifier.fillMaxSize()) {
             when {
                 state.isLoading && state.users.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                state.loadError != null -> Column(
-                    Modifier.align(Alignment.Center).padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(state.loadError!!.message(), color = MaterialTheme.colorScheme.error)
-                    Button(onClick = viewModel::search) { Text(stringResource(R.string.admin_retry)) }
-                }
-                state.visibleUsers.isEmpty() -> Text(
-                    stringResource(R.string.admin_users_empty),
-                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                state.loadError != null -> ErrorState(state.loadError!!, viewModel::search, Modifier.align(Alignment.Center))
+                state.visibleUsers.isEmpty() ->
+                    EmptyState(R.drawable.ic_profile, stringResource(R.string.admin_users_empty), Modifier.align(Alignment.Center))
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -120,10 +110,19 @@ fun UsersSection(snackbar: SnackbarHostState, viewModel: AdminUsersViewModel = h
 
 @Composable
 private fun UserCard(user: AdminUser, onCredits: () -> Unit) {
+    val context = LocalContext.current
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(user.fullName, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                InitialsAvatar(user.fullName)
+                Column(Modifier.weight(1f)) {
+                    Text(user.fullName, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        PhoneNumber.parse(user.phone)?.display ?: user.phone,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 val (typeLabel, typeColor) = when (user.accountType) {
                     AccountType.USUARIO -> R.string.admin_users_type_owner to MaterialTheme.colorScheme.secondaryContainer
                     AccountType.NEGOCIO -> R.string.admin_users_type_business to MaterialTheme.colorScheme.tertiaryContainer
@@ -131,10 +130,6 @@ private fun UserCard(user: AdminUser, onCredits: () -> Unit) {
                 }
                 Badge(stringResource(typeLabel), typeColor)
             }
-            Text(
-                PhoneNumber.parse(user.phone)?.display ?: user.phone,
-                style = MaterialTheme.typography.bodyMedium,
-            )
             user.businessName?.let { name ->
                 val status = when (user.businessStatus) {
                     BusinessStatus.VERIFIED -> R.string.admin_status_verified
@@ -165,6 +160,7 @@ private fun UserCard(user: AdminUser, onCredits: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
+                TextButton(onClick = { context.dial(user.phone) }) { Text(stringResource(R.string.admin_call)) }
                 FilledTonalButton(onClick = onCredits) { Text(stringResource(R.string.admin_users_credits_button)) }
             }
         }

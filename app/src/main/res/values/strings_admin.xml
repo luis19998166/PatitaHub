@@ -32,9 +32,7 @@
     <string name="admin_owner">Dueño: %1$s · %2$s</string>
     <string name="admin_created">Alta: %1$s</string>
     <string name="admin_pro_until">Pro hasta %1$s</string>
-    <string name="admin_no_pro">Sin Pro</string>
     <string name="admin_rejection_reason">Motivo del rechazo: %1$s</string>
-    <string name="admin_call_owner">Llamar al dueño</string>
     <string name="admin_see_location">Ver ubicación</string>
     <string name="admin_verify">Verificar</string>
     <string name="admin_reject">Rechazar</string>
@@ -47,7 +45,7 @@
 
     <!-- Panel: pestaña Usuarios y mejoras de Negocios (D-033) -->
     <string name="admin_section_users">Usuarios</string>
-    <string name="admin_users_search">Buscar por nombre, celular o negocio</string>
+    <string name="admin_users_search">Nombre, celular o negocio</string>
     <string name="admin_users_filter_all">Todas</string>
     <string name="admin_users_filter_owners">Dueños</string>
     <string name="admin_users_filter_businesses">Negocios</string>
@@ -76,8 +74,7 @@
     <string name="admin_status_pending">Pendiente</string>
     <string name="admin_status_verified">Verificado</string>
     <string name="admin_status_rejected">Rechazado</string>
-    <string name="admin_businesses_search">Buscar negocio, dueño o celular</string>
-    <string name="admin_badge_pro">Pro</string>
+    <string name="admin_businesses_search">Negocio, dueño o celular</string>
     <string name="admin_badge_hidden">Oculto</string>
 
     <string name="admin_pro_dialog_title">Plan Pro</string>
@@ -93,4 +90,46 @@
     <string name="admin_done_rejected">Negocio rechazado.</string>
     <string name="admin_done_pro_set">Plan Pro actualizado.</string>
     <string name="admin_done_pro_removed">Pro quitado.</string>
+
+    <!-- Panel: portada y navegación (D-036) -->
+    <string name="admin_section_home">Resumen</string>
+    <string name="admin_refresh">Actualizar</string>
+    <string name="admin_more">Más acciones</string>
+    <string name="admin_call">Llamar</string>
+    <string name="admin_call_to_verify">Llamar al dueño para verificar</string>
+    <string name="admin_home_to_review">Para revisar</string>
+    <string name="admin_home_all_done">Todo al día, no hay nada pendiente.</string>
+    <plurals name="admin_home_pending_businesses">
+        <item quantity="one">%d negocio por verificar</item>
+        <item quantity="other">%d negocios por verificar</item>
+    </plurals>
+    <plurals name="admin_home_pending_reports">
+        <item quantity="one">%d contenido reportado</item>
+        <item quantity="other">%d contenidos reportados</item>
+    </plurals>
+    <plurals name="admin_home_pro_expiring">
+        <item quantity="one">%d plan Pro vence en 7 días o menos</item>
+        <item quantity="other">%d planes Pro vencen en 7 días o menos</item>
+    </plurals>
+    <string name="admin_home_totals">Totales</string>
+    <string name="admin_home_users">Dueños de mascotas</string>
+    <string name="admin_home_businesses">Negocios verificados</string>
+    <string name="admin_home_lost">Perdidas activas</string>
+    <string name="admin_home_adoption">En adopción</string>
+    <string name="admin_home_pro">Planes Pro activos</string>
+    <string name="admin_home_pets">Mascotas registradas</string>
+    <plurals name="admin_home_new_accounts">
+        <item quantity="one">%d cuenta nueva en 7 días</item>
+        <item quantity="other">%d cuentas nuevas en 7 días</item>
+    </plurals>
+    <plurals name="admin_home_business_accounts">
+        <item quantity="one">%d cuenta de negocio</item>
+        <item quantity="other">%d cuentas de negocio</item>
+    </plurals>
+    <string name="admin_home_recent_credits">Últimos movimientos de créditos</string>
+    <plurals name="admin_home_circulation">
+        <item quantity="one">%d crédito sin usar entre todas las cuentas</item>
+        <item quantity="other">%d créditos sin usar entre todas las cuentas</item>
+    </plurals>
+    <string name="admin_home_no_credits">Todavía no hay movimientos.</string>
 </resources>

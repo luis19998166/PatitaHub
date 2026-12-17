@@ -17,3 +17,19 @@ local.properties
 
 # APKs de prueba generados
 /dist/
+
+# Copias de seguridad de la base y claves de firma (datos personales y secretos: nunca a Git)
+/backups/
+*.jks
+*.keystore
+/keystore/
+
+# APK publicado en la web: se copia al desplegar, no va a Git
+/web/*.apk
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

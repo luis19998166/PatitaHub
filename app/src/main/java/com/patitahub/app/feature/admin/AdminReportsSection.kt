@@ -33,7 +33,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.patitahub.app.R
@@ -45,7 +44,7 @@ import com.patitahub.app.ui.components.message
 @Composable
 fun ReportsSection(
     snackbar: SnackbarHostState,
-    viewModel: AdminReportsViewModel = hiltViewModel(),
+    viewModel: AdminReportsViewModel,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -66,18 +65,9 @@ fun ReportsSection(
     Box(Modifier.fillMaxSize()) {
         when {
             state.isLoading && state.items.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-            state.loadError != null -> Column(
-                Modifier.align(Alignment.Center).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(state.loadError!!.message(), color = MaterialTheme.colorScheme.error)
-                Button(onClick = viewModel::refresh) { Text(stringResource(R.string.admin_retry)) }
-            }
-            state.items.isEmpty() -> Text(
-                stringResource(R.string.admin_reports_empty),
-                Modifier.align(Alignment.Center).padding(24.dp),
-            )
+            state.loadError != null -> ErrorState(state.loadError!!, viewModel::refresh, Modifier.align(Alignment.Center))
+            state.items.isEmpty() ->
+                EmptyState(R.drawable.ic_flag, stringResource(R.string.admin_reports_empty), Modifier.align(Alignment.Center))
             else -> LazyColumn(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),

@@ -1,0 +1,8 @@
+// Página web de descarga (D-035). Desplegar desde la raíz del repo con: npx wrangler deploy
+// Antes, copiar el APK firmado: app/build/outputs/apk/release/app-release.apk -> web/PatitaHub.apk
+// El Worker de fotos es otro proyecto y tiene su propia configuración en worker/wrangler.toml.
+{
+  "name": "patitahub",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "web", "not_found_handling": "404-page" }
+}

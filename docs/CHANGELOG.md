@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-16 · Salida a producción
+- Panel admin rediseñado (D-036): portada "Resumen" con lo que hay que revisar, totales y últimos
+  créditos; secciones en la barra inferior con avisos; tarjetas con acciones según el estado.
+- Migración `0008_admin_resumen.sql` (`admin_dashboard`), aplicada y con test en verde.
+- APK de producción firmado con clave propia y optimizado: 3,4 MB (antes 27) (D-035). Al probarlo
+  aparecieron y se corrigieron dos fallas que el APK de prueba no tenía: se cerraba al abrir
+  (WorkManager) y las fotos salían en blanco (Coil).
+- Página web de descarga en Cloudflare (`web/`): https://patitahub.patitahub-media-worker.workers.dev
+- Copia de seguridad y script de limpieza de los datos de prueba (`supabase/mantenimiento/`).
+
 ## 2026-12-10 · Identidad visual (D-034)
 - Íconos propios (carpeta `Assets/`) en la barra inferior, los filtros del mapa y las pantallas; relleno
   cuando están seleccionados.

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web", "runtimeExecutable": "npx", "runtimeArgs": ["--yes", "wrangler@4", "pages", "dev", "web", "--port", "8788"], "port": 8788 }
+  ]
+}

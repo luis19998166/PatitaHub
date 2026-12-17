@@ -26,6 +26,7 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0005 | `0005_mascotas.sql` | `pets`, `reminders`, `reminder_log`, límites gratis y ampliación con créditos | ✅ aplicada (2026-12-10) |
 | 0006 | `0006_reportes.sql` | `reports`, ocultado automático con 3 reportes, bandeja y resolución del admin, `businesses.hidden` | ✅ aplicada (2026-12-10) |
 | 0007 | `0007_admin_usuarios.sql` | `admin_list_users`: lista y buscador de cuentas del panel admin | ✅ aplicada (2026-12-10) |
+| 0008 | `0008_admin_resumen.sql` | `admin_dashboard`: totales y pendientes de la portada del panel admin | ✅ aplicada (2026-12-16) |
 
 ---
 
@@ -302,6 +303,7 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `admin_find_user(celular)` | fila | Busca una cuenta por celular (normaliza) con su saldo | admin |
 | `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) o quita (−) de 1 a 100 créditos; no deja saldo negativo | admin |
 | `admin_list_users(texto, límite)` | filas | Todas las cuentas (más nuevas primero, hasta 500) con saldo, negocio y su estado, mascotas y publicaciones activas; busca por nombre, nombre del negocio o dígitos del celular (0007). `admin_find_user` queda sin uso en la app | admin |
+| `admin_dashboard()` | json | Cuentas, negocios (pendientes, verificados, Pro y Pro que vencen en 7 días), publicaciones activas, mascotas, reportes pendientes, créditos sin usar y los últimos 5 movimientos (0008) | admin |
 | `post_is_live(estado, vence)` | boolean | ¿Activa y sin vencer? | todos |
 | `create_post(tipo, especie, foto, lat, lng, nombre, descripción, perdida_el, motivo, edad)` | fila | Publica y **cobra** (2 créditos, `app_config`); sin saldo no queda nada | `authenticated` (no negocios) |
 | `resolve_post(id)` | fila | El dueño la marca encontrada / adoptada (también si venció) | dueño |
@@ -386,6 +388,16 @@ dueño no puede des-ocultarlo · anónimo no reporta.
 Un usuario común no lista cuentas (42501) · el admin ve todas, las más nuevas primero, con saldo,
 negocio, mascotas y publicaciones activas · busca por nombre sin importar mayúsculas, por nombre del
 negocio y por dígitos del celular (con o sin 591) · el límite se respeta.
+
+## Tests SQL (`0008_admin_resumen_test.sql`)
+Un usuario común no ve el resumen (42501) · los totales y pendientes cambian con los datos · trae como
+máximo 5 movimientos de créditos.
+
+## Mantenimiento (`supabase/mantenimiento/`, D-035)
+- `backup.sql`: devuelve todas las tablas y cuentas en un JSON. Guardarlo en `backups/` (fuera de Git:
+  tiene datos personales).
+- `limpieza_produccion.sql`: borra los datos anteriores a la salida a producción y conserva la cuenta
+  admin y `app_config`. Es irreversible: probar antes con `-DryRun`.
 
 ## Datos de prueba (`supabase/seed/`, D-032)
 `build_seed.mjs` genera `seed_demo.sql` (19 cuentas, 11 negocios, 11 publicaciones, 2 avistamientos y

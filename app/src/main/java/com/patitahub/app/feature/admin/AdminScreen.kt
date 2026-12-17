@@ -1,6 +1,9 @@
 package com.patitahub.app.feature.admin
 
+import android.content.Context
 import android.content.Intent
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,29 +17,33 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge as CountBadge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
@@ -61,10 +68,17 @@ import com.patitahub.app.ui.components.BackTopAppBar
 import com.patitahub.app.ui.components.message
 
 @Composable
-fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel()) {
+fun AdminScreen(
+    onBack: () -> Unit,
+    viewModel: AdminViewModel = hiltViewModel(),
+    home: AdminHomeViewModel = hiltViewModel(),
+    users: AdminUsersViewModel = hiltViewModel(),
+    reports: AdminReportsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val homeState by home.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var section by rememberSaveable { mutableStateOf(AdminSection.HOME) }
 
     val message = state.message
     val messageText = when (message) {
@@ -87,35 +101,80 @@ fun AdminScreen(onBack: () -> Unit, viewModel: AdminViewModel = hiltViewModel())
         }
     }
 
+    // Al entrar, al cambiar de sección y después de cada acción se actualizan los totales y los avisos.
+    LaunchedEffect(section, state.isActing) { if (!state.isActing) home.refresh() }
+
+    val data = homeState.data
     Scaffold(
-        topBar = { BackTopAppBar(stringResource(R.string.screen_admin), onBack) },
+        topBar = {
+            BackTopAppBar(stringResource(if (section == AdminSection.HOME) R.string.screen_admin else section.label), onBack) {
+                IconButton(
+                    onClick = {
+                        home.refresh()
+                        when (section) {
+                            AdminSection.HOME -> Unit
+                            AdminSection.USERS -> users.search()
+                            AdminSection.BUSINESSES -> viewModel.reload()
+                            AdminSection.REPORTS -> reports.refresh()
+                        }
+                    },
+                ) { Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.admin_refresh)) }
+            }
+        },
+        bottomBar = {
+            NavigationBar {
+                AdminSection.entries.forEach { item ->
+                    val count = when (item) {
+                        AdminSection.BUSINESSES -> data?.businessesPending ?: 0
+                        AdminSection.REPORTS -> data?.reportsPending ?: 0
+                        else -> 0
+                    }
+                    NavigationBarItem(
+                        selected = section == item,
+                        onClick = { section = item },
+                        icon = {
+                            BadgedBox(badge = { if (count > 0) CountBadge { Text(count.toString()) } }) {
+                                Icon(
+                                    painterResource(if (section == item) item.selectedIcon else item.icon),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                        },
+                        label = { Text(stringResource(item.label)) },
+                    )
+                }
+            }
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            PrimaryTabRow(selectedTabIndex = tab) {
-                Tab(
-                    selected = tab == 0,
-                    onClick = { tab = 0 },
-                    text = { Text(stringResource(R.string.admin_section_users)) },
+            when (section) {
+                AdminSection.HOME -> AdminHomeSection(
+                    state = homeState,
+                    onRetry = home::refresh,
+                    onOpenPending = { viewModel.selectFilter(BusinessStatus.PENDING); section = AdminSection.BUSINESSES },
+                    onOpenVerified = { viewModel.selectFilter(BusinessStatus.VERIFIED); section = AdminSection.BUSINESSES },
+                    onOpenReports = { section = AdminSection.REPORTS },
                 )
-                Tab(
-                    selected = tab == 1,
-                    onClick = { tab = 1 },
-                    text = { Text(stringResource(R.string.admin_section_businesses)) },
-                )
-                Tab(
-                    selected = tab == 2,
-                    onClick = { tab = 2 },
-                    text = { Text(stringResource(R.string.admin_section_reports)) },
-                )
-            }
-            when (tab) {
-                0 -> UsersSection(snackbar)
-                1 -> BusinessesSection(state, viewModel)
-                else -> ReportsSection(snackbar)
+                AdminSection.USERS -> UsersSection(snackbar, users)
+                AdminSection.BUSINESSES -> BusinessesSection(state, viewModel)
+                AdminSection.REPORTS -> ReportsSection(snackbar, reports)
             }
         }
     }
+}
+
+/** Secciones del panel, en la barra inferior (D-036). */
+enum class AdminSection(
+    @param:StringRes val label: Int,
+    @param:DrawableRes val icon: Int,
+    @param:DrawableRes val selectedIcon: Int,
+) {
+    HOME(R.string.admin_section_home, R.drawable.ic_dashboard, R.drawable.ic_dashboard_filled),
+    USERS(R.string.admin_section_users, R.drawable.ic_profile, R.drawable.ic_profile_filled),
+    BUSINESSES(R.string.admin_section_businesses, R.drawable.ic_business, R.drawable.ic_business_filled),
+    REPORTS(R.string.admin_section_reports, R.drawable.ic_flag, R.drawable.ic_flag_filled),
 }
 
 @Composable
@@ -148,19 +207,9 @@ private fun BusinessesSection(state: AdminUiState, viewModel: AdminViewModel) {
         when {
             state.isLoading && state.all.isEmpty() ->
                 CircularProgressIndicator(Modifier.align(Alignment.Center))
-            state.loadError != null -> Column(
-                Modifier.align(Alignment.Center).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(state.loadError.message(), color = MaterialTheme.colorScheme.error)
-                Button(onClick = viewModel::reload) { Text(stringResource(R.string.admin_retry)) }
-            }
-            state.businesses.isEmpty() -> Text(
-                stringResource(R.string.admin_empty),
-                modifier = Modifier.align(Alignment.Center).padding(24.dp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            state.loadError != null -> ErrorState(state.loadError, viewModel::reload, Modifier.align(Alignment.Center))
+            state.businesses.isEmpty() ->
+                EmptyState(R.drawable.ic_business, stringResource(R.string.admin_empty), Modifier.align(Alignment.Center))
             else -> LazyColumn(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -180,79 +229,77 @@ private fun BusinessCard(business: AdminBusiness, enabled: Boolean, viewModel: A
     var proDialog by remember { mutableStateOf(false) }
 
     Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                IconAvatar(if (business.type == BusinessType.VET) R.drawable.ic_vet_filled else R.drawable.ic_shop_filled)
+                Column(Modifier.weight(1f)) {
+                    Text(business.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        listOfNotNull(
+                            stringResource(if (business.type == BusinessType.VET) R.string.admin_type_vet else R.string.admin_type_shop),
+                            parseTimestamp(business.createdAt)?.let { stringResource(R.string.admin_created, formatDate(it)) },
+                        ).joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                BusinessMenu(
+                    canReject = business.status == BusinessStatus.VERIFIED,
+                    enabled = enabled,
+                    onLocation = { context.launchUri(geoUri(business.lat, business.lng, business.name)) },
+                    onPro = { proDialog = true },
+                    onReject = { rejecting = true },
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 StatusBadge(business.status)
-                if (business.isPro()) Badge(stringResource(R.string.admin_badge_pro), MaterialTheme.colorScheme.tertiaryContainer)
+                val proUntil = business.proUntil
+                if (business.isPro() && proUntil != null) {
+                    Badge(stringResource(R.string.admin_pro_until, formatDate(proUntil)), MaterialTheme.colorScheme.tertiaryContainer)
+                }
                 if (business.hidden) Badge(stringResource(R.string.admin_badge_hidden), MaterialTheme.colorScheme.errorContainer)
             }
-            Text(business.name, style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(if (business.type == BusinessType.VET) R.string.admin_type_vet else R.string.admin_type_shop),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             business.owner?.let { owner ->
                 val phone = PhoneNumber.parse(owner.phone)?.display ?: owner.phone
                 Text(stringResource(R.string.admin_owner, owner.fullName, phone), style = MaterialTheme.typography.bodyMedium)
             }
-            parseTimestamp(business.createdAt)?.let {
-                Text(stringResource(R.string.admin_created, formatDate(it)), style = MaterialTheme.typography.bodySmall)
-            }
-            val proUntil = business.proUntil
-            Text(
-                if (business.isPro() && proUntil != null) {
-                    stringResource(R.string.admin_pro_until, formatDate(proUntil))
-                } else {
-                    stringResource(R.string.admin_no_pro)
-                },
-                style = MaterialTheme.typography.bodySmall,
-            )
-            if (business.hidden) {
-                Text(
-                    stringResource(R.string.admin_business_hidden),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-                Button(onClick = { viewModel.show(business.id) }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.admin_business_show))
-                }
-            }
+            if (business.hidden) ErrorLine(stringResource(R.string.admin_business_hidden))
             if (business.status == BusinessStatus.REJECTED) {
-                business.rejectionReason?.let {
-                    Text(
-                        stringResource(R.string.admin_rejection_reason, it),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                business.owner?.let { owner ->
-                    OutlinedButton(
-                        onClick = { context.launchUri("tel:${PhoneNumber.parse(owner.phone)?.e164 ?: owner.phone}", Intent.ACTION_DIAL) },
-                        modifier = Modifier.weight(1f),
-                    ) { Text(stringResource(R.string.admin_call_owner)) }
-                }
-                OutlinedButton(
-                    onClick = { context.launchUri(geoUri(business.lat, business.lng, business.name)) },
-                    modifier = Modifier.weight(1f),
-                ) { Text(stringResource(R.string.admin_see_location)) }
+                business.rejectionReason?.let { ErrorLine(stringResource(R.string.admin_rejection_reason, it)) }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (business.status != BusinessStatus.VERIFIED) {
-                    Button(onClick = { viewModel.verify(business.id) }, enabled = enabled, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.admin_verify))
-                    }
-                }
-                if (business.status != BusinessStatus.REJECTED) {
+                if (business.status == BusinessStatus.PENDING) {
                     OutlinedButton(onClick = { rejecting = true }, enabled = enabled, modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.admin_reject))
                     }
+                } else {
+                    business.owner?.let { owner ->
+                        OutlinedButton(onClick = { context.dial(owner.phone) }, modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.admin_call))
+                        }
+                    }
                 }
-                OutlinedButton(onClick = { proDialog = true }, enabled = enabled, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.admin_pro_plan))
+                when {
+                    business.hidden -> Button(
+                        onClick = { viewModel.show(business.id) },
+                        enabled = enabled,
+                        modifier = Modifier.weight(1.4f),
+                    ) { Text(stringResource(R.string.admin_business_show)) }
+                    business.status != BusinessStatus.VERIFIED -> Button(
+                        onClick = { viewModel.verify(business.id) },
+                        enabled = enabled,
+                        modifier = Modifier.weight(1f),
+                    ) { Text(stringResource(R.string.admin_verify)) }
+                    else -> FilledTonalButton(onClick = { proDialog = true }, enabled = enabled, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.admin_pro_plan))
+                    }
+                }
+            }
+            if (business.status == BusinessStatus.PENDING) {
+                business.owner?.let { owner ->
+                    TextButton(onClick = { context.dial(owner.phone) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.admin_call_to_verify))
+                    }
                 }
             }
         }
@@ -344,34 +391,36 @@ private fun StatusBadge(status: BusinessStatus) {
     Badge(stringResource(label), color)
 }
 
-/** Etiqueta chica de color (estado, Pro, oculto, tipo de cuenta). */
 @Composable
-internal fun Badge(text: String, color: androidx.compose.ui.graphics.Color) {
-    Surface(color = color, shape = MaterialTheme.shapes.small) {
-        Text(
-            text,
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-        )
-    }
+private fun ErrorLine(text: String) {
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 }
 
-/** Buscador del panel (negocios y usuarios). */
+/** Abre el marcador con el número cargado (no llama solo). */
+internal fun Context.dial(phone: String) = launchUri("tel:${PhoneNumber.parse(phone)?.e164 ?: phone}", Intent.ACTION_DIAL)
+
+/** Acciones menos usadas, para no llenar la tarjeta de botones. */
 @Composable
-internal fun SearchField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        placeholder = { Text(placeholder) },
-        leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null, modifier = Modifier.size(20.dp)) },
-        trailingIcon = {
-            if (value.isNotEmpty()) {
-                IconButton(onClick = { onValueChange("") }) {
-                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.action_close))
-                }
+private fun BusinessMenu(canReject: Boolean, enabled: Boolean, onLocation: () -> Unit, onPro: () -> Unit, onReject: () -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) {
+            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.admin_more))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.admin_see_location)) }, onClick = { open = false; onLocation() })
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.admin_pro_plan)) },
+                enabled = enabled,
+                onClick = { open = false; onPro() },
+            )
+            if (canReject) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.admin_reject), color = MaterialTheme.colorScheme.error) },
+                    enabled = enabled,
+                    onClick = { open = false; onReject() },
+                )
             }
-        },
-        singleLine = true,
-        modifier = modifier.fillMaxWidth(),
-    )
+        }
+    }
 }

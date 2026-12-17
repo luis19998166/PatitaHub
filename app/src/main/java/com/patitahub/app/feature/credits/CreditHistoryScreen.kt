@@ -124,7 +124,7 @@ private fun TransactionRow(tx: CreditTransaction) {
     }
 }
 
-private fun CreditReason?.labelRes(): Int = when (this) {
+internal fun CreditReason?.labelRes(): Int = when (this) {
     CreditReason.ADMIN_GRANT -> R.string.credits_reason_admin_grant
     CreditReason.ADMIN_ADJUST -> R.string.credits_reason_admin_adjust
     CreditReason.LOST_PET -> R.string.credits_reason_lost_pet

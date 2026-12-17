@@ -42,11 +42,24 @@ android {
         buildConfigField("String", "MEDIA_WORKER_URL", "\"${localProperty("MEDIA_WORKER_URL").trimEnd('/')}\"")
     }
 
+    // Firma de producción: el keystore y su clave viven fuera de Git (D-035). Sin ellos el release sale sin firmar.
+    val releaseStore = localProperty("RELEASE_STORE_FILE")
+    signingConfigs {
+        if (releaseStore.isNotEmpty()) {
+            create("release") {
+                storeFile = rootProject.file(releaseStore)
+                storePassword = localProperty("RELEASE_STORE_PASSWORD")
+                keyAlias = localProperty("RELEASE_KEY_ALIAS")
+                keyPassword = localProperty("RELEASE_STORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

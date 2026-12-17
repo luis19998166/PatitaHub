@@ -243,3 +243,27 @@ Los íconos salen de los SVG de `Assets/` (básico = sin seleccionar, relleno = 
 corazón (adopción); los negocios Pro siguen más grandes y con el color que eligieron (D-033). El logo es
 una huella con un corazón: ícono de la app, bienvenida, arranque y carga. El arranque usa el splash nativo
 (sin dependencias nuevas) y `LoadingScreen` repite el logo en el mismo lugar para que no salte.
+
+### D-035 · Salida a producción: firma, web de descarga y limpieza — 2026-12-16 — aceptada
+**Firma.** El APK release se firma con una clave propia (`keystore/patitahub-release.jks`); la ruta y la
+contraseña están en `local.properties` (`RELEASE_*`). Nada de eso va a Git. Si se pierden, no se puede
+actualizar la app a quienes ya la instalaron: tendrían que desinstalarla.
+
+**Optimización (R8).** Se usa completa: la parcial por paquetes separaba clases de Kotlin y la app no
+abría. Hicieron falta dos ajustes: una regla para el constructor de las bases de Room (la usa
+WorkManager) y registrar a mano el cargador de red de Coil. **Antes de publicar hay que probar el APK
+release**, no solo el debug: ninguna de las tres fallas aparecía en los tests.
+
+**Web.** Página estática en `web/`, sin scripts ni rastreo, servida gratis por Cloudflare como Worker de
+archivos estáticos (`wrangler.jsonc`). Para publicar una versión nueva: subir `versionCode` y
+`versionName`, `.\gradlew.bat assembleRelease`, copiar el APK a `web/PatitaHub.apk`, actualizar versión y
+tamaño en `web/index.html` y correr `npx wrangler deploy` en la raíz.
+
+**Limpieza.** Antes de borrar se guarda una copia completa en `backups/`. El script conserva la cuenta
+admin con su PIN y la configuración, y aborta si no encuentra exactamente un admin.
+
+### D-036 · Panel admin con portada y barra inferior — 2026-12-16 — aceptada
+El panel abre en **Resumen**: primero lo que necesita una acción (negocios por verificar, reportes, Pro
+que vencen en 7 días), después los totales y los últimos créditos. Una sola función, `admin_dashboard`,
+calcula todo en la base. Las pestañas de arriba pasaron a la barra inferior, con avisos en Negocios y
+Reportes. Cada tarjeta muestra solo las acciones de su estado; el resto va en un menú.

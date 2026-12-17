@@ -12,7 +12,7 @@
 | `Register` | `accountType`: `usuario` \| `negocio` (preselección; se puede cambiar en la pantalla) | Registro: nombre, apellido, celular, PIN y confirmación | 3 | ✅ |
 | `Login` | — | Login con celular + PIN | 3 | ✅ |
 | `Home` | `accountType`: `usuario` \| `negocio` \| `admin` | Contenedor con barra inferior (ver abajo) | 1 | ✅ |
-| `Admin` | — | Panel de administración (solo rol `admin`). Pestañas: Usuarios (todas las cuentas, buscador por nombre/celular/negocio, filtro por tipo, sumar o quitar créditos — D-033), Negocios (todos, con buscador, filtros con contadores; verificar, rechazar con motivo, Pro, volver a mostrar) y Reportes (fase 10: contenido reportado, restaurar u ocultar) | 6 / 7 / 10 / 12 | ✅ |
+| `Admin` | — | Panel de administración (solo rol `admin`). Secciones en la barra inferior: Resumen (pendientes, totales y últimos créditos — D-036), Usuarios (todas las cuentas, buscador por nombre/celular/negocio, filtro por tipo, sumar o quitar créditos — D-033), Negocios (todos, con buscador, filtros con contadores; verificar, rechazar con motivo, Pro, volver a mostrar) y Reportes (fase 10: contenido reportado, restaurar u ocultar) | 6 / 7 / 10 / 12 | ✅ |
 | `BusinessEdit` | — | Crear o editar los datos básicos del negocio propio: nombre, tipo y ubicación con mapa (pin fijo al centro) | 6 | ✅ |
 | `BusinessProEdit` | — | Personalización Pro: teléfono, descripción, horario, color, enlaces, logo y portada | 6 | ✅ |
 | `ProductEdit` | `productId`: id o null (nuevo) | Crear, editar o borrar un producto del stock | 6 | ✅ |
