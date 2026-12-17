@@ -8,7 +8,8 @@
   aparecieron y se corrigieron dos fallas que el APK de prueba no tenía: se cerraba al abrir
   (WorkManager) y las fotos salían en blanco (Coil).
 - Página web de descarga en Cloudflare (`web/`): https://patitahub.patitahub-media-worker.workers.dev
-- Copia de seguridad y script de limpieza de los datos de prueba (`supabase/mantenimiento/`).
+- Datos de prueba borrados de la base (25 cuentas → solo el admin) y las 50 fotos de R2, con copia previa de
+  la base (`supabase/mantenimiento/`).
 
 ## 2026-12-10 · Identidad visual (D-034)
 - Íconos propios (carpeta `Assets/`) en la barra inferior, los filtros del mapa y las pantallas; relleno

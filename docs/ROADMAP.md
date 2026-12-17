@@ -18,4 +18,4 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 11 | Pulido, pruebas de flujo completo, APK de prueba | ✅ |
 | 12 | Datos de prueba, panel admin completo (usuarios y buscador), negocios Pro destacados en el mapa | ✅ |
 | 13 | Identidad visual: íconos propios, celeste y blanco, logo y pantalla de carga | ✅ |
-| 14 | Producción: panel admin con resumen, APK firmado, página web de descarga, limpieza de datos de prueba | 🔄 falta ejecutar la limpieza |
+| 14 | Producción: panel admin con resumen, APK firmado, página web de descarga, limpieza de datos de prueba | ✅ |
