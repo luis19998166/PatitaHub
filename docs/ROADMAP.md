@@ -19,4 +19,4 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 12 | Datos de prueba, panel admin completo (usuarios y buscador), negocios Pro destacados en el mapa | ✅ |
 | 13 | Identidad visual: íconos propios, celeste y blanco, logo y pantalla de carga | ✅ |
 | 14 | Producción: panel admin con resumen, APK firmado, página web de descarga, limpieza de datos de prueba | ✅ |
-| 15 | Precios en créditos (D-037): perdida 3, recarga mínima 10, Pro pagado con créditos (50 por mes) | 🔄 falta aplicar 0009 en Supabase y publicar la versión 1.1 |
+| 15 | Precios en créditos (D-037): perdida 3, recarga mínima 10, Pro pagado con créditos (50 por mes) | ✅ |

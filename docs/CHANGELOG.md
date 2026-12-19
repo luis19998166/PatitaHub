@@ -5,7 +5,8 @@
 - Los negocios verificados activan o renuevan el plan Pro desde Mi negocio por 50 créditos cada 30 días
   (`buy_business_pro`); ven su saldo e historial en Cuenta.
 - Panel admin: no deja sumar menos de 10 créditos.
-- Migración `0009_precios_creditos.sql` con su test (local en verde). Página web: precios actualizados.
+- Migración `0009_precios_creditos.sql` aplicada en Supabase; su test y los de 0003–0008 en verde contra la base real.
+- Versión 1.1 publicada en la página web, con los precios nuevos.
 
 ## 2026-12-16 · Salida a producción
 - Panel admin rediseñado (D-036): portada "Resumen" con lo que hay que revisar, totales y últimos
