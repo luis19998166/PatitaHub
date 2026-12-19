@@ -28,7 +28,18 @@
     <string name="biz_status_rejected_body">Corregí los datos y guardá: se vuelve a revisar.</string>
     <string name="biz_pro_active">Pro activo hasta %1$s</string>
     <string name="biz_pro_inactive_title">Plan Pro</string>
-    <string name="biz_pro_inactive_body">Pro incluye teléfono con botones de llamada y WhatsApp, stock de productos y personalización de tu ficha (logo, portada, color, horarios y redes). Se pide al admin de PatitaHub.</string>
+    <string name="biz_pro_inactive_body">Pro incluye teléfono con botones de llamada y WhatsApp, stock de productos y personalización de tu ficha (logo, portada, color, horarios y redes). Se activa con créditos desde esta pantalla.</string>
+    <string name="biz_pro_balance">Tu saldo: %1$d créditos</string>
+    <string name="biz_pro_price">%1$d créditos (Bs %1$d) por %2$d días</string>
+    <string name="biz_pro_buy">Activar Pro</string>
+    <string name="biz_pro_renew">Renovar Pro (+%1$d días)</string>
+    <string name="biz_pro_missing">Te faltan %1$d créditos. Pedí una recarga al equipo de PatitaHub (mínimo 10 créditos, 1 crédito = Bs 1).</string>
+    <string name="biz_pro_needs_verification">Vas a poder activar Pro cuando tu negocio esté verificado.</string>
+    <string name="biz_pro_confirm_title">¿Activar Pro?</string>
+    <string name="biz_pro_confirm_body">Se descuentan %1$d créditos de tu saldo y el Pro queda activo %2$d días más.</string>
+    <string name="biz_pro_confirm">Activar</string>
+    <string name="biz_pro_cancel">Cancelar</string>
+    <string name="biz_pro_bought">¡Listo! Pro activo hasta %1$s</string>
     <string name="biz_my_edit">Editar datos</string>
     <string name="biz_my_edit_pro">Personalizar (Pro)</string>
     <string name="biz_my_open_public">Ver mi ficha pública</string>
@@ -51,7 +62,7 @@
 
     <!-- Personalizar Pro -->
     <string name="biz_pro_edit_title">Personalizar mi ficha</string>
-    <string name="biz_pro_edit_not_pro">Necesitás un plan Pro vigente para personalizar tu ficha. Pedíselo al admin de PatitaHub.</string>
+    <string name="biz_pro_edit_not_pro">Necesitás un plan Pro vigente para personalizar tu ficha. Activalo con créditos desde Mi negocio.</string>
     <string name="biz_pro_edit_no_business">Primero registrá tu negocio en la pestaña Mi negocio.</string>
     <string name="biz_pro_phone">Teléfono de contacto (opcional)</string>
     <string name="biz_pro_phone_error">Ingresá un celular boliviano válido, de 8 dígitos.</string>
@@ -83,7 +94,7 @@
     <!-- Stock -->
     <string name="biz_stock_no_business">Primero registrá tu negocio en la pestaña Mi negocio.</string>
     <string name="biz_stock_not_pro_title">El stock es parte del plan Pro</string>
-    <string name="biz_stock_not_pro_body">Con Pro mostrás tus productos y precios en tu ficha. Pedile el plan Pro al admin de PatitaHub.</string>
+    <string name="biz_stock_not_pro_body">Con Pro mostrás tus productos y precios en tu ficha. Activá el plan Pro con créditos desde Mi negocio.</string>
     <string name="biz_stock_empty_title">Todavía no cargaste productos</string>
     <string name="biz_stock_empty_body">Agregá tus productos para que los vecinos vean qué tenés y cuánto cuesta.</string>
     <string name="biz_stock_add">Agregar producto</string>

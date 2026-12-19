@@ -57,18 +57,32 @@ class AdminUsersViewModelTest {
     }
 
     @Test
+    fun `sumar menos que la recarga minima no llama al repositorio`() {
+        val vm = AdminUsersViewModel(repo)
+        vm.openCredits(ana)
+        vm.onAmountChange("9")
+        vm.requestAdjust(add = true)
+        assertTrue(vm.state.value.dialog!!.belowMinTopup)
+        assertNull(vm.state.value.dialog!!.confirmAdd)
+        // Quitar poco sí se puede (corrección)
+        vm.requestAdjust(add = false)
+        assertEquals(false, vm.state.value.dialog!!.confirmAdd)
+        assertTrue(repo.calls.none { it.startsWith("adjust") })
+    }
+
+    @Test
     fun `sumar pide confirmacion y actualiza el saldo en la lista`() {
         val vm = AdminUsersViewModel(repo)
         vm.openCredits(ana)
-        vm.onAmountChange("5a")
+        vm.onAmountChange("15a")
         vm.requestAdjust(add = true)
         assertEquals(true, vm.state.value.dialog!!.confirmAdd)
         assertTrue(repo.calls.none { it.startsWith("adjust") })
         vm.confirmAdjust()
-        assertTrue("adjust:u1:5" in repo.calls)
+        assertTrue("adjust:u1:15" in repo.calls)
         assertNull(vm.state.value.dialog)
-        assertEquals(7, vm.state.value.users.first { it.id == "u1" }.credits)
-        assertEquals(AdminUsersMessage.Updated("Ana Usuario", 7), vm.state.value.message)
+        assertEquals(17, vm.state.value.users.first { it.id == "u1" }.credits)
+        assertEquals(AdminUsersMessage.Updated("Ana Usuario", 17), vm.state.value.message)
     }
 
     @Test

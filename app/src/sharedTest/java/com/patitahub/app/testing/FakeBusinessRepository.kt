@@ -2,6 +2,7 @@ package com.patitahub.app.testing
 
 import com.patitahub.app.core.business.AdminBusinessRepository
 import com.patitahub.app.core.business.BusinessRepository
+import com.patitahub.app.core.business.ProOffer
 import com.patitahub.app.core.data.DataError
 import com.patitahub.app.core.data.DataResult
 import com.patitahub.app.core.geo.LatLng
@@ -25,6 +26,10 @@ class FakeBusinessRepository : BusinessRepository, AdminBusinessRepository {
     var pins = listOf<BusinessPin>()
     var adminBusinesses = mutableListOf<AdminBusiness>()
     var failWith: DataError? = null
+    var offer = ProOffer(costCredits = 50, days = 30)
+
+    /** Saldo del dueño para buyPro; se descuenta como en la BD. */
+    var ownerCredits = 0
 
     val calls = mutableListOf<String>()
     private var nextId = 1
@@ -54,6 +59,22 @@ class FakeBusinessRepository : BusinessRepository, AdminBusinessRepository {
             accentColorKey = pro.accentColor?.key, facebookUrl = pro.facebookUrl, instagramUrl = pro.instagramUrl,
             logoKey = pro.logoKey, coverKey = pro.coverKey,
         ).also { business = it }
+    }
+
+    override suspend fun proOffer() = respond("proOffer") { offer }
+
+    override suspend fun buyPro(): DataResult<Instant> {
+        calls += "buyPro"
+        failWith?.let { failWith = null; return DataResult.Failure(it) }
+        val b = business ?: return DataResult.Failure(DataError.NOT_FOUND)
+        if (b.status != BusinessStatus.VERIFIED) return DataResult.Failure(DataError.NOT_ALLOWED)
+        if (ownerCredits < offer.costCredits) return DataResult.Failure(DataError.INSUFFICIENT_CREDITS)
+        ownerCredits -= offer.costCredits
+        val now = Instant.now()
+        val base = b.proUntil?.takeIf { it.isAfter(now) } ?: now
+        val until = base.plusSeconds(offer.days * 86_400L)
+        business = b.copy(proUntilRaw = until.toString())
+        return DataResult.Success(until)
     }
 
     override suspend fun myProducts(businessId: String) = respond("myProducts") { products.toList() }

@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patitahub.app.R
 
-/** Tarjeta de saldo de la pestaña Cuenta (usuarios y admin; los negocios no usan créditos). */
+/** Tarjeta de saldo de la pestaña Cuenta (todas las cuentas; los negocios los usan para el Pro, D-037). */
 @Composable
 fun CreditsCard(
     onOpenHistory: () -> Unit,

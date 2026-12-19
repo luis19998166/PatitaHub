@@ -64,10 +64,8 @@ fun AccountScreen(
             )
             AssistChip(onClick = {}, label = { Text(stringResource(p.accountType.labelRes())) })
             Spacer(Modifier.height(8.dp))
-            if (p.accountType != AccountType.NEGOCIO) {
-                CreditsCard(onOpenHistory = onOpenCreditHistory)
-                Spacer(Modifier.height(8.dp))
-            }
+            CreditsCard(onOpenHistory = onOpenCreditHistory)
+            Spacer(Modifier.height(8.dp))
             if (p.accountType == AccountType.ADMIN) {
                 FilledTonalButton(onClick = onOpenAdmin) {
                     Text(stringResource(R.string.account_open_admin))

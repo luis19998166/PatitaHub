@@ -11,6 +11,7 @@ enum class CreditReason(val dbValue: String) {
     ADOPTION("adopcion"),
     EXTRA_PETS("ampliacion_mascotas"),
     EXTRA_REMINDERS("ampliacion_recordatorios"),
+    PRO_PLAN("plan_pro"),
     ;
 
     companion object {

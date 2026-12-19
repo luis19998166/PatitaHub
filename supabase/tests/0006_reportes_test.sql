@@ -4,6 +4,10 @@
 -- =============================================================================
 begin;
 
+-- Precios de antes de 0009 (D-037), para que este test siga probando lo suyo. Se deshace con el ROLLBACK.
+update public.app_config set value = '1' where key = 'credit_min_topup';
+update public.app_config set value = '2' where key = 'lost_pet_cost_credits';
+
 -- o1 = dueña de una perdida, n1 = negocio, r1..r3 = usuarios que reportan, adm = admin.
 insert into auth.users (id, email, raw_user_meta_data) values
     ('00000000-0000-0000-0000-0000000006a1', '59170000601@phone.patitahub.app',

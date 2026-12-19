@@ -13,6 +13,7 @@ import com.patitahub.app.core.model.ProDetails
 import com.patitahub.app.core.model.Product
 import com.patitahub.app.core.model.ProductDraft
 import com.patitahub.app.core.model.PublicBusiness
+import com.patitahub.app.core.model.parseTimestamp
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
@@ -24,6 +25,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -31,6 +34,9 @@ import kotlinx.serialization.json.put
 class SupabaseBusinessRepository @Inject constructor(
     private val client: SupabaseClient,
 ) : BusinessRepository, AdminBusinessRepository {
+
+    @Serializable
+    private data class ConfigRow(val key: String, val value: JsonElement)
 
     // Solo las columnas que la BD deja escribir (grants de 0002).
     @Serializable
@@ -159,6 +165,22 @@ class SupabaseBusinessRepository @Inject constructor(
                     .decodeSingle<Product>()
             }
         }
+
+    override suspend fun proOffer(): DataResult<ProOffer> = dataCall {
+        val rows = client.from("app_config")
+            .select(Columns.list("key", "value")) { filter { isIn("key", listOf("pro_cost_credits", "pro_period_days")) } }
+            .decodeList<ConfigRow>()
+            .associate { it.key to (it.value as? JsonPrimitive)?.content?.toDoubleOrNull()?.toInt() }
+        ProOffer(
+            costCredits = rows["pro_cost_credits"] ?: error("Falta pro_cost_credits"),
+            days = rows["pro_period_days"] ?: error("Falta pro_period_days"),
+        )
+    }
+
+    override suspend fun buyPro(): DataResult<Instant> = dataCall {
+        val raw = client.postgrest.rpc("buy_business_pro").decodeAs<String>()
+        parseTimestamp(raw) ?: error("Fecha inválida: $raw")
+    }
 
     override suspend fun setProductAvailable(productId: String, available: Boolean): DataResult<Unit> = dataCall {
         client.from("products").update(AvailableUpdate(available)) { filter { eq("id", productId) } }

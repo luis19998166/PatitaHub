@@ -13,6 +13,9 @@ import com.patitahub.app.core.model.ProductDraft
 import com.patitahub.app.core.model.PublicBusiness
 import java.time.Instant
 
+/** Precio del plan Pro (app_config, D-037): [costCredits] créditos por [days] días. */
+data class ProOffer(val costCredits: Int, val days: Int)
+
 /** Negocios y stock (tablas `businesses` y `products`, migración 0002). */
 interface BusinessRepository {
     // Dueño
@@ -21,6 +24,15 @@ interface BusinessRepository {
     suspend fun update(id: String, draft: BusinessDraft): DataResult<Business>
     suspend fun updatePro(id: String, pro: ProDetails): DataResult<Business>
     suspend fun myProducts(businessId: String): DataResult<List<Product>>
+
+    /** Precio vigente del plan Pro. */
+    suspend fun proOffer(): DataResult<ProOffer>
+
+    /**
+     * Compra un período de Pro con los créditos del dueño (la BD cobra y extiende, D-037).
+     * Devuelve el nuevo vencimiento. Falla con INSUFFICIENT_CREDITS si no alcanza.
+     */
+    suspend fun buyPro(): DataResult<Instant>
 
     /** Crea ([productId] null) o edita un producto. */
     suspend fun saveProduct(businessId: String, productId: String?, draft: ProductDraft): DataResult<Product>

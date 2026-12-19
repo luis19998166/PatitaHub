@@ -4,6 +4,9 @@
 -- =============================================================================
 begin;
 
+-- Precios de antes de 0009 (D-037), para que este test siga probando lo suyo. Se deshace con el ROLLBACK.
+update public.app_config set value = '1' where key = 'credit_min_topup';
+
 -- u1 y u2 = usuarios comunes, adm = admin.
 insert into auth.users (id, email, raw_user_meta_data) values
     ('00000000-0000-0000-0000-0000000003a1', '59170000301@phone.patitahub.app',

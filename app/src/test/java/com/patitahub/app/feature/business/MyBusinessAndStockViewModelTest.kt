@@ -3,6 +3,7 @@ package com.patitahub.app.feature.business
 import com.patitahub.app.core.data.DataError
 import com.patitahub.app.core.model.Product
 import com.patitahub.app.testing.FakeBusinessRepository
+import com.patitahub.app.testing.FakeCreditsRepository
 import com.patitahub.app.testing.MainDispatcherRule
 import com.patitahub.app.testing.testBusiness
 import kotlinx.coroutines.test.runTest
@@ -18,12 +19,13 @@ class MyBusinessAndStockViewModelTest {
     @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
     private val repo = FakeBusinessRepository()
+    private val credits = FakeCreditsRepository()
 
     // --- Mi negocio ---
 
     @Test
     fun `sin negocio carga vacio`() = runTest {
-        val vm = MyBusinessViewModel(repo)
+        val vm = MyBusinessViewModel(repo, credits)
         vm.refresh()
         val state = vm.state.value
         assertTrue(state.loaded)
@@ -35,7 +37,7 @@ class MyBusinessAndStockViewModelTest {
     @Test
     fun `con negocio lo muestra y al volver recarga los cambios`() = runTest {
         repo.business = testBusiness(name = "Vet Uno")
-        val vm = MyBusinessViewModel(repo)
+        val vm = MyBusinessViewModel(repo, credits)
         vm.refresh()
         assertEquals("Vet Uno", vm.state.value.business?.name)
 
@@ -47,7 +49,7 @@ class MyBusinessAndStockViewModelTest {
     @Test
     fun `error de carga se muestra y reintentar lo resuelve`() = runTest {
         repo.failWith = DataError.NETWORK
-        val vm = MyBusinessViewModel(repo)
+        val vm = MyBusinessViewModel(repo, credits)
         vm.refresh()
         assertEquals(DataError.NETWORK, vm.state.value.error)
         assertFalse(vm.state.value.loaded)
@@ -55,6 +57,78 @@ class MyBusinessAndStockViewModelTest {
         vm.refresh()
         assertNull(vm.state.value.error)
         assertTrue(vm.state.value.loaded)
+    }
+
+    // --- Comprar Pro con créditos (D-037) ---
+
+    private fun verifiedWith(balance: Int) {
+        repo.business = testBusiness(status = "verificado")
+        repo.ownerCredits = balance
+        credits.credits = balance
+    }
+
+    @Test
+    fun `carga saldo y precio del Pro`() = runTest {
+        verifiedWith(60)
+        val vm = MyBusinessViewModel(repo, credits)
+        vm.refresh()
+        val s = vm.state.value
+        assertEquals(60, s.credits)
+        assertEquals(50, s.proOffer?.costCredits)
+        assertTrue(s.canBuyPro)
+        assertEquals(0, s.missingCredits)
+    }
+
+    @Test
+    fun `negocio pendiente no puede comprar Pro`() = runTest {
+        repo.business = testBusiness(status = "pendiente")
+        credits.credits = 100
+        val vm = MyBusinessViewModel(repo, credits)
+        vm.refresh()
+        assertFalse(vm.state.value.canBuyPro)
+        vm.requestBuyPro()
+        assertFalse(vm.state.value.confirmBuy)
+    }
+
+    @Test
+    fun `con saldo insuficiente avisa cuanto falta`() = runTest {
+        verifiedWith(20)
+        val vm = MyBusinessViewModel(repo, credits)
+        vm.refresh()
+        assertEquals(30, vm.state.value.missingCredits)
+    }
+
+    @Test
+    fun `comprar pide confirmacion, cobra y activa el Pro`() = runTest {
+        verifiedWith(50)
+        val vm = MyBusinessViewModel(repo, credits)
+        vm.refresh()
+        vm.requestBuyPro()
+        assertTrue(vm.state.value.confirmBuy)
+        assertFalse(repo.calls.contains("buyPro"))
+
+        credits.credits = 0 // lo que la BD deja después del cobro
+        vm.confirmBuyPro()
+        val s = vm.state.value
+        assertTrue(repo.calls.contains("buyPro"))
+        assertFalse(s.confirmBuy)
+        assertFalse(s.isBuying)
+        assertNotNull(s.boughtUntil)
+        assertTrue(s.business!!.isPro())
+        assertEquals(0, s.credits)
+    }
+
+    @Test
+    fun `si la BD rechaza la compra muestra el error`() = runTest {
+        verifiedWith(50)
+        repo.ownerCredits = 0 // la BD tiene menos saldo que la pantalla
+        val vm = MyBusinessViewModel(repo, credits)
+        vm.refresh()
+        vm.requestBuyPro()
+        vm.confirmBuyPro()
+        assertEquals(DataError.INSUFFICIENT_CREDITS, vm.state.value.buyError)
+        assertNull(vm.state.value.boughtUntil)
+        assertFalse(vm.state.value.business!!.isPro())
     }
 
     // --- Stock ---

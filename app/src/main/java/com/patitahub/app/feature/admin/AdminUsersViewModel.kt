@@ -19,6 +19,9 @@ import kotlinx.coroutines.launch
 
 const val CREDITS_ADJUST_MIN = 1
 const val CREDITS_ADJUST_MAX = 100
+
+/** Recarga mínima al sumar (D-037; la BD la valida igual). Quitar, para corregir, no tiene mínimo. */
+const val CREDITS_TOPUP_MIN = 10
 const val CREDITS_NOTE_MAX = 200
 private const val SEARCH_DEBOUNCE_MS = 300L
 
@@ -32,6 +35,8 @@ data class CreditsDialog(
     val user: AdminUser,
     val amount: String = "",
     val amountInvalid: Boolean = false,
+    /** Quiso sumar menos de [CREDITS_TOPUP_MIN]. */
+    val belowMinTopup: Boolean = false,
     val note: String = "",
     val confirmAdd: Boolean? = null,
 )
@@ -100,7 +105,7 @@ class AdminUsersViewModel @Inject constructor(
         if (!_state.value.isActing) _state.update { it.copy(dialog = null) }
     }
 
-    fun onAmountChange(text: String) = updateDialog { it.copy(amount = text.filter(Char::isDigit).take(3), amountInvalid = false) }
+    fun onAmountChange(text: String) = updateDialog { it.copy(amount = text.filter(Char::isDigit).take(3), amountInvalid = false, belowMinTopup = false) }
 
     fun onNoteChange(text: String) {
         if (text.length <= CREDITS_NOTE_MAX) updateDialog { it.copy(note = text) }
@@ -112,6 +117,10 @@ class AdminUsersViewModel @Inject constructor(
         val amount = dialog.amount.toIntOrNull()
         if (amount == null || amount !in CREDITS_ADJUST_MIN..CREDITS_ADJUST_MAX) {
             updateDialog { it.copy(amountInvalid = true) }
+            return
+        }
+        if (add && amount < CREDITS_TOPUP_MIN) {
+            updateDialog { it.copy(amountInvalid = true, belowMinTopup = true) }
             return
         }
         updateDialog { it.copy(confirmAdd = add) }

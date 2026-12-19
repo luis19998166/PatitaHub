@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 · Precios en créditos (D-037)
+- Mascota perdida pasa a 3 créditos (adopción sigue en 2); recarga mínima de 10 créditos; 1 crédito = Bs 1.
+- Los negocios verificados activan o renuevan el plan Pro desde Mi negocio por 50 créditos cada 30 días
+  (`buy_business_pro`); ven su saldo e historial en Cuenta.
+- Panel admin: no deja sumar menos de 10 créditos.
+- Migración `0009_precios_creditos.sql` con su test (local en verde). Página web: precios actualizados.
+
 ## 2026-12-16 · Salida a producción
 - Panel admin rediseñado (D-036): portada "Resumen" con lo que hay que revisar, totales y últimos
   créditos; secciones en la barra inferior con avisos; tarjetas con acciones según el estado.

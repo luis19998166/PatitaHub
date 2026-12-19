@@ -206,7 +206,15 @@ private fun CreditsDialogHost(dialog: CreditsDialog, isActing: Boolean, viewMode
                     label = { Text(stringResource(R.string.admin_credits_amount_label)) },
                     isError = dialog.amountInvalid,
                     supportingText = if (dialog.amountInvalid) {
-                        { Text(stringResource(R.string.admin_credits_amount_invalid)) }
+                        {
+                            Text(
+                                if (dialog.belowMinTopup) {
+                                    stringResource(R.string.admin_credits_below_min_topup, CREDITS_TOPUP_MIN)
+                                } else {
+                                    stringResource(R.string.admin_credits_amount_invalid)
+                                },
+                            )
+                        }
                     } else {
                         null
                     },

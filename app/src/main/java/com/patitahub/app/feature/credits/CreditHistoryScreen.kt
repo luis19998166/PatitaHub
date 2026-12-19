@@ -131,5 +131,6 @@ internal fun CreditReason?.labelRes(): Int = when (this) {
     CreditReason.ADOPTION -> R.string.credits_reason_adoption
     CreditReason.EXTRA_PETS -> R.string.credits_reason_extra_pets
     CreditReason.EXTRA_REMINDERS -> R.string.credits_reason_extra_reminders
+    CreditReason.PRO_PLAN -> R.string.credits_reason_pro_plan
     null -> R.string.credits_reason_unknown
 }

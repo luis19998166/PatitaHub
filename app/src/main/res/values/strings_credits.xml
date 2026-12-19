@@ -2,7 +2,7 @@
 <resources>
     <!-- Cuenta -->
     <string name="credits_card_title">Créditos</string>
-    <string name="credits_card_hint">Los créditos los carga el equipo de PatitaHub. Sirven para publicar mascotas perdidas o en adopción y ampliar tu panel de mascotas.</string>
+    <string name="credits_card_hint">1 crédito = Bs 1. Los carga el equipo de PatitaHub, con una recarga mínima de 10 créditos. Sirven para publicar mascotas perdidas (3) o en adopción (2), ampliar tu panel de mascotas (1) y, si tenés un negocio, activar el plan Pro (50 por mes).</string>
     <string name="credits_see_history">Ver historial</string>
     <string name="credits_balance_error">No se pudo cargar el saldo</string>
     <string name="credits_retry">Reintentar</string>
@@ -18,12 +18,14 @@
     <string name="credits_reason_adoption">Adopción publicada</string>
     <string name="credits_reason_extra_pets">Ampliación de mascotas</string>
     <string name="credits_reason_extra_reminders">Ampliación de recordatorios</string>
+    <string name="credits_reason_pro_plan">Plan Pro del negocio</string>
     <string name="credits_reason_unknown">Movimiento</string>
 
     <!-- Admin: créditos -->
     <string name="admin_credits_user_balance">Saldo: %1$d créditos</string>
     <string name="admin_credits_amount_label">Cantidad</string>
     <string name="admin_credits_amount_invalid">Ingresá un número entre 1 y 100</string>
+    <string name="admin_credits_below_min_topup">La recarga mínima es de %1$d créditos</string>
     <string name="admin_credits_note_label">Nota (opcional)</string>
     <string name="admin_credits_add">Sumar</string>
     <string name="admin_credits_remove">Quitar</string>

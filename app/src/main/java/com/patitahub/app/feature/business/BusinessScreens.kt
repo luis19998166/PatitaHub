@@ -7,12 +7,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -24,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.patitahub.app.R
 import com.patitahub.app.core.model.Business
 import com.patitahub.app.core.model.BusinessStatus
+import com.patitahub.app.ui.components.message
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -56,7 +60,35 @@ fun MyBusinessScreen(
             action = stringResource(R.string.biz_my_register),
             onAction = onEdit,
         )
-        else -> BusinessSummary(business, onEdit, onEditPro, onOpenPublic)
+        else -> BusinessSummary(
+            business = business,
+            state = state,
+            onEdit = onEdit,
+            onEditPro = onEditPro,
+            onOpenPublic = onOpenPublic,
+            onBuyPro = viewModel::requestBuyPro,
+        )
+    }
+
+    if (state.confirmBuy) {
+        val offer = state.proOffer
+        if (offer != null) {
+            AlertDialog(
+                onDismissRequest = viewModel::cancelBuyPro,
+                title = { Text(stringResource(R.string.biz_pro_confirm_title)) },
+                text = { Text(stringResource(R.string.biz_pro_confirm_body, offer.costCredits, offer.days)) },
+                confirmButton = {
+                    Button(onClick = viewModel::confirmBuyPro, enabled = !state.isBuying) {
+                        Text(stringResource(R.string.biz_pro_confirm))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = viewModel::cancelBuyPro, enabled = !state.isBuying) {
+                        Text(stringResource(R.string.biz_pro_cancel))
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -76,9 +108,11 @@ private fun MessageBlockWithAction(title: String, body: String, action: String, 
 @Composable
 private fun BusinessSummary(
     business: Business,
+    state: MyBusinessUiState,
     onEdit: () -> Unit,
     onEditPro: () -> Unit,
     onOpenPublic: (String) -> Unit,
+    onBuyPro: () -> Unit,
 ) {
     val isPro = business.isPro()
     Column(
@@ -111,6 +145,7 @@ private fun BusinessSummary(
                     Text(stringResource(R.string.biz_pro_inactive_title), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.biz_pro_inactive_body), style = MaterialTheme.typography.bodyMedium)
                 }
+                ProPurchase(state, isPro, onBuyPro)
             }
         }
 
@@ -123,6 +158,41 @@ private fun BusinessSummary(
                 Text(stringResource(R.string.biz_my_open_public))
             }
         }
+    }
+}
+
+/** Precio, saldo y botón para activar o renovar el Pro con créditos (D-037). */
+@Composable
+private fun ProPurchase(state: MyBusinessUiState, isPro: Boolean, onBuyPro: () -> Unit) {
+    val offer = state.proOffer ?: return
+    if (state.business?.status != BusinessStatus.VERIFIED) {
+        Text(
+            stringResource(R.string.biz_pro_needs_verification),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    Text(stringResource(R.string.biz_pro_price, offer.costCredits, offer.days), style = MaterialTheme.typography.bodyMedium)
+    state.credits?.let { Text(stringResource(R.string.biz_pro_balance, it), style = MaterialTheme.typography.bodyMedium) }
+    val missing = state.missingCredits
+    if (missing > 0) {
+        Text(
+            stringResource(R.string.biz_pro_missing, missing),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    state.boughtUntil?.let {
+        Text(stringResource(R.string.biz_pro_bought, formatDate(it)), color = MaterialTheme.colorScheme.primary)
+    }
+    state.buyError?.let { Text(it.message(), color = MaterialTheme.colorScheme.error) }
+    FilledTonalButton(
+        onClick = onBuyPro,
+        enabled = missing == 0 && !state.isBuying,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(if (isPro) stringResource(R.string.biz_pro_renew, offer.days) else stringResource(R.string.biz_pro_buy))
     }
 }
 

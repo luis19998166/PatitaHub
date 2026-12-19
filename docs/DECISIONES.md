@@ -267,3 +267,21 @@ El panel abre en **Resumen**: primero lo que necesita una acción (negocios por 
 que vencen en 7 días), después los totales y los últimos créditos. Una sola función, `admin_dashboard`,
 calcula todo en la base. Las pestañas de arriba pasaron a la barra inferior, con avisos en Negocios y
 Reportes. Cada tarjeta muestra solo las acciones de su estado; el resto va en un menú.
+
+### D-037 · Precios en créditos y Pro pagado con créditos — 2026-12-18 — aceptada
+La app sigue siendo gratuita; algunas funciones usan créditos, que carga el equipo de PatitaHub después
+de cobrar (efectivo o QR). **1 crédito = Bs 1** y la **recarga mínima es de 10 créditos** (la BD la valida en
+`admin_adjust_credits`; quitar, para corregir, no tiene mínimo).
+
+| Uso | Créditos |
+|---|---|
+| Publicar mascota perdida | 3 |
+| Publicar adopción | 2 (más barata, para promoverla) |
+| +1 mascota o +3 recordatorios (D-011) | 1 |
+| Plan Pro de un negocio | 50 por 30 días |
+
+**Pro como suscripción (SaaS).** El negocio verificado lo compra solo, desde Mi negocio, con
+`buy_business_pro()`: cobra y extiende en la misma transacción. Renovar antes de que venza suma 30 días al
+vencimiento vigente, así no se pierden días; si ya venció, cuenta desde hoy. Los negocios ahora también ven
+su saldo e historial en Cuenta. `admin_set_business_pro` queda para cortesías y correcciones.
+Precios en `app_config` (migración 0009): se cambian sin publicar otra versión de la app.

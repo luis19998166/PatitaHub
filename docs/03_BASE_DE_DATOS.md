@@ -54,7 +54,9 @@ Claves iniciales:
 | `free_reminder_limit` | 6 | Recordatorios activos gratis |
 | `credit_extra_pets` | 1 | Mascotas por crédito (D-011) |
 | `credit_extra_reminders` | 3 | Recordatorios por crédito (D-011) |
-| `lost_pet_cost_credits` / `adoption_cost_credits` | 2 / 2 | Costo de publicar |
+| `lost_pet_cost_credits` / `adoption_cost_credits` | 3 / 2 | Costo de publicar (perdida 3 desde 0009, D-037) |
+| `pro_cost_credits` / `pro_period_days` | 50 / 30 | Precio del plan Pro: 50 créditos por 30 días (0009, D-037) |
+| `credit_min_topup` | 10 | Recarga mínima que carga el admin (0009, D-037) |
 | `admin_credit_adjust_max` | 100 | Máximo que el admin suma o quita por movimiento (0003) |
 | `post_expiry_days` | 30 | Vencimiento de publicaciones |
 | `report_hide_threshold` | 3 | Reportes para ocultar (D-012) |
@@ -151,7 +153,7 @@ Historial de créditos (spec 5.5). Una fila por movimiento.
 | `user_id` | uuid → `profiles` | `ON DELETE CASCADE` |
 | `amount` | integer | ≠ 0: positivo suma, negativo gasta |
 | `balance_after` | integer | saldo después del movimiento, ≥ 0 |
-| `reason` | enum `credit_reason` | `asignacion_admin`, `ajuste_admin`, `mascota_perdida`, `adopcion`, `ampliacion_mascotas`, `ampliacion_recordatorios` |
+| `reason` | enum `credit_reason` | `asignacion_admin`, `ajuste_admin`, `mascota_perdida`, `adopcion`, `ampliacion_mascotas`, `ampliacion_recordatorios`, `plan_pro` (0009) |
 | `reference_id` | uuid | publicación o mascota relacionada (fases 8 y 9) |
 | `note` | text | ≤200 |
 | `created_by` | uuid → `profiles` | quién lo hizo (el admin); `ON DELETE SET NULL` |
@@ -301,11 +303,12 @@ cumple o el celular ya existe. Si falla, no queda ni usuario de Auth ni perfil.
 | `grant_credits(usuario, cantidad, motivo, nota, por)` | int | Suma créditos y deja el movimiento; devuelve el saldo | nadie (solo otras funciones) |
 | `spend_credits(usuario, cantidad, motivo, referencia, nota, por)` | int | **Cobra** todo o nada; sin saldo falla con hint `creditos_insuficientes`. La usan las funciones que publican (fases 8 y 9) dentro de su transacción | nadie (solo otras funciones) |
 | `admin_find_user(celular)` | fila | Busca una cuenta por celular (normaliza) con su saldo | admin |
-| `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) o quita (−) de 1 a 100 créditos; no deja saldo negativo | admin |
+| `admin_adjust_credits(usuario, cantidad, nota)` | int | Suma (+) de 10 a 100 créditos (recarga mínima, hint `recarga_minima`, 0009) o quita (−) de 1 a 100; no deja saldo negativo | admin |
+| `buy_business_pro()` | timestamptz | El dueño de un negocio **verificado** compra Pro: **cobra 50 créditos** y suma 30 días al vencimiento (desde hoy si ya venció). Sin verificar: 42501 con hint `negocio_no_verificado` (0009, D-037) | `authenticated` (dueño) |
 | `admin_list_users(texto, límite)` | filas | Todas las cuentas (más nuevas primero, hasta 500) con saldo, negocio y su estado, mascotas y publicaciones activas; busca por nombre, nombre del negocio o dígitos del celular (0007). `admin_find_user` queda sin uso en la app | admin |
 | `admin_dashboard()` | json | Cuentas, negocios (pendientes, verificados, Pro y Pro que vencen en 7 días), publicaciones activas, mascotas, reportes pendientes, créditos sin usar y los últimos 5 movimientos (0008) | admin |
 | `post_is_live(estado, vence)` | boolean | ¿Activa y sin vencer? | todos |
-| `create_post(tipo, especie, foto, lat, lng, nombre, descripción, perdida_el, motivo, edad)` | fila | Publica y **cobra** (2 créditos, `app_config`); sin saldo no queda nada | `authenticated` (no negocios) |
+| `create_post(tipo, especie, foto, lat, lng, nombre, descripción, perdida_el, motivo, edad)` | fila | Publica y **cobra** (perdida 3, adopción 2; `app_config`); sin saldo no queda nada | `authenticated` (no negocios) |
 | `resolve_post(id)` | fila | El dueño la marca encontrada / adoptada (también si venció) | dueño |
 | `create_sighting(publicación, foto, lat, lng, visto_el, comentario)` | fila | Avisar que se vio una perdida vigente | `authenticated` |
 | `posts_near(lat, lng, radio_km, tipo)` | tabla | Publicaciones **vigentes** en el radio (1–15 km), más nuevas primero | `authenticated` |
@@ -392,6 +395,13 @@ negocio y por dígitos del celular (con o sin 591) · el límite se respeta.
 ## Tests SQL (`0008_admin_resumen_test.sql`)
 Un usuario común no ve el resumen (42501) · los totales y pendientes cambian con los datos · trae como
 máximo 5 movimientos de créditos.
+
+## Tests SQL (`0009_precios_creditos_test.sql`)
+Precios nuevos en `app_config` · el admin no puede cargar menos de 10 (quitar sí) · sin negocio no se
+compra Pro · un negocio pendiente no compra ni se le cobra · el verificado compra (−50, motivo
+`plan_pro`, 30 días), renovar suma 30 días al vencimiento vigente, sin saldo no cobra ni cambia la fecha ·
+con el Pro vencido cuenta desde hoy · anon no puede. Los tests 0003–0006 fijan los precios viejos dentro de
+su transacción para seguir probando lo suyo.
 
 ## Mantenimiento (`supabase/mantenimiento/`, D-035)
 - `backup.sql`: devuelve todas las tablas y cuentas en un JSON. Guardarlo en `backups/` (fuera de Git:
