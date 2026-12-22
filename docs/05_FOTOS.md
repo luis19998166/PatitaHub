@@ -17,7 +17,7 @@ App / Coil ◄────────────── GET /media/<clave> ◄�
 | `GET /media/<clave>` | Cualquiera que tenga la clave | La foto, con caché de 1 año (`immutable`) |
 | `DELETE /media/<clave>` | Solo el dueño (su id está en la clave) | `204` |
 
-Tipos (`kind`): `pet`, `lost`, `sighting`, `adoption`, `product`, `logo`, `cover`.
+Tipos (`kind`): `pet`, `lost`, `sighting`, `adoption`, `product`, `logo`, `cover`, `profile`.
 
 **Reglas del Worker**
 - El token se valida contra `SUPABASE_URL/auth/v1/user`: sin sesión válida no se sube ni se borra nada.
@@ -44,7 +44,7 @@ Desde `worker/` (requiere Node y `npx wrangler login`, ver `01_GUIA_SETUP.md` pa
 
 ```powershell
 cd worker
-npx wrangler deploy
+npx wrangler deploy --config wrangler.toml   # sin --config toma la de la web (raíz)
 npx wrangler secret put SUPABASE_URL              # pegar la URL del proyecto
 npx wrangler secret put SUPABASE_PUBLISHABLE_KEY  # pegar la clave publicable
 ```

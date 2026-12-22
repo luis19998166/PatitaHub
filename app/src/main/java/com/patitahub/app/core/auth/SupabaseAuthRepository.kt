@@ -105,6 +105,16 @@ class SupabaseAuthRepository @Inject constructor(
         loadProfile(userId, force = true)
     }
 
+    override suspend fun updateProfilePhoto(key: String?): AuthResult = authCall {
+        profileMutex.withLock {
+            val profile = (_authState.value as? AuthState.SignedIn)?.profile
+                ?: return@authCall AuthResult.Failure(AuthError.UNKNOWN)
+            client.from("profiles").update({ set("photo_key", key) }) { filter { eq("id", profile.id) } }
+            _authState.value = AuthState.SignedIn(profile.copy(photoKey = key))
+        }
+        AuthResult.Success
+    }
+
     /** Lee el perfil y actualiza el estado. No repite la lectura si ya está cargado. */
     private suspend fun loadProfile(userId: String, force: Boolean = false): AuthState =
         profileMutex.withLock {

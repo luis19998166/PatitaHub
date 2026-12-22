@@ -27,6 +27,8 @@ Requiere PostgreSQL 18 instalado. El shim **nunca** se corre en Supabase.
 | 0006 | `0006_reportes.sql` | `reports`, ocultado automático con 3 reportes, bandeja y resolución del admin, `businesses.hidden` | ✅ aplicada (2026-12-10) |
 | 0007 | `0007_admin_usuarios.sql` | `admin_list_users`: lista y buscador de cuentas del panel admin | ✅ aplicada (2026-12-10) |
 | 0008 | `0008_admin_resumen.sql` | `admin_dashboard`: totales y pendientes de la portada del panel admin | ✅ aplicada (2026-12-16) |
+| 0009 | `0009_precios_creditos.sql` | Precios en créditos y `buy_business_pro` (D-037) | ✅ aplicada (2026-12-18) |
+| 0010 | `0010_foto_perfil.sql` | `profiles.photo_key`: foto de perfil (D-039) | ✅ aplicada (2026-12-22) |
 
 ---
 
@@ -72,6 +74,7 @@ Un perfil por usuario de Supabase Auth. **Se crea solo** al registrarse (trigger
 | `phone` | text **UNIQUE** | `CHECK ^\+591[67][0-9]{7}$`, normalizado por trigger |
 | `credits` | integer | Saldo (0003). `CHECK >= 0`, empieza en 0. La API no lo puede escribir: solo `grant_credits` / `spend_credits` (D-026) |
 | `extra_pets`, `extra_reminders` | integer | Cupos comprados con créditos (0005, D-011). `CHECK >= 0`; solo los cambia `buy_extension` |
+| `photo_key` | text | Foto de perfil (0010, D-039): clave `profile/…` del propio usuario; no para `negocio` |
 | `created_at`, `updated_at` | timestamptz | `updated_at` lo mantiene el trigger |
 
 **Permisos y RLS**
@@ -79,7 +82,7 @@ Un perfil por usuario de Supabase Auth. **Se crea solo** al registrarse (trigger
 | Quién | SELECT | UPDATE | INSERT / DELETE |
 |---|---|---|---|
 | `anon` | ✗ | ✗ | ✗ |
-| `authenticated` | solo su fila | solo su fila y solo `first_name`, `last_name` | ✗ |
+| `authenticated` | solo su fila | solo su fila y solo `first_name`, `last_name`, `photo_key` | ✗ |
 | admin (`authenticated` + `is_admin()`) | todas | igual que usuario | ✗ |
 
 Celular y tipo de cuenta no se pueden cambiar desde la app (privilegios por columna). `admin` se asigna a mano:

@@ -28,6 +28,12 @@ class FakePhotos : PhotoUploader {
         return result
     }
 
+    val deleted = mutableListOf<String>()
+
+    override suspend fun delete(key: String) {
+        deleted += key
+    }
+
     override fun urlFor(key: String) = "https://media.test/$key"
 }
 

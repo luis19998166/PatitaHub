@@ -6,9 +6,11 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
-private val ClaroColorScheme = lightColorScheme(
+internal val ClaroColorScheme = lightColorScheme(
     primary = CelesteMedio,
     onPrimary = Blanco,
     primaryContainer = Celeste,
@@ -46,7 +48,7 @@ private val ClaroColorScheme = lightColorScheme(
     surfaceContainerHighest = CelesteClaro,
 )
 
-private val OscuroColorScheme = darkColorScheme(
+internal val OscuroColorScheme = darkColorScheme(
     primary = CelesteNoche,
     onPrimary = SobreCelesteNoche,
     primaryContainer = AzulContenedor,
@@ -87,14 +89,28 @@ private val OscuroColorScheme = darkColorScheme(
 /** ¿El tema actual es oscuro? Para lo que no sale de los colores del tema, como el mapa. */
 val LocalDarkTheme = staticCompositionLocalOf { false }
 
-/** Tema de PatitaHub: celeste y blanco (D-034), o azul de noche en modo oscuro (D-038). */
+/** Color principal elegido (D-039). */
+val LocalAppColor = staticCompositionLocalOf { AppColor.AZUL }
+
+/** Colores de los marcadores del mapa: siguen al color principal y son iguales en claro y en oscuro. */
+data class MarkerColors(val strong: Color, val soft: Color)
+
+val LocalMarkerColors = staticCompositionLocalOf { MarkerColors(CelesteMedio, Celeste) }
+
+/** Tema de PatitaHub: blanco (D-034) o negro (D-038), con el color principal que elija cada uno (D-039). */
 @Composable
-fun PatitaHubTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
-        MaterialTheme(
-            colorScheme = if (darkTheme) OscuroColorScheme else ClaroColorScheme,
-            typography = Typography,
-            content = content,
-        )
+fun PatitaHubTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    color: AppColor = AppColor.AZUL,
+    content: @Composable () -> Unit,
+) {
+    val scheme = remember(darkTheme, color) { (if (darkTheme) OscuroColorScheme else ClaroColorScheme).tintedTo(color) }
+    val markers = remember(color) { MarkerColors(CelesteMedio.tintedTo(color), Celeste.tintedTo(color)) }
+    CompositionLocalProvider(
+        LocalDarkTheme provides darkTheme,
+        LocalAppColor provides color,
+        LocalMarkerColors provides markers,
+    ) {
+        MaterialTheme(colorScheme = scheme, typography = Typography, content = content)
     }
 }

@@ -11,6 +11,7 @@ enum class MediaKind(val path: String) {
     PRODUCT("product"),
     LOGO("logo"),
     COVER("cover"),
+    PROFILE("profile"),
 }
 
 /**

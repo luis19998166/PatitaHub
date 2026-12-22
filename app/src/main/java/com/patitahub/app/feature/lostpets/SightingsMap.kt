@@ -19,8 +19,8 @@ import com.patitahub.app.feature.map.MarkerIcons
 import com.patitahub.app.feature.map.MarkerStyle
 import com.patitahub.app.feature.map.setNightMode
 import com.patitahub.app.ui.theme.Blanco
-import com.patitahub.app.ui.theme.CelesteMedio
 import com.patitahub.app.ui.theme.LocalDarkTheme
+import com.patitahub.app.ui.theme.LocalMarkerColors
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
@@ -48,7 +48,7 @@ fun SightingsMap(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val medium = CelesteMedio.toArgb()
+    val medium = LocalMarkerColors.current.strong.toArgb()
     val white = Blanco.toArgb()
     val night = LocalDarkTheme.current
     val markers = remember { MarkerIcons(context) }

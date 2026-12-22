@@ -38,6 +38,15 @@ class FakeAuthRepository(initial: AuthState = AuthState.SignedOut) : AuthReposit
     }
 
     override suspend fun retryProfile() = Unit
+
+    override suspend fun updateProfilePhoto(key: String?): AuthResult {
+        gate?.await()
+        val current = authState.value
+        if (result == AuthResult.Success && current is AuthState.SignedIn) {
+            authState.value = AuthState.SignedIn(current.profile.copy(photoKey = key))
+        }
+        return result
+    }
 }
 
 fun testProfile(accountType: String = "usuario") = Profile(

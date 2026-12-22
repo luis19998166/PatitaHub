@@ -12,7 +12,7 @@
 export const MAX_BYTES = 5 * 1024 * 1024; // la app comprime a ~0,5 MB; esto es el tope duro
 
 /** Tipos de foto permitidos (primera parte de la clave). */
-export const KINDS = ['pet', 'lost', 'sighting', 'adoption', 'product', 'logo', 'cover'];
+export const KINDS = ['pet', 'lost', 'sighting', 'adoption', 'product', 'logo', 'cover', 'profile'];
 
 const EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 

@@ -28,6 +28,7 @@ import com.patitahub.app.feature.business.BusinessProEditScreen
 import com.patitahub.app.feature.business.ProductEditScreen
 import com.patitahub.app.feature.businessdetail.BusinessDetailScreen
 import com.patitahub.app.feature.mediatest.MediaTestScreen
+import com.patitahub.app.feature.settings.SettingsScreen
 
 /**
  * Grafo raíz: auth → Home (con barra inferior) → Admin.
@@ -61,6 +62,7 @@ fun PatitaHubNavHost(
             HomeScaffold(
                 accountType = type,
                 actions = HomeActions(
+                    openSettings = { navController.navigate(Settings) },
                     openAdmin = { navController.navigate(Admin) },
                     openMediaTest = { navController.navigate(MediaTest) },
                     openCreditHistory = { navController.navigate(CreditHistory) },
@@ -77,6 +79,9 @@ fun PatitaHubNavHost(
         }
         composable<Admin> {
             AdminScreen(onBack = navController::popBackStack)
+        }
+        composable<Settings> {
+            SettingsScreen(onBack = navController::popBackStack)
         }
         composable<MediaTest> {
             MediaTestScreen(onBack = navController::popBackStack)

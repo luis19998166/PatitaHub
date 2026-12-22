@@ -21,3 +21,4 @@ Cada fase termina con: build OK · tests en verde · docs actualizadas · commit
 | 14 | Producción: panel admin con resumen, APK firmado, página web de descarga, limpieza de datos de prueba | ✅ |
 | 15 | Precios en créditos (D-037): perdida 3, recarga mínima 10, Pro pagado con créditos (50 por mes) | ✅ |
 | 16 | Versión 1.2 (D-038): logo arriba, modo oscuro y datos de prueba nuevos | ✅ |
+| 17 | Versión 1.3 (D-039): Opciones con foto de perfil, tema y color principal | ✅ |

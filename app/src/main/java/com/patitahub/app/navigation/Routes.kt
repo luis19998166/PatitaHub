@@ -20,6 +20,9 @@ import kotlinx.serialization.Serializable
 /** Diagnóstico de subida de fotos (solo builds debug). */
 @Serializable data object MediaTest
 
+/** Opciones: foto de perfil, tema y color principal (D-039). */
+@Serializable data object Settings
+
 // --- Créditos (Fase 7) ---
 /** Historial de créditos de la cuenta propia. */
 @Serializable data object CreditHistory

@@ -298,3 +298,18 @@ que la pantalla de arranque salga del mismo color. El mapa se oscurece con un fi
 **Datos de prueba.** Se vuelven a cargar en la base real, a pedido, para mostrar la app con contenido. Nombres
 inventados, sin enlaces a redes y con celulares `+591 6000 00xx` también inventados. Como la app es pública,
 hay que borrarlos con `seed_demo_clean.sql` antes de difundirla.
+
+### D-039 · Opciones: foto de perfil, tema y color principal — 2026-12-22 — aceptada
+Pantalla propia, que se abre con el engranaje de la barra superior o desde Cuenta (reemplaza la tarjeta
+"Apariencia" de D-038, que no se encontraba fácil). Tema: **Blanco, Negro o Sistema**; los fondos oscuros pasan
+de azul de noche a casi negro. Color principal: azul (marca), turquesa, verde, lila, rosa o naranja.
+Tema y color se guardan en el celular.
+
+**Cómo se arma cada color.** No hay seis paletas a mano: `AppColor` gira el tono de la azul **sin cambiar la
+luminancia**, así el contraste de los textos es el mismo con todos (hay un test que lo mide). Por eso el naranja
+se ve oscuro. No hay rojo, para no confundirlo con los errores. El logo de la barra y los marcadores del mapa
+siguen el color; el ícono de la app y el arranque quedan azules.
+
+**Foto de perfil.** Solo cuentas de usuario y admin; los negocios usan su logo (lo valida la BD, migración 0010).
+Tipo `profile` en el Worker. Por ahora se ve solo en la cuenta propia. Al cambiarla o quitarla se borra la
+anterior de R2.

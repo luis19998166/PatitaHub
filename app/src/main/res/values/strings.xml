@@ -70,10 +70,22 @@
     <string name="account_type_negocio">Negocio</string>
     <string name="account_type_admin">Administrador</string>
     <string name="account_open_admin">Panel de administración</string>
-    <string name="theme_title">Apariencia</string>
-    <string name="theme_system">Automática</string>
-    <string name="theme_light">Clara</string>
-    <string name="theme_dark">Oscura</string>
+    <string name="account_open_settings">Opciones</string>
+    <string name="screen_settings">Opciones</string>
+    <string name="settings_photo">Foto de perfil</string>
+    <string name="settings_photo_add">Subir foto</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_light">Blanco</string>
+    <string name="settings_theme_dark">Negro</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_hint">Con “Sistema”, la app usa el mismo tema que tu celular.</string>
+    <string name="settings_color">Color principal</string>
+    <string name="settings_color_blue">Azul</string>
+    <string name="settings_color_teal">Turquesa</string>
+    <string name="settings_color_green">Verde</string>
+    <string name="settings_color_lilac">Lila</string>
+    <string name="settings_color_pink">Rosa</string>
+    <string name="settings_color_orange">Naranja</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_media_test">Probar subida de fotos (debug)</string>
 

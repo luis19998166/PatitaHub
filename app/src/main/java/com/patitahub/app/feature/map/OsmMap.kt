@@ -19,9 +19,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.patitahub.app.core.geo.LatLng
 import com.patitahub.app.ui.theme.Blanco
-import com.patitahub.app.ui.theme.Celeste
-import com.patitahub.app.ui.theme.CelesteMedio
 import com.patitahub.app.ui.theme.LocalDarkTheme
+import com.patitahub.app.ui.theme.LocalMarkerColors
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
@@ -60,14 +59,15 @@ fun OsmMap(
     val context = LocalContext.current
     val density = LocalDensity.current
     val scheme = MaterialTheme.colorScheme
-    val colors = remember(scheme) {
+    val markerColors = LocalMarkerColors.current
+    val colors = remember(scheme, markerColors) {
         MapColors(
             zone = scheme.secondary.toArgb(),
             search = scheme.primary.toArgb(),
             searchFill = scheme.primary.copy(alpha = 0.12f).toArgb(),
             // Los marcadores se ven igual en claro y en oscuro.
-            medium = CelesteMedio.toArgb(),
-            light = Celeste.toArgb(),
+            medium = markerColors.strong.toArgb(),
+            light = markerColors.soft.toArgb(),
             white = Blanco.toArgb(),
         )
     }

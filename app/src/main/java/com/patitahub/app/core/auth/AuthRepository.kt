@@ -46,4 +46,7 @@ interface AuthRepository {
 
     /** Vuelve a leer el perfil tras un [AuthState.ProfileError]. */
     suspend fun retryProfile()
+
+    /** Guarda la clave de la foto de perfil (null = sin foto) y actualiza [authState]. */
+    suspend fun updateProfilePhoto(key: String?): AuthResult
 }

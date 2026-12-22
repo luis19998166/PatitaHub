@@ -42,7 +42,7 @@ fun HomeScaffold(
     val currentDestination = backStackEntry?.destination
 
     Scaffold(
-        topBar = { BrandTopBar() },
+        topBar = { BrandTopBar(onOpenSettings = actions.openSettings) },
         bottomBar = {
             NavigationBar {
                 destinations.forEach { destination ->
@@ -97,6 +97,7 @@ fun HomeScaffold(
             }
             composable<AccountTab> {
                 AccountScreen(
+                    onOpenSettings = actions.openSettings,
                     onOpenAdmin = actions.openAdmin,
                     onOpenMediaTest = actions.openMediaTest,
                     onOpenCreditHistory = actions.openCreditHistory,
@@ -108,6 +109,7 @@ fun HomeScaffold(
 
 /** Navegación que las pestañas piden al grafo raíz. */
 data class HomeActions(
+    val openSettings: () -> Unit,
     val openAdmin: () -> Unit,
     val openMediaTest: () -> Unit,
     val openCreditHistory: () -> Unit,

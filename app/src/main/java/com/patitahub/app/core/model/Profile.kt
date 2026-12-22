@@ -11,6 +11,7 @@ data class Profile(
     @SerialName("first_name") val firstName: String,
     @SerialName("last_name") val lastName: String,
     val phone: String,
+    @SerialName("photo_key") val photoKey: String? = null,
 ) {
     val accountType: AccountType
         get() = AccountType.fromDb(accountTypeDb) ?: AccountType.USUARIO
@@ -20,6 +21,6 @@ data class Profile(
 
     companion object {
         /** Columnas a pedir a la BD; deben coincidir con los @SerialName de arriba. */
-        val COLUMNS = listOf("id", "account_type", "first_name", "last_name", "phone")
+        val COLUMNS = listOf("id", "account_type", "first_name", "last_name", "phone", "photo_key")
     }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 · Versión 1.3: Opciones (D-039)
+- Engranaje arriba a la derecha y botón en Cuenta: foto de perfil, tema (Blanco, Negro, Sistema) y color principal
+  (azul, turquesa, verde, lila, rosa, naranja).
+- El tema oscuro pasa a fondos casi negros.
+- Migración `0010_foto_perfil.sql` aplicada y con test en verde; tipo `profile` en el Worker de fotos.
+- Página web: sección nueva de personalización y captura principal actualizada.
+- `wrangler deploy` dentro de `worker/` tomaba la configuración de la web: ahora se indica `--config`.
+
 ## 2026-12-22 · Versión 1.2: modo oscuro y logo arriba (D-038)
 - Logo y nombre de PatitaHub arriba de todas las pestañas, debajo de la barra de estado.
 - Modo oscuro en toda la app, incluidos el mapa y la pantalla de arranque; se elige en Cuenta › Apariencia.

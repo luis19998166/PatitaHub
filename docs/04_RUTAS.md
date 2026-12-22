@@ -17,6 +17,7 @@
 | `BusinessProEdit` | — | Personalización Pro: teléfono, descripción, horario, color, enlaces, logo y portada | 6 | ✅ |
 | `ProductEdit` | `productId`: id o null (nuevo) | Crear, editar o borrar un producto del stock | 6 | ✅ |
 | `BusinessDetail` | `businessId` | Ficha pública de un negocio verificado: cómo llegar; con Pro, llamar, WhatsApp, redes, horario y stock. Se abre al tocar un negocio en el mapa | 6 | ✅ |
+| `Settings` | — | Opciones: foto de perfil, tema y color principal (D-039). Se abre con el engranaje de la barra superior o desde Cuenta | 17 | ✅ |
 | `MediaTest` | — | Diagnóstico de fotos: elegir, comprimir, subir al Worker, ver y borrar. Solo builds debug (botón en Cuenta) | 4 | ✅ |
 | `CreditHistory` | — | Historial de créditos de la cuenta propia: saldo y movimientos (motivo, nota, fecha, monto) | 7 | ✅ |
 | `PostCreate` | `kind`: `perdida` \| `adopcion` | Publicar: foto obligatoria, especie, nombre y fecha de pérdida (perdida) o motivo y edad (adopción), descripción, ubicación en el mapa, costo en créditos y saldo | 8 | ✅ |
@@ -37,7 +38,7 @@ Las pantallas de registro y login no navegan: solo llaman al repositorio. Los ac
 de la Fase 1 se quitaron.
 
 ## Pestañas de `Home` (`HomeScaffold`)
-Todas llevan arriba `BrandTopBar` (logo y nombre). En Cuenta está el selector de apariencia (D-038).
+Todas llevan arriba `BrandTopBar` (logo, nombre y engranaje de Opciones — D-038, D-039).
 
 | Cuenta | Pestañas (en orden) |
 |---|---|

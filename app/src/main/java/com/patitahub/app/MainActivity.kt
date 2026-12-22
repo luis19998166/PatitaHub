@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val mode by themeRepository.mode.collectAsStateWithLifecycle()
+            val color by themeRepository.color.collectAsStateWithLifecycle()
             val dark = when (mode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
@@ -36,7 +37,7 @@ class MainActivity : ComponentActivity() {
                 val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            PatitaHubTheme(darkTheme = dark) {
+            PatitaHubTheme(darkTheme = dark, color = color) {
                 PatitaHubApp()
             }
         }

@@ -23,6 +23,9 @@ import javax.inject.Singleton
 interface PhotoUploader {
     /** Devuelve la clave de la foto subida. */
     suspend fun upload(kind: MediaKind, uri: String): MediaResult<String>
+
+    /** Borra una foto propia que ya no se usa; si falla no importa, solo queda ocupando lugar. */
+    suspend fun delete(key: String)
     fun urlFor(key: String): String
 }
 
@@ -37,6 +40,10 @@ class DefaultPhotoUploader @Inject constructor(
             is MediaResult.Success -> MediaResult.Success(result.value.key)
             is MediaResult.Failure -> result
         }
+    }
+
+    override suspend fun delete(key: String) {
+        media.delete(key)
     }
 
     override fun urlFor(key: String): String = media.urlFor(key)

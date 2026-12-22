@@ -5,8 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.patitahub.app.core.auth.AuthRepository
 import com.patitahub.app.core.auth.AuthState
 import com.patitahub.app.core.model.Profile
-import com.patitahub.app.core.theme.ThemeMode
-import com.patitahub.app.core.theme.ThemeRepository
+import com.patitahub.app.feature.business.PhotoUploader
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +17,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AccountViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val themeRepository: ThemeRepository,
+    private val photos: PhotoUploader,
 ) : ViewModel() {
 
     val profile: StateFlow<Profile?> = authRepository.authState
@@ -29,9 +28,7 @@ class AccountViewModel @Inject constructor(
             initialValue = authRepository.authState.value.profileOrNull(),
         )
 
-    val themeMode: StateFlow<ThemeMode> = themeRepository.mode
-
-    fun setThemeMode(mode: ThemeMode) = themeRepository.setMode(mode)
+    fun photoUrl(key: String): String = photos.urlFor(key)
 
     /** Al cerrar sesión, PatitaHubApp vuelve a la bienvenida. */
     fun signOut() {

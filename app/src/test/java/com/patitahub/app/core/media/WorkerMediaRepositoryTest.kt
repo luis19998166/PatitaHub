@@ -112,7 +112,7 @@ class WorkerMediaRepositoryTest {
     @Test
     fun `los tipos coinciden con los del Worker`() {
         assertEquals(
-            listOf("pet", "lost", "sighting", "adoption", "product", "logo", "cover"),
+            listOf("pet", "lost", "sighting", "adoption", "product", "logo", "cover", "profile"),
             MediaKind.entries.map { it.path },
         )
     }
