@@ -28,6 +28,7 @@ import com.patitahub.app.feature.business.StockScreen
 import com.patitahub.app.feature.lostpets.LostPetsScreen
 import com.patitahub.app.feature.map.MapScreen
 import com.patitahub.app.feature.mypets.MyPetsScreen
+import com.patitahub.app.ui.components.BrandTopBar
 
 /** Contenedor principal con barra inferior; las pestañas dependen del tipo de cuenta. */
 @Composable
@@ -41,6 +42,7 @@ fun HomeScaffold(
     val currentDestination = backStackEntry?.destination
 
     Scaffold(
+        topBar = { BrandTopBar() },
         bottomBar = {
             NavigationBar {
                 destinations.forEach { destination ->

@@ -410,7 +410,7 @@ su transacción para seguir probando lo suyo.
   admin y `app_config`. Es irreversible: probar antes con `-DryRun`.
 
 ## Datos de prueba (`supabase/seed/`, D-032)
-`build_seed.mjs` genera `seed_demo.sql` (19 cuentas, 11 negocios, 11 publicaciones, 2 avistamientos y
-créditos) y la lista de fotos a subir; `make_images.mjs` dibuja las fotos (PNG) sin dependencias.
+`build_seed.mjs` genera `seed_demo.sql` (29 cuentas, 17 negocios, 49 productos, 14
+publicaciones, 3 avistamientos y créditos) y la lista de fotos a subir; `make_images.mjs` dibuja las fotos (PNG) sin dependencias.
 Se carga con `supabase/run_sql.ps1 supabase/seed/seed_demo.sql` (con `-DryRun` termina en ROLLBACK) y se
-borra con `seed_demo_clean.sql`. Todo lo de prueba usa ids `de000000-…` y celulares `+591 6999 00xx`.
+borra con `seed_demo_clean.sql`. Todo lo de prueba usa ids `de000000-…` y celulares `+591 6000 00xx` (inventados).

@@ -37,6 +37,7 @@ Las pantallas de registro y login no navegan: solo llaman al repositorio. Los ac
 de la Fase 1 se quitaron.
 
 ## Pestañas de `Home` (`HomeScaffold`)
+Todas llevan arriba `BrandTopBar` (logo y nombre). En Cuenta está el selector de apariencia (D-038).
 
 | Cuenta | Pestañas (en orden) |
 |---|---|

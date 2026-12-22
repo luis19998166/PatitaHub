@@ -167,6 +167,36 @@ function product(kind) {
     case 'cama':
       c.ellipse(300, 380, 240, 120, [120, 90, 150]).ellipse(300, 360, 180, 80, [170, 140, 200]);
       break;
+    case 'arena': // bolsa de arena sanitaria
+      c.rect(170, 150, 430, 510, [96, 160, 190], 24).rect(170, 150, 430, 205, [60, 115, 145], 18);
+      c.rect(205, 260, 395, 420, WHITE, 18);
+      for (let k = 0; k < 24; k++) c.ellipse(228 + (k % 6) * 29, 292 + Math.floor(k / 6) * 32, 8, 7, [150, 170, 180]);
+      break;
+    case 'shampoo':
+      c.rect(265, 90, 335, 130, [70, 70, 80], 8).rect(280, 125, 320, 170, [90, 90, 100], 4);
+      c.rect(205, 165, 395, 512, [235, 140, 175], 46).rect(230, 270, 370, 420, WHITE, 18);
+      c.ellipse(275, 335, 26, 26, [150, 210, 240]).ellipse(322, 362, 18, 18, [150, 210, 240]).ellipse(318, 312, 13, 13, [150, 210, 240]);
+      break;
+    case 'plato':
+      c.ellipse(300, 430, 220, 90, [150, 158, 168]).ellipse(300, 375, 180, 62, [205, 212, 220]);
+      c.ellipse(300, 385, 150, 46, [140, 90, 50]);
+      for (let k = 0; k < 14; k++) c.ellipse(190 + (k % 7) * 37, 368 + (k % 3) * 14, 17, 13, [176, 118, 66]);
+      break;
+    case 'transportadora':
+      c.rect(265, 130, 335, 160, [60, 70, 85], 10);
+      c.rect(120, 155, 480, 500, [90, 130, 175], 44).rect(120, 318, 480, 338, [60, 95, 135]);
+      c.rect(200, 215, 400, 455, [38, 48, 60], 20);
+      for (let x = 222; x <= 378; x += 31) c.rect(x, 215, x + 7, 455, [205, 212, 220]);
+      break;
+    case 'correa':
+      c.ellipse(300, 300, 180, 150, [40, 120, 190]).ellipse(300, 300, 156, 126, [246, 243, 238]);
+      c.rect(410, 330, 440, 500, [40, 120, 190], 12).ellipse(425, 500, 24, 30, [190, 195, 200]).ellipse(425, 500, 12, 17, [246, 243, 238]);
+      break;
+    case 'snack':
+      c.rect(180, 130, 420, 510, [190, 60, 60], 22).rect(180, 130, 420, 172, [140, 35, 40], 14);
+      c.ellipse(300, 335, 88, 88, WHITE).rect(258, 322, 342, 348, [176, 118, 66], 12);
+      for (const [x, y] of [[258, 320], [258, 350], [342, 320], [342, 350]]) c.ellipse(x, y, 18, 18, [176, 118, 66]);
+      break;
     case 'vacuna': // jeringa
       c.rect(150, 270, 430, 330, [200, 220, 240], 12).rect(430, 285, 520, 315, [120, 120, 130], 6);
       c.rect(110, 260, 150, 340, [90, 120, 200], 8).rect(180, 280, 300, 320, [80, 160, 220], 6);
@@ -174,7 +204,8 @@ function product(kind) {
   }
   return c;
 }
-for (const k of ['alimento', 'alimento_gato', 'antipulgas', 'collar', 'juguete', 'pelota', 'cama', 'vacuna']) {
+for (const k of ['alimento', 'alimento_gato', 'antipulgas', 'collar', 'juguete', 'pelota', 'cama', 'vacuna',
+  'arena', 'shampoo', 'plato', 'transportadora', 'correa', 'snack']) {
   save(`product_${k}.png`, product(k));
 }
 

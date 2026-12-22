@@ -2,7 +2,6 @@ package com.patitahub.app.feature.lostpets
 
 import android.graphics.drawable.Drawable
 import android.view.MotionEvent
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -18,6 +17,10 @@ import com.patitahub.app.R
 import com.patitahub.app.core.geo.LatLng
 import com.patitahub.app.feature.map.MarkerIcons
 import com.patitahub.app.feature.map.MarkerStyle
+import com.patitahub.app.feature.map.setNightMode
+import com.patitahub.app.ui.theme.Blanco
+import com.patitahub.app.ui.theme.CelesteMedio
+import com.patitahub.app.ui.theme.LocalDarkTheme
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
@@ -45,8 +48,9 @@ fun SightingsMap(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val medium = MaterialTheme.colorScheme.primary.toArgb()
-    val white = MaterialTheme.colorScheme.surface.toArgb()
+    val medium = CelesteMedio.toArgb()
+    val white = Blanco.toArgb()
+    val night = LocalDarkTheme.current
     val markers = remember { MarkerIcons(context) }
     val postStyle = MarkerStyle(R.drawable.ic_paw_filled, fill = medium, content = white, ring = white)
     val sightingStyle = MarkerStyle(R.drawable.ic_search_filled, fill = white, content = medium, ring = medium)
@@ -94,6 +98,7 @@ fun SightingsMap(
         factory = { mapView },
         modifier = modifier.clipToBounds(),
         update = { map ->
+            map.setNightMode(night, copyright)
             map.overlays.clear()
             map.overlays += marker(map, postLocation, postTitle, markers.get(postStyle))
             sightings.forEach { map.overlays += marker(map, it.position, it.title, markers.get(sightingStyle)) }

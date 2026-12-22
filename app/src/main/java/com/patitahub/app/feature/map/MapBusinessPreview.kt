@@ -53,6 +53,7 @@ import com.patitahub.app.core.model.Product
 import com.patitahub.app.core.model.PublicBusiness
 import com.patitahub.app.feature.business.PhotoUploader
 import com.patitahub.app.feature.businessdetail.formatBs
+import com.patitahub.app.ui.theme.CelesteMedio
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.async
@@ -109,7 +110,7 @@ fun BusinessPreviewCard(
     LaunchedEffect(point.id) { viewModel.load(point.id, point.isPro) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val business = state.business
-    val accent = point.accentArgb?.let { Color(it) } ?: MaterialTheme.colorScheme.tertiary
+    val accent = point.accentArgb?.let { Color(it) } ?: CelesteMedio
 
     Card(
         Modifier.fillMaxWidth(),

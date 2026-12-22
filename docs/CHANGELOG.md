@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 · Versión 1.2: modo oscuro y logo arriba (D-038)
+- Logo y nombre de PatitaHub arriba de todas las pestañas, debajo de la barra de estado.
+- Modo oscuro en toda la app, incluidos el mapa y la pantalla de arranque; se elige en Cuenta › Apariencia.
+- Datos de prueba nuevos cargados en Supabase: 8 negocios gratis, 6 Pro con 49 productos, 2 pendientes, 1 rechazado,
+  8 mascotas perdidas, 6 en adopción y 3 avistamientos, con 78 fotos en R2.
+
 ## 2026-12-18 · Precios en créditos (D-037)
 - Mascota perdida pasa a 3 créditos (adopción sigue en 2); recarga mínima de 10 créditos; 1 crédito = Bs 1.
 - Los negocios verificados activan o renuevan el plan Pro desde Mi negocio por 50 créditos cada 30 días

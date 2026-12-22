@@ -29,6 +29,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.patitahub.app.R
 import com.patitahub.app.core.config.MapConfig
 import com.patitahub.app.core.geo.LatLng
+import com.patitahub.app.feature.map.setNightMode
+import com.patitahub.app.ui.theme.Error
+import com.patitahub.app.ui.theme.LocalDarkTheme
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
 import org.osmdroid.events.ZoomEvent
@@ -45,7 +48,7 @@ private const val INITIAL_ZOOM = 16.0
 /** Estado interno que no debe provocar recomposición. */
 private class PickerHolder {
     var shownVersion = -1
-    var zoneKey: Triple<Double, Double, Double>? = null
+    var zoneKey: List<Any>? = null
 }
 
 /**
@@ -63,7 +66,8 @@ fun LocationPickerMap(
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val zoneColor = MaterialTheme.colorScheme.secondary.toArgb()
-    val pinColor = MaterialTheme.colorScheme.error
+    val pinColor = Error // rojo fuerte también de noche
+    val night = LocalDarkTheme.current
     val currentOnCenterChange = rememberUpdatedState(onCenterChange)
     val holder = remember { PickerHolder() }
     val copyright = remember { CopyrightOverlay(context) }
@@ -120,7 +124,8 @@ fun LocationPickerMap(
             factory = { mapView },
             modifier = Modifier.matchParentSize(),
             update = { map ->
-                val zoneKey = Triple(config.zoneCenter.lat, config.zoneCenter.lng, config.zoneRadiusKm)
+                map.setNightMode(night, copyright)
+                val zoneKey = listOf(config.zoneCenter.lat, config.zoneCenter.lng, config.zoneRadiusKm, zoneColor)
                 if (holder.zoneKey != zoneKey) {
                     holder.zoneKey = zoneKey
                     map.overlays.clear()

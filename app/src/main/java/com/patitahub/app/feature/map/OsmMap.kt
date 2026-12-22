@@ -18,6 +18,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.patitahub.app.core.geo.LatLng
+import com.patitahub.app.ui.theme.Blanco
+import com.patitahub.app.ui.theme.Celeste
+import com.patitahub.app.ui.theme.CelesteMedio
+import com.patitahub.app.ui.theme.LocalDarkTheme
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
@@ -61,11 +65,13 @@ fun OsmMap(
             zone = scheme.secondary.toArgb(),
             search = scheme.primary.toArgb(),
             searchFill = scheme.primary.copy(alpha = 0.12f).toArgb(),
-            medium = scheme.primary.toArgb(),
-            light = scheme.primaryContainer.toArgb(),
-            white = scheme.surface.toArgb(),
+            // Los marcadores se ven igual en claro y en oscuro.
+            medium = CelesteMedio.toArgb(),
+            light = Celeste.toArgb(),
+            white = Blanco.toArgb(),
         )
     }
+    val night = LocalDarkTheme.current
     val currentOnPointClick = rememberUpdatedState(onPointClick)
     val camera = remember { CameraHolder() }
     val mapView = remember { createMapView(context) }
@@ -93,6 +99,7 @@ fun OsmMap(
         factory = { mapView },
         modifier = modifier.clipToBounds(), // el MapView dibuja fuera de sus límites (barra de estado)
         update = { map ->
+            map.setNightMode(night, copyright)
             map.overlays.clear()
             map.overlays += circle(map, state.config.zoneCenter, state.config.zoneRadiusKm, colors.zone, null, 2f * density.density, dashed = true)
             map.overlays += circle(map, state.center, state.radiusKm.toDouble(), colors.search, colors.searchFill, 2.5f * density.density)

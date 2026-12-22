@@ -237,7 +237,7 @@ abre una vista previa (los Pro muestran logo, horario, descripción y hasta 8 pr
 ### D-034 · Identidad visual: celeste y blanco, íconos propios y logo — 2026-12-10 — aceptada
 Reemplaza la paleta de D-013. Tres colores: **celeste** (`#B5E3F8`), **blanco** y **celeste medio**
 (`#0077B6`, con contraste suficiente para texto blanco); el resto son tintes de esos y el rojo de error.
-La app es **siempre clara**, aunque el celular esté en modo oscuro: si no, el blanco desaparecería.
+(Reemplazado por D-038.) La app es **siempre clara**, aunque el celular esté en modo oscuro: si no, el blanco desaparecería.
 Los íconos salen de los SVG de `Assets/` (básico = sin seleccionar, relleno = seleccionado) con
 `node Assets/convertir.mjs`. En el mapa cada punto lleva su ícono: veterinaria, tienda, huella (perdida) o
 corazón (adopción); los negocios Pro siguen más grandes y con el color que eligieron (D-033). El logo es
@@ -285,3 +285,16 @@ de cobrar (efectivo o QR). **1 crédito = Bs 1** y la **recarga mínima es de 10
 vencimiento vigente, así no se pierden días; si ya venció, cuenta desde hoy. Los negocios ahora también ven
 su saldo e historial en Cuenta. `admin_set_business_pro` queda para cortesías y correcciones.
 Precios en `app_config` (migración 0009): se cambian sin publicar otra versión de la app.
+
+### D-038 · Modo oscuro, logo arriba y datos de prueba en producción — 2026-12-22 — aceptada
+**Modo oscuro.** Reemplaza el "siempre clara" de D-034. En Cuenta › Apariencia se elige Automática (sigue al
+celular, valor inicial), Clara u Oscura; se guarda en el celular, no en la cuenta. Paleta oscura propia: azules
+de noche con el celeste como color de acción. Desde Android 12 la elección también se le pasa al sistema, para
+que la pantalla de arranque salga del mismo color. El mapa se oscurece con un filtro sobre las calles
+(`MapNight.kt`), sin otro proveedor de mapas; los marcadores no cambian de color.
+
+**Logo.** `BrandTopBar` (logo y nombre) va arriba de todas las pestañas de `Home`, debajo de la barra de estado.
+
+**Datos de prueba.** Se vuelven a cargar en la base real, a pedido, para mostrar la app con contenido. Nombres
+inventados, sin enlaces a redes y con celulares `+591 6000 00xx` también inventados. Como la app es pública,
+hay que borrarlos con `seed_demo_clean.sql` antes de difundirla.

@@ -70,6 +70,10 @@
     <string name="account_type_negocio">Negocio</string>
     <string name="account_type_admin">Administrador</string>
     <string name="account_open_admin">Panel de administración</string>
+    <string name="theme_title">Apariencia</string>
+    <string name="theme_system">Automática</string>
+    <string name="theme_light">Clara</string>
+    <string name="theme_dark">Oscura</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_media_test">Probar subida de fotos (debug)</string>
 
